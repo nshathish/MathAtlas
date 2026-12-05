@@ -1,0 +1,137 @@
+---
+title: "D1 — Adjacency matrices, eigenvalues and eigenspaces"
+description: "Adjacency matrices, eigenvalues and eigenspaces: definitions, visual examples and detailed proofs."
+sidebar:
+  order: 1
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz';
+import Progress from '../../../../../components/Progress';
+import { AdjacencyExplorer, EigenvectorExplorer } from '../../../../../components/mathematics/SpectralLabs';
+
+## Learning objectives
+Translate a graph into a matrix, multiply matrices by vectors, distinguish eigenvalues from eigenvectors and eigenspaces, and find a spectrum with multiplicities.
+
+## 1. From a graph to a matrix
+
+A graph has vertices and edges. A matrix is a rectangular array of numbers. Number the vertices $1,\ldots,n$. The adjacency matrix records whether each pair is joined.
+
+<MathBlock kind="definition" title="Adjacency matrix">
+
+For a finite simple graph $X$, its adjacency matrix $A$ has entries
+
+$$
+A_{ij}=\begin{cases}1&\text{if }i\sim j,\\0&\text{otherwise.}\end{cases}
+$$
+
+</MathBlock>
+
+Rows describe the starting vertex and columns the destination. Undirected edges give $A_{ij}=A_{ji}$, so $A=A^T$. The diagonal is zero because there are no loops. The sum of row $i$ equals the degree of vertex $i$.
+
+<AdjacencyExplorer client:visible />
+
+For the path $1-2-3$, the matrix is
+
+$$
+A=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}.
+$$
+
+The middle row has two ones, indicating degree two. Relabelling vertices permutes rows and columns together; the new matrix is $PAP^{-1}$ for a permutation matrix $P$. Its eigenvalues do not change.
+
+## 2. Matrix multiplication as a transformation
+
+A column vector assigns a number to every vertex. The product $Ax$ assigns to vertex $i$ the sum of the numbers at its neighbours:
+
+$$
+(Ax)_i=\sum_{j=1}^n A_{ij}x_j=\sum_{j\sim i}x_j.
+$$
+
+For the path above, $A(a,b,c)^T=(b,a+c,b)^T$. Matrix multiplication is not entrywise multiplication. For matrices $A,B$, $(AB)_{ij}=\sum_k A_{ik}B_{kj}$.
+
+## 3. Eigenvalues and eigenvectors
+
+Normally multiplication by a matrix changes the direction of a vector. Special nonzero vectors are mapped to scalar multiples of themselves.
+
+<MathBlock kind="definition" title="Eigenpair">
+
+A nonzero vector $x$ is an eigenvector of $A$ with eigenvalue $\lambda$ if
+
+$$
+Ax=\lambda x.
+$$
+
+</MathBlock>
+
+A negative eigenvalue reverses direction; zero maps an eigenvector to zero. The zero vector is never an eigenvector because it satisfies the equation for every scalar.
+
+<EigenvectorExplorer client:visible />
+
+For $K_2$, $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. The vectors $(1,1)^T$ and $(1,-1)^T$ have eigenvalues $1$ and $-1$, respectively. Every nonzero scalar multiple of either is another eigenvector for the same eigenvalue.
+
+## 4. Finding eigenvalues using determinants
+
+Rearrange $Ax=\lambda x$ to $(\lambda I-A)x=0$. A nonzero solution exists exactly when this matrix is singular, i.e. its determinant vanishes. Define
+
+$$
+\phi_X(t)=\det(tI-A).
+$$
+
+For a two-by-two matrix the determinant is $ad-bc$. For $K_2$,
+
+$$
+\phi_{K_2}(t)=\det\begin{pmatrix}t&-1\\-1&t\end{pmatrix}=t^2-1=(t-1)(t+1).
+$$
+
+For $P_3$, expansion along the first row gives
+
+$$
+\phi_{P_3}(t)=t(t^2-1)-t=t(t^2-2).
+$$
+
+Thus the eigenvalues are $0,\sqrt2,-\sqrt2$. Substitution into the eigenvector equation gives respective eigenvectors $(1,0,-1)^T$, $(1,\sqrt2,1)^T$, $(1,-\sqrt2,1)^T$.
+
+## 5. Eigenspaces and multiplicity
+
+The eigenspace for $\lambda$ is the entire kernel
+
+$$
+E_\lambda=\ker(A-\lambda I).
+$$
+
+It includes zero, unlike the set of eigenvectors. Its dimension is the geometric multiplicity. The multiplicity of $\lambda$ as a root of $\phi_X$ is its algebraic multiplicity. For real symmetric matrices these agree, by the spectral theorem developed later.
+
+For $K_3$, $A=J-I$, with $J$ the all-ones matrix. The vector $\mathbf1=(1,1,1)^T$ has eigenvalue $2$. Every vector with coordinate sum zero satisfies $Jx=0$, so $Ax=-x$. The latter eigenspace has basis $(1,-1,0)^T,(1,0,-1)^T$ and dimension two.
+
+## 6. Spectra and regularity
+
+The spectrum lists eigenvalues with multiplicity. For $K_3$ it is $2,-1,-1$. More generally $K_n$ has eigenvalues $n-1$ once and $-1$ with multiplicity $n-1$ for $n\ge2$.
+
+If $X$ is $k$-regular, each row sum is $k$; hence $A\mathbf1=k\mathbf1$. This is why regularity translates into an eigenvector equation. The converse holds as well. The existence of some eigenvector with eigenvalue $k$ alone does not establish regularity.
+
+## 7. Worked exercises
+<details>
+<summary>Find the adjacency matrix and spectrum of two isolated vertices.</summary>
+
+The matrix is the two-by-two zero matrix. Its characteristic polynomial is $t^2$; its only eigenvalue is zero with multiplicity two, and its eigenspace is all of $\mathbb R^2$.
+
+</details>
+
+<details>
+<summary>Show that the eigenvalues of an undirected graph do not depend on the vertex ordering.</summary>
+
+Relabelling gives $B=PAP^{-1}$. Then $tI-B=P(tI-A)P^{-1}$, so multiplicativity of determinants gives $\det(tI-B)=\det(tI-A)$.
+
+</details>
+
+<details>
+<summary>Why is the all-ones vector not an eigenvector of the path P3?</summary>
+
+Its image is $(1,2,1)^T$, which is not a scalar multiple of $(1,1,1)^T$.
+
+</details>
+
+## Knowledge check
+
+<Quiz lesson="d1" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="spectral-theory/adjacency-matrices" client:visible />

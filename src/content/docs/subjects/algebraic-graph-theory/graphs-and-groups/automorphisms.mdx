@@ -1,0 +1,134 @@
+---
+title: "C3 — Automorphisms and transitivity"
+description: "Automorphisms and transitivity: definitions, visual examples, proofs and practice."
+sidebar:
+  order: 3
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz';
+import Progress from '../../../../../components/Progress';
+import { TransitivityExplorer } from '../../../../../components/mathematics/GraphsAndGroupsLabs';
+
+## Learning objectives
+
+Understand graph automorphisms, vertex and edge orbits, prove that edge-transitive graphs without isolated vertices are vertex-transitive or bipartite, and prove the prime-order Cayley graph theorem.
+
+## 1. Graph symmetries
+
+An isomorphism maps one graph to another while preserving adjacency and non-adjacency. An automorphism is an isomorphism from a graph to itself. It is a permutation of its vertex set; it need not come from a physical rotation or reflection of a particular drawing.
+
+<MathBlock kind="definition" title="Automorphism group">
+
+For a graph $X$, $\operatorname{Aut}(X)$ consists of all bijections $g:V(X)\to V(X)$ satisfying
+
+$$
+u\sim v\iff g(u)\sim g(v).
+$$
+
+The operation is composition of functions.
+
+</MathBlock>
+
+The identity preserves adjacency. Composition and inverses also preserve adjacency in both directions. Hence these permutations form a group.
+
+For $C_4$, the rotations and reflections give eight automorphisms. For $K_n$, every permutation is an automorphism, because all distinct vertices are adjacent. An automorphism preserves vertex degree, distances and cycle lengths. Thus vertices of different degrees cannot be in the same orbit.
+
+## 2. Vertex-transitive and edge-transitive graphs
+
+A graph is vertex-transitive if for any vertices $u,v$ there is an automorphism sending $u$ to $v$. It is edge-transitive if for any unordered edges $\{u,v\}$ and $\{x,y\}$ some automorphism maps the first pair to the second. It may swap the endpoints.
+
+Vertex-transitive graphs must be regular because automorphisms preserve degrees. The converse is false: the disjoint union of a triangle and a square is 2-regular, but vertices in different component sizes cannot be exchanged.
+
+<TransitivityExplorer client:visible />
+
+In a star, the centre has a unique degree, so it cannot move to a leaf. Nevertheless every edge can be mapped to every other by permuting leaves. The cycle has both types of transitivity.
+
+## 3. Edge-transitivity and bipartiteness
+
+<MathBlock kind="theorem" title="Edge-transitive graphs">
+
+A finite edge-transitive graph with no isolated vertices is either vertex-transitive or bipartite (possibly both).
+
+</MathBlock>
+
+**Proof.** Write $G=\operatorname{Aut}(X)$ and choose an edge $\{u,v\}$. (For an empty graph the bipartite conclusion is immediate.) Let $U$ and $W$ be the vertex orbits of $u$ and $v$ under $G$.
+
+Every vertex lies on some edge, because there are no isolated vertices. By edge-transitivity that edge is the image of $\{u,v\}$ under an automorphism. Its endpoints therefore lie in $U$ and $W$. Thus $V(X)=U\cup W$.
+
+If the orbits are equal, $G$ has just one orbit, so the graph is vertex-transitive.
+
+If they are distinct, they are disjoint. Every edge joins a vertex in $U$ to one in $W$, so $(U,W)$ is a bipartition. $\square$
+
+The no-isolated-vertices hypothesis is used to ensure that the endpoints of all edges cover the entire vertex set. For example, a triangle plus an isolated vertex is edge-transitive but neither vertex-transitive nor bipartite.
+
+## 4. Vertex-transitive graphs of prime order
+
+Let $X$ have $p$ vertices, where $p$ is prime, and suppose $X$ is vertex-transitive. We will prove that $X$ is a Cayley graph on a cyclic group of order $p$.
+
+By orbit–stabiliser, for a fixed vertex $v$,
+
+$$
+|\operatorname{Aut}(X)|=p\,|\operatorname{Aut}(X)_v|.
+$$
+
+Hence $p$ divides the automorphism group order. Frobenius's lemma (or Cauchy's theorem) gives an automorphism $a$ of order $p$.
+
+A permutation of order $p$ has disjoint cycles of lengths either 1 or $p$ (each length divides its order). Since $a$ is not the identity and acts on precisely $p$ vertices, it has a single cycle of length $p$.
+
+Label the vertices by $x_i=a^i(v)$ for $i\in\mathbb Z_p$. All these vertices are distinct. Define
+
+$$
+C=\{j\in\mathbb Z_p:x_0\sim x_j\}.
+$$
+
+The graph is simple, so $0\notin C$. If $x_0\sim x_j$, applying $a^{-j}$ gives $x_{-j}\sim x_0$; hence $C=-C$.
+
+For arbitrary $i,j$, apply $a^{-i}$ to the pair:
+
+$$
+x_i\sim x_j\iff x_0\sim x_{j-i}\iff j-i\in C.
+$$
+
+This is exactly the Cayley graph adjacency rule, so $X\cong X(\mathbb Z_p;C)$. $\square$
+
+## 5. What the theorem does and does not say
+
+Every Cayley graph is vertex-transitive. Every vertex-transitive graph of prime order is Cayley. But the prime-order assumption cannot simply be removed. The general criterion is that the automorphism group contains a subgroup acting regularly on vertices, which we study next.
+
+The proof combines three ideas: orbit–stabiliser gives divisibility, Frobenius gives an element of prime order, and the cyclic action provides the labels for a Cayley representation.
+
+## Practice exercises
+
+<details>
+<summary>Why is every vertex-transitive graph regular?</summary>
+
+An automorphism carrying $u$ to $v$ maps their neighbourhoods bijectively, so their degrees agree.
+
+</details>
+
+<details>
+<summary>Is K2,3 vertex-transitive or edge-transitive?</summary>
+
+It is edge-transitive by permuting each part, but not vertex-transitive because the two parts have different degrees.
+
+</details>
+
+<details>
+<summary>Why is an order-7 permutation of seven points a 7-cycle?</summary>
+
+Its cycle lengths divide seven, and it is nonidentity, so one cycle must have length seven.
+
+</details>
+
+<details>
+<summary>Give a vertex-transitive graph on five vertices and its connection set.</summary>
+
+$C_5$ is the Cayley graph on $\mathbb Z_5$ with $C=\{1,4\}$.
+
+</details>
+
+## Knowledge check
+
+<Quiz lesson="c3" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="graphs-and-groups/automorphisms" client:visible />

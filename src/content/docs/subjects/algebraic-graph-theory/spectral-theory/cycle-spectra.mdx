@@ -1,0 +1,132 @@
+---
+title: "D2 — Roots of unity and cycle spectra"
+description: "Roots of unity and cycle spectra: definitions, visual examples and detailed proofs."
+sidebar:
+  order: 2
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz';
+import Progress from '../../../../../components/Progress';
+import { CycleSpectrumExplorer } from '../../../../../components/mathematics/SpectralLabs';
+
+## Learning objectives
+Understand complex roots of unity, construct eigenvectors of cycles, count eigenvalue multiplicities and describe real eigenspaces.
+
+## 1. Complex numbers and the unit circle
+
+A complex number is $a+ib$, where $i^2=-1$. Euler's identity $e^{i\theta}=\cos\theta+i\sin\theta$ locates a point on the unit circle. Multiplication of such numbers adds their angles.
+
+An $n$th root of unity satisfies $z^n=1$. The $n$ distinct roots are $\omega^j$ for $0\le j<n$, where $\omega=e^{2\pi i/n}$. They are equally spaced around the unit circle. For $n=4$ they are $1,i,-1,-i$.
+
+<CycleSpectrumExplorer client:visible />
+
+## 2. The adjacency matrix of a cycle
+
+Let $C_n$ have vertices $0,1,\ldots,n-1$ with $n\ge3$. Each vertex $r$ is adjacent to $r-1$ and $r+1$, with indices reduced modulo $n$.
+
+For a column vector $x$, the adjacency operation is therefore
+
+$$
+(Ax)_r=x_{r-1}+x_{r+1}.
+$$
+
+For $C_4$ this is the matrix
+
+$$
+\begin{pmatrix}0&1&0&1\\1&0&1&0\\0&1&0&1\\1&0&1&0\end{pmatrix}.
+$$
+
+## 3. Constructing eigenvectors
+
+For each $j=0,\ldots,n-1$, define
+
+$$
+z^{(j)}=(1,\omega^j,\omega^{2j},\ldots,\omega^{(n-1)j})^T.
+$$
+
+The coordinate at vertex $r$ is $\omega^{rj}$. The periodic indexing works because $\omega^n=1$. Hence
+
+$$
+\begin{aligned}
+(Az^{(j)})_r&=\omega^{(r-1)j}+\omega^{(r+1)j}\\
+&=(\omega^{-j}+\omega^j)\omega^{rj}\\
+&=2\cos(2\pi j/n)z^{(j)}_r.
+\end{aligned}
+$$
+
+<MathBlock kind="theorem" title="Cycle spectrum">
+
+The eigenvalues of $C_n$, listed with multiplicity, are
+
+$$
+\boxed{\lambda_j=2\cos(2\pi j/n),\quad j=0,\ldots,n-1.}
+$$
+
+</MathBlock>
+
+## 4. Why this list is complete
+
+We have constructed $n$ vectors, but must prove they are independent. Use the complex inner product $\langle x,y\rangle=\sum_r\overline{x_r}y_r$.
+
+For distinct $j,k$,
+
+$$
+\langle z^{(j)},z^{(k)}\rangle=\sum_{r=0}^{n-1}\omega^{r(k-j)}=\frac{1-\omega^{n(k-j)}}{1-\omega^{k-j}}=0.
+$$
+
+The denominator is nonzero because $j\ne k$ modulo $n$. Each vector has squared norm $n$. Thus the $n$ nonzero orthogonal vectors form a basis of $\mathbb C^n$, accounting for the complete spectrum.
+
+## 5. Real eigenspaces and multiplicities
+
+Although the construction uses complex numbers, the eigenvalues are real. Since $A$ is real, the real and imaginary parts of a complex eigenvector are real eigenvectors whenever nonzero.
+
+For $1\le j<n/2$, a basis of the corresponding real eigenspace is
+
+$$
+c_j=(\cos(2\pi jr/n))_{r=0}^{n-1},\qquad s_j=(\sin(2\pi jr/n))_{r=0}^{n-1}.
+$$
+
+These arise from the conjugate pair of modes $j$ and $n-j$. The cosine values strictly decrease on $[0,\pi]$, so there are no other coincidences.
+
+| Mode | Eigenvalue | Multiplicity |
+| --- | --- | --- |
+| $j=0$ | $2$ | 1 |
+| $1\le j<n/2$ | $2\cos(2\pi j/n)$ | 2 |
+| $j=n/2$ (even $n$ only) | $-2$ | 1 |
+
+The exceptional eigenspaces have bases $\mathbf1$ and, for even $n$, $(1,-1,1,-1,\ldots)^T$. There are $\lfloor n/2\rfloor+1$ distinct eigenvalues.
+
+## 6. Worked example: C4
+
+The modes give $2,0,-2,0$. A real eigenbasis is
+
+$$
+\begin{array}{c|c}2&(1,1,1,1)^T\\0&(1,0,-1,0)^T,\ (0,1,0,-1)^T\\-2&(1,-1,1,-1)^T\end{array}
+$$
+
+Check directly by adding the values at each vertex's two neighbours. The characteristic polynomial is $t^2(t-2)(t+2)$.
+
+## 7. Worked example: C5
+
+The eigenvalue 2 occurs once, $2\cos(2\pi/5)=(\sqrt5-1)/2$ twice, and $2\cos(4\pi/5)=-(\sqrt5+1)/2$ twice. The multiplicities sum to five. The two-dimensional eigenspaces have the cosine and sine bases from Section 5.
+
+## 8. Practice
+<details>
+<summary>Find the spectrum of C6.</summary>
+
+The six modes give $2,1,-1,-2,-1,1$. There are four distinct eigenvalues, with multiplicities $1,2,2,1$ in descending order.
+
+</details>
+
+<details>
+<summary>Why does an odd cycle not have eigenvalue −2?</summary>
+
+We need $\cos(2\pi j/n)=-1$, which requires $j=n/2$ in the stated range. That is not an integer for odd $n$.
+
+</details>
+
+## Knowledge check
+
+<Quiz lesson="d2" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="spectral-theory/cycle-spectra" client:visible />

@@ -1,0 +1,134 @@
+---
+title: "D5 — Spectral theorem and matrix polynomials"
+description: "Spectral theorem and matrix polynomials: definitions, visual examples and detailed proofs."
+sidebar:
+  order: 5
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz';
+import Progress from '../../../../../components/Progress';
+import { PolynomialExplorer } from '../../../../../components/mathematics/SpectralLabs';
+
+## Learning objectives
+Understand orthogonal diagonalisation, evaluate polynomials at matrices, and prove that the product over distinct eigenvalues annihilates a symmetric matrix.
+
+## 1. Symmetric matrices and orthogonality
+
+A real matrix $A$ is symmetric when $A^T=A$. Adjacency matrices of undirected graphs are symmetric. For real column vectors $x,y$, symmetry implies $x^TAy=(Ax)^Ty$.
+
+If $Ax=\lambda x$ and $Ay=\mu y$, then
+
+$$
+\mu x^Ty=x^TAy=(Ax)^Ty=\lambda x^Ty.
+$$
+
+If $\lambda\ne\mu$, we get $x^Ty=0$. Thus eigenvectors belonging to distinct eigenvalues are orthogonal. Within a repeated eigenspace an orthonormal basis can be selected by Gram–Schmidt.
+
+## 2. The spectral theorem
+
+<MathBlock kind="theorem" title="Real spectral theorem">
+
+Every real symmetric $n\times n$ matrix admits an orthonormal basis of real eigenvectors. Equivalently there is an orthogonal matrix $Q$ and a real diagonal matrix $D$ such that
+
+$$
+A=QDQ^T,\qquad Q^TQ=I.
+$$
+
+</MathBlock>
+
+The columns of $Q$ are eigenvectors of unit length. The diagonal entries of $D$ are their eigenvalues, repeated according to multiplicity. Multiplying a vector by $Q^T$ expresses it in the eigenbasis; multiplying by $D$ scales those coordinates independently; multiplying by $Q$ returns to the original basis.
+
+### Why the theorem holds
+
+For a nonzero-dimensional real space, maximise $x^TAx$ over the unit sphere. A maximum exists by compactness. If $q$ is a maximiser, for every unit $y\perp q$ consider $x(t)=q\cos t+y\sin t$. The derivative of $x(t)^TAx(t)$ at zero is $2y^TAq$, which must vanish. Hence $Aq$ is parallel to $q$, so $q$ is a real eigenvector. The orthogonal complement of $q$ is invariant under $A$, since $q^TAy=(Aq)^Ty=0$ for $y\perp q$. The restriction remains symmetric. Induction on dimension gives the required orthonormal basis.
+
+## 3. A worked diagonalisation
+
+For the graph $K_2$,
+
+$$
+A=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad Q=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad D=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+$$
+
+Check that $AQ=QD$, and hence $A=QDQ^T$. As $Q^TQ=I$, successive factors cancel when multiplying powers:
+
+$$
+A^2=QDQ^TQDQ^T=QD^2Q^T.
+$$
+
+Generally $A^j=QD^jQ^T$ for every nonnegative integer $j$.
+
+## 4. What is a matrix polynomial?
+
+Given a scalar polynomial $p(t)=c_0+c_1t+\cdots+c_rt^r$, define
+
+$$
+p(A)=c_0I+c_1A+\cdots+c_rA^r.
+$$
+
+The constant term must be multiplied by the identity matrix, not added to every entry. For example, $p(t)=t^2-1$ gives $p(A)=A^2-I$.
+
+<PolynomialExplorer client:visible />
+
+For $K_2$, $A^2=I$, so $A^2-I=0$. The polynomial $t-1$ does not annihilate $A$ because it fails to vanish at eigenvalue $-1$.
+
+## 5. Polynomials act separately on eigenspaces
+
+If $Ax=\lambda x$, repeated multiplication yields $A^jx=\lambda^jx$. Thus
+
+$$
+\begin{aligned}
+p(A)x&=\sum_{j=0}^r c_j A^j x\\
+&=\sum_{j=0}^r c_j\lambda^jx\\
+&=p(\lambda)x.
+\end{aligned}
+$$
+
+In the eigenbasis the whole matrix is $p(A)=Qp(D)Q^T$, and $p(D)$ is diagonal with entries $p(\lambda_i)$.
+
+## 6. Main theorem: annihilation by distinct eigenvalues
+
+<MathBlock kind="theorem" title="Annihilating polynomial">
+
+Let $A$ be a real symmetric matrix with distinct eigenvalues $\lambda_1,\ldots,\lambda_s$. If
+
+$$
+p(t)=\prod_{i=1}^s(t-\lambda_i),
+$$
+
+then $p(A)=0$.
+
+</MathBlock>
+
+**Proof.** Choose an orthonormal eigenbasis $q_1,\ldots,q_n$. For each basis vector $q_j$ with eigenvalue $\mu_j$, $p(A)q_j=p(\mu_j)q_j=0$ because $\mu_j$ is one of the roots. A linear transformation that sends every vector of a basis to zero sends every vector to zero. Hence $p(A)=0$. $\square$
+
+This argument explains why each distinct eigenvalue needs to occur only once, even when its multiplicity is greater than one.
+
+## 7. Minimal polynomial versus characteristic polynomial
+
+The minimal polynomial is the monic polynomial of smallest degree that annihilates $A$. If $q(A)=0$, applying it to a nonzero eigenvector forces $q(\lambda_i)=0$ for each distinct eigenvalue. Therefore every factor $t-\lambda_i$ divides $q(t)$. The previous theorem shows that their product already annihilates $A$. Thus for symmetric matrices the minimal polynomial is exactly that product.
+
+For $K_3$, the characteristic polynomial is $(t-2)(t+1)^2$ but the minimal polynomial is $(t-2)(t+1)=t^2-t-2$. Indeed $A^2=A+2I$. Diagonal entries of $A^2$ are two, and off-diagonal entries are one.
+
+Symmetry is essential to this particular result. For the nonsymmetric matrix $B=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, the only eigenvalue is zero, but $B\ne0$. The minimal polynomial is $t^2$, not $t$.
+
+## 8. Practice
+<details>
+<summary>Find the minimal polynomial of the adjacency matrix of C4.</summary>
+
+Its distinct eigenvalues are $2,0,-2$. The polynomial is $t(t-2)(t+2)=t^3-4t$. Hence $A^3=4A$.
+
+</details>
+
+<details>
+<summary>Why does p(A) vanish if it vanishes on an eigenbasis?</summary>
+
+Every vector is a linear combination of the basis vectors. Linearity then forces its image under $p(A)$ to vanish as well.
+
+</details>
+
+## Knowledge check
+
+<Quiz lesson="d5" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="spectral-theory/matrix-polynomials" client:visible />

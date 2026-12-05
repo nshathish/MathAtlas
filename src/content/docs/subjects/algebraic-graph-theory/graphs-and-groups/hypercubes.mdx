@@ -1,0 +1,142 @@
+---
+title: "C1 — Hypercubes, Hamiltonian cycles and induction"
+description: "Hypercubes, Hamiltonian cycles and induction: definitions, visual examples, proofs and practice."
+sidebar:
+  order: 1
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz';
+import Progress from '../../../../../components/Progress';
+import { HypercubeExplorer } from '../../../../../components/mathematics/GraphsAndGroupsLabs';
+
+## Learning objectives
+
+Understand binary strings, hypercube adjacency, Hamming distance, Hamiltonian cycles, and the inductive construction of a Hamiltonian cycle in every hypercube of dimension at least two.
+
+## 1. Building a hypercube
+
+A binary string is a sequence of zeros and ones. The strings of length two are $00,01,10,11$. Two strings differ in one coordinate if exactly one bit changes. For instance, $00$ and $01$ differ in their second bit, whereas $00$ and $11$ differ in both bits.
+
+<MathBlock kind="definition" title="Hypercube">
+
+The hypercube $Q_k$ has vertex set $\{0,1\}^k$. Two distinct vertices are adjacent precisely when they differ in exactly one coordinate.
+
+</MathBlock>
+
+For $Q_1$, the vertices 0 and 1 form a single edge. For $Q_2$, the edges form the cycle $00-01-11-10-00$. For $Q_3$, the eight strings form a cube. Higher dimensions are abstract graphs; a drawing with crossings does not change adjacency.
+
+There are two choices per coordinate, so $|V(Q_k)|=2^k$. At each vertex exactly $k$ bits can be flipped. Thus the graph is $k$-regular, and by the handshaking lemma
+
+$$
+|E(Q_k)|=\frac{k2^k}{2}=k2^{k-1}.
+$$
+
+| Dimension | Vertices | Edges | Degree |
+| --- | ---: | ---: | ---: |
+| 1 | 2 | 1 | 1 |
+| 2 | 4 | 4 | 2 |
+| 3 | 8 | 12 | 3 |
+| 4 | 16 | 32 | 4 |
+
+## 2. Distance and bipartiteness
+
+The Hamming distance is the number of coordinates in which two strings differ. Every edge changes just one bit, so any walk from $x$ to $y$ must have length at least their Hamming distance. Flipping each differing coordinate once constructs a path of precisely that length. Hence graph distance equals Hamming distance. In particular, the cube is connected and has diameter $k$ (opposite strings differ in every bit).
+
+The number of ones in a string is its Hamming weight. Each edge changes the parity of the weight. The even-weight and odd-weight strings give a bipartition, so all cycles have even length.
+
+## 3. Hamiltonian versus Eulerian
+
+A Hamiltonian path visits every vertex exactly once. A Hamiltonian cycle visits every vertex exactly once before returning to its starting vertex. An Eulerian circuit instead uses every edge exactly once. These are different properties: a Hamiltonian cycle may leave many edges unused.
+
+For $Q_3$, the following sequence is a Hamiltonian cycle:
+
+$$
+000\to001\to011\to010\to110\to111\to101\to100\to000.
+$$
+
+All eight distinct strings occur, and even the final return changes exactly one bit.
+
+<HypercubeExplorer client:visible />
+
+The orange edges trace the cycle. Other edges remain in the graph, but are not used by this cycle. The two vertex colours show how the first bit splits the graph into two smaller cubes.
+
+## 4. The recursive structure
+
+Partition the vertices of $Q_{k+1}$ by their first bit. The vertices $0x$ form one copy of $Q_k$ and the vertices $1x$ form another. Between the copies there is exactly one matching edge $0x-1x$ for every string $x$.
+
+Suppose a Hamiltonian cycle in $Q_k$ is $x_0,x_1,\ldots,x_{N-1},x_0$, where $N=2^k$. In the first copy, follow the cycle without its closing edge. Cross to the second copy at the last vertex, traverse the reversed sequence, then cross back to the beginning.
+
+$$
+\begin{aligned}
+0x_0&\to0x_1\to\cdots\to0x_{N-1}\\
+&\to1x_{N-1}\to\cdots\to1x_1\to1x_0\to0x_0.
+\end{aligned}
+$$
+
+Inside each copy, adjacency is inherited from $Q_k$. The two cross-copy edges change only the first bit. The copies are disjoint, so no vertex repeats before the final return.
+
+## 5. Formal proof by induction
+
+<MathBlock kind="theorem" title="Hamiltonicity of hypercubes">
+
+For every integer $k\geq2$, $Q_k$ has a Hamiltonian cycle.
+
+</MathBlock>
+
+**Base case:** $Q_2$ is the cycle $00,01,11,10,00$, so the assertion holds for $k=2$.
+
+**Inductive hypothesis:** suppose $Q_k$ has a Hamiltonian cycle for some $k\geq2$.
+
+**Inductive step:** use the two copies and the reversed traversal described above. This gives a closed sequence containing all $2^{k+1}$ vertices of $Q_{k+1}$ exactly once before the return. Every consecutive pair is adjacent. Therefore it is a Hamiltonian cycle.
+
+By mathematical induction the result holds for all $k\geq2$. $\square$
+
+The lower bound matters: $Q_1$ has only two vertices and a single edge, so it has no cycle in the usual simple-graph sense.
+
+## 6. Gray codes
+
+A binary Gray code lists all binary strings so that consecutive strings differ in just one bit. The reflected construction starts with $0,1$; prefix 0 to the old list and prefix 1 to its reverse. This gives $00,01,11,10$ and then the eight-string sequence above. For dimension at least two it is cyclic, giving a Hamiltonian cycle. This is the sequence used by the explorer.
+
+## Key results
+
+$$
+|V(Q_k)|=2^k,\quad |E(Q_k)|=k2^{k-1},\quad \operatorname{diam}(Q_k)=k.
+$$
+
+The hypercube is bipartite and $k$-regular, and is Hamiltonian for $k\geq2$.
+
+## Practice exercises
+
+<details>
+<summary>Count the vertices and edges of Q5.</summary>
+
+$2^5=32$ vertices and $5\cdot2^4=80$ edges.
+
+</details>
+
+<details>
+<summary>Find the distance from 0101 to 1100.</summary>
+
+The first and fourth bits differ, so the distance is two.
+
+</details>
+
+<details>
+<summary>Why does a Hamiltonian cycle in Q3 not use every edge?</summary>
+
+It has eight edges, but the cube contains twelve.
+
+</details>
+
+<details>
+<summary>Why are the two cross-copy edges valid in the induction?</summary>
+
+Each joins $0x$ to $1x$ for the same suffix $x$, so just one coordinate differs.
+
+</details>
+
+## Knowledge check
+
+<Quiz lesson="c1" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="graphs-and-groups/hypercubes" client:visible />
