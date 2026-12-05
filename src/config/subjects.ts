@@ -79,10 +79,26 @@ export const subjects: Subject[] = [
             path: 'group-theory/finite-groups',
             quiz: 'b1',
           },
-          { title: 'Permutations, transitivity and fixed points' },
-          { title: 'Actions, orbits, stabilisers and Burnside’s lemma' },
-          { title: 'Blocks and primitive groups' },
-          { title: 'Transpositions, conjugation and symmetric groups' },
+          {
+            title: 'Permutations, transitivity and fixed points',
+            path: 'group-theory/permutation-groups',
+            quiz: 'b2',
+          },
+          {
+            title: 'Actions, orbits, stabilisers and Burnside’s lemma',
+            path: 'group-theory/group-actions',
+            quiz: 'b3',
+          },
+          {
+            title: 'Blocks and primitive groups',
+            path: 'group-theory/primitive-groups',
+            quiz: 'b4',
+          },
+          {
+            title: 'Transpositions, conjugation and symmetric groups',
+            path: 'group-theory/symmetric-groups',
+            quiz: 'b5',
+          },
         ],
       },
       {
@@ -111,14 +127,19 @@ export const subjects: Subject[] = [
     ],
   },
 ];
+
 export const subjectUrl = (id: string) => `/subjects/${id}/`;
+
 export const getSubject = (id: string) => subjects.find((s) => s.id === id);
+
 export const availableLessons = (subject: Subject) =>
   subject.chapters.flatMap((c) =>
     c.lessons.filter((l): l is Lesson & { path: string } => Boolean(l.path)),
   );
+
 export const plannedCount = (subject: Subject) =>
   subject.chapters.reduce((n, c) => n + c.lessons.length, 0);
+
 export const sidebarFor = (subject: Subject) => ({
   label: subject.title,
   items: [
