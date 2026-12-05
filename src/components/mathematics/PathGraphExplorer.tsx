@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import MathFormula from '../MathFormula.jsx';
+import MathFormula from '../MathFormula.tsx';
 export default function PathGraphExplorer(){
  const [n,setN]=useState(5);
  const xs=Array.from({length:n},(_,i)=>20+i*300/(n-1));

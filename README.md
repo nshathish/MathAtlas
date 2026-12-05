@@ -11,6 +11,7 @@ Navigate the world of mathematics. A multi-subject static learning library using
 npm install
 npm audit
 npm test
+npm run check
 npm run dev
 ```
 
@@ -23,10 +24,12 @@ npm run preview
 
 Search is indexed during the production build. Check it in production preview. Commit the generated `package-lock.json` and use `npm ci` for reproducible installations. Do not blindly apply forced dependency upgrades.
 
+Source modules use TypeScript (`.ts`) and React components use TSX. Astro pages remain `.astro`; the Node.js tests remain `.mjs` and load the TypeScript modules using Node's built-in type stripping. Run `npm run check` to check Astro and TypeScript diagnostics.
+
 ## Design and architecture
 
 - Custom responsive portal homepage using Starlight's splash template and native global header, search and theme controls.
-- Subject catalogue and ordered learning pathways driven by `src/config/subjects.mjs`.
+- Subject catalogue and ordered learning pathways driven by `src/config/subjects.ts`.
 - A Starlight route middleware filters sidebar and pagination to the current subject.
 - Subject overview pages, chapter groups and individual MDX lessons have independent URLs.
 - Reusable semantic mathematics callouts, interactive graph labs, quizzes and subject-scoped browser progress.
@@ -36,7 +39,7 @@ Search is indexed during the production build. Check it in production preview. C
 ```text
 src/
   assets/logo.svg
-  config/subjects.mjs
+  config/subjects.ts
   routeData.ts
   content/docs/
     index.mdx
@@ -52,11 +55,11 @@ src/
   components/
     portal/
     mathematics/MathBlock.astro
-    Labs.jsx
-    Graph.jsx
-    MathFormula.jsx
-    Progress.jsx
-    Quiz.jsx
+    Labs.tsx
+    Graph.tsx
+    MathFormula.tsx
+    Progress.tsx
+    Quiz.tsx
   lib/
   styles/custom.css
 public/favicon.svg
@@ -66,7 +69,7 @@ tests/
 
 ## Add a new subject
 
-1. Add a subject object to the `subjects` array in `src/config/subjects.mjs`. IDs must be unique. Example:
+1. Add a subject object to the `subjects` array in `src/config/subjects.ts`. IDs must be unique. Example:
 
 ```js
 {
@@ -99,7 +102,7 @@ import SubjectOverview from '../../../../components/portal/SubjectOverview.astro
 title: Vector spaces
 ---
 import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
-import Progress from '../../../../../components/Progress.jsx';
+import Progress from '../../../../../components/Progress.tsx';
 
 <MathBlock kind="definition" title="Vector spaces">
 
@@ -114,11 +117,11 @@ $$
 <Progress subject="linear-algebra" lesson="foundations/vector-spaces" client:visible />
 ```
 
-The portal, subject pathway, sidebar and progress totals derive from the registry. No layout or routing changes are needed. Add quiz keys to `src/lib/quizzes.mjs` and set the optional registry `quiz` field if you add a quiz. Use unique quiz keys for new subjects. To publish the next lesson in an existing chapter, add its MDX file and set its `path` in the registry. All registered lesson paths must correspond to actual MDX files; run `npm test` to check this. Restart the dev server if changing the catalogue does not immediately refresh the configuration.
+The portal, subject pathway, sidebar and progress totals derive from the registry. No layout or routing changes are needed. Add quiz keys to `src/lib/quizzes.ts` and set the optional registry `quiz` field if you add a quiz. Use unique quiz keys for new subjects. To publish the next lesson in an existing chapter, add its MDX file and set its `path` in the registry. All registered lesson paths must correspond to actual MDX files; run `npm test` to check this. Restart the dev server if changing the catalogue does not immediately refresh the configuration.
 
 ## Mathematics
 
-Use `$...$` for inline math and `$$` on separate lines for display math. Static MDX is processed by unified, remark-math, a KaTeX validation plugin and rehype-katex. Dynamic equations use `MathFormula.jsx`. Use `MathBlock` with `kind="definition"`, `theorem`, `proof`, `example`, `exercise` or `result` for consistent semantic styling. Avoid raw untrusted HTML. Wide equations scroll horizontally. Check the mathematics showcase after framework changes.
+Use `$...$` for inline math and `$$` on separate lines for display math. Static MDX is processed by unified, remark-math, a KaTeX validation plugin and rehype-katex. Dynamic equations use `MathFormula.tsx`. Use `MathBlock` with `kind="definition"`, `theorem`, `proof`, `example`, `exercise` or `result` for consistent semantic styling. Avoid raw untrusted HTML. Wide equations scroll horizontally. Check the mathematics showcase after framework changes.
 
 ## Cloudflare Pages
 

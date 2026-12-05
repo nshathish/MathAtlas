@@ -1,6 +1,26 @@
+import type { QuizId } from '../lib/quizzes.ts';
+
+export interface Lesson {
+  title: string;
+  path?: string;
+  quiz?: QuizId;
+}
+
+export interface Subject {
+  id: string;
+  title: string;
+  icon: string;
+  description: string;
+  introduction: string;
+  level: string;
+  color?: string;
+  notes?: { title: string; path: string }[];
+  chapters: { id: string; title: string; lessons: Lesson[] }[];
+}
+
 // Central catalogue: register a subject and its chapters here. Each lesson path
 // is relative to that subject. Planned entries have no path until published.
-export const subjects = [{
+export const subjects: Subject[] = [{
   id: 'algebraic-graph-theory', title: 'Algebraic Graph Theory', icon: 'network',
   description: 'Graphs, symmetry, groups and spectra.',
   introduction: 'Discover the connections between graphs, algebraic structures, symmetry and linear algebra through rigorous notes, worked examples and interactive laboratories.',
@@ -29,11 +49,11 @@ export const subjects = [{
     ]},
   ],
 }];
-export const subjectUrl = id => `/subjects/${id}/`;
-export const getSubject = id => subjects.find(s=>s.id===id);
-export const availableLessons = subject => subject.chapters.flatMap(c=>c.lessons.filter(l=>l.path));
-export const plannedCount = subject => subject.chapters.reduce((n,c)=>n+c.lessons.length,0);
-export const sidebarFor = subject => ({label:subject.title,items:[
+export const subjectUrl = (id: string) => `/subjects/${id}/`;
+export const getSubject = (id: string) => subjects.find(s=>s.id===id);
+export const availableLessons = (subject: Subject) => subject.chapters.flatMap(c=>c.lessons.filter((l): l is Lesson & {path: string} => Boolean(l.path)));
+export const plannedCount = (subject: Subject) => subject.chapters.reduce((n,c)=>n+c.lessons.length,0);
+export const sidebarFor = (subject: Subject) => ({label:subject.title,items:[
   {label:'Subject overview',slug:`subjects/${subject.id}`},
   ...subject.chapters.filter(c=>c.lessons.some(l=>l.path)).map(c=>({label:c.title,items:c.lessons.filter(l=>l.path).map(l=>({label:l.title,slug:`subjects/${subject.id}/${l.path}`}))})),
   ...(subject.notes?.length ? [{label:'Supplementary notes',collapsed:false,items:subject.notes.map(n=>({label:n.title,slug:`subjects/${subject.id}/${n.path}`}))}] : []),

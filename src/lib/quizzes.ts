@@ -1,5 +1,6 @@
 // String.raw preserves all LaTeX commands in questions and feedback.
 const t=String.raw;
+export type QuizQuestion = [question: string, options: string[], answer: number, explanation: string];
 export const quizzes={
 a1:[
 [t`How many edges does $K_8$ have?`,['16','28','56'],1,t`$8\times7/2=28$.`],
@@ -42,4 +43,5 @@ a5:[
 ['Does satisfying the ordinary planar edge inequality prove planarity?',['Yes','No'],1,'Necessary, not sufficient.'],
 ['Why include the exterior face?',['Extra vertex','It is a region of the plane embedding','It has degree zero'],1,'The exterior counts as a face.'],
 ['How many times does a bridge contribute to its incident face degree?',['0','1','2','4'],2,'Both sides are counted.']]
-};
+} satisfies Record<string, QuizQuestion[]>;
+export type QuizId = keyof typeof quizzes;
