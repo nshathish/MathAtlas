@@ -5,6 +5,7 @@ sidebar:
   order: 5
 ---
 import {EulerLab,PlanarLab,NonPlanarComparison,DiagramGallery} from '../../../../../components/Labs.jsx';
+import SupplementaryReading from '../../../../../components/mathematics/SupplementaryReading.astro';
 import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
 import Quiz from '../../../../../components/Quiz.jsx';
 import Progress from '../../../../../components/Progress.jsx';
@@ -96,6 +97,8 @@ Girth is the length of a shortest cycle, whereas diameter is the largest shortes
 
 A bipartite graph has a partition into independent vertex sets $U,W$, and every edge goes between the two sets. Traversing a cycle alternates between $U$ and $W$. Returning to the initial set requires an even number of steps, so bipartite graphs have no odd cycles. In particular, a simple bipartite graph containing a cycle has girth at least four.
 
+<SupplementaryReading title="What is a complete bipartite graph?" description="Understand K_{m,n}, star graphs, degrees, cycles and planarity with an interactive explorer." href="/subjects/algebraic-graph-theory/notes/complete-bipartite-graphs/" />
+
 ## 7. Girth and face degrees
 
 Suppose $X$ is connected, simple and planar with finite girth $g$. In a plane embedding every face boundary contains a cycle, although its boundary walk may repeat vertices and edges. Consequently,
@@ -177,6 +180,7 @@ To prove non-planarity, assume a plane embedding exists, determine the graph inv
 ## 11. Practice proof exercises
 
 <details>
+
 <summary>A connected cubic plane graph has 20 vertices. Find its edges and faces.</summary>
 
 Handshaking gives $2e=3\times20=60$, so $e=30$. Euler gives $f=2-20+30=12$.
@@ -184,6 +188,7 @@ Handshaking gives $2e=3\times20=60$, so $e=30$. Euler gives $f=2-20+30=12$.
 </details>
 
 <details>
+
 <summary>Derive the edge bound for connected planar graphs with finite girth at least six.</summary>
 
 $$
@@ -193,6 +198,7 @@ $$
 </details>
 
 <details>
+
 <summary>Prove K₄,₄ is non-planar.</summary>
 
 It has $v=8,e=16,g=4$. Planarity would require $16\leq2(8)-4=12$, a contradiction.
@@ -200,6 +206,7 @@ It has $v=8,e=16,g=4$. Planarity would require $16\leq2(8)-4=12$, a contradictio
 </details>
 
 <details>
+
 <summary>Suppose every face of a connected plane graph has degree three. Derive its edge count.</summary>
 
 $$
@@ -209,6 +216,7 @@ $$
 </details>
 
 <details>
+
 <summary>A connected cubic plane graph has only pentagonal faces. Determine its order.</summary>
 
 $$

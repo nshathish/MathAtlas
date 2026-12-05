@@ -1,0 +1,16 @@
+---
+interface Props { title: string; description: string; href: string }
+const {title, description, href} = Astro.props;
+---
+<a class="supplementary-reading" href={href}>
+  <span class="reading-label"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2zM12 6v15"/></svg> Supplementary reading</span>
+  <strong>{title}</strong>
+  <span>{description}</span>
+  <span class="reading-label">Read supplementary note →</span>
+</a>
+<style>
+.supplementary-reading {display:grid;gap:.45rem;padding:1rem 1.2rem;margin:1.2rem 0;border:1px solid var(--ma-border,var(--sl-color-gray-5));border-inline-start:4px solid var(--ma-indigo,var(--sl-color-accent));border-radius:.7rem;background:var(--ma-card,var(--sl-color-gray-6));color:var(--sl-color-white);text-decoration:none;}
+.supplementary-reading > * {margin:0;}
+.supplementary-reading:hover {border-color:var(--sl-color-accent);}
+.reading-label {display:flex;align-items:center;gap:.5rem;color:var(--sl-color-accent-high);font-size:.85rem;font-weight:650;}
+</style>

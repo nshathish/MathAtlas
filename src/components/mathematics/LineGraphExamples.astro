@@ -1,0 +1,51 @@
+---
+const { kind } = Astro.props;
+const palette = ['#2563eb', '#b45309', '#16834b', '#9333ea', '#0891b2'];
+const ring = (n: number) => Array.from({length:n}, (_,i) => [110+65*Math.cos(2*Math.PI*i/n-Math.PI/2),100+65*Math.sin(2*Math.PI*i/n-Math.PI/2)]);
+const cases = {
+  path: {name:'Path P₄', result:'Path P₃', points:[[25,100],[80,100],[140,100],[195,100]], edges:[[0,1],[1,2],[2,3]], labels:['a','b','c','d'], out:[[45,100],[110,100],[175,100]]},
+  star: {name:'Star K₁,₄', result:'Complete graph K₄', points:[[110,100],[110,30],[180,100],[110,170],[40,100]], edges:[[0,1],[0,2],[0,3],[0,4]], labels:['c','a','b','d','e'], out:[[45,35],[175,35],[175,165],[45,165]]},
+  cycle: {name:'Cycle C₅', result:'Cycle C₅', points:ring(5), edges:[[0,1],[1,2],[2,3],[3,4],[4,0]], labels:['a','b','c','d','e'], out:ring(5)}
+};
+const g = cases[kind as keyof typeof cases];
+const lineEdges = g.edges.flatMap((e,i) => g.edges.flatMap((f,j) => j>i && e.some(v=>f.includes(v)) ? [[i,j]] : []));
+---
+<figure class="line-example">
+  <div class="line-pair">
+    <div class="line-panel">
+      <strong>{g.name}</strong>
+      <svg viewBox="0 0 220 200" role="img" aria-label={`Original ${g.name} with coloured labelled edges`}>
+        {g.edges.map(([a,b],i) => <line x1={g.points[a][0]} y1={g.points[a][1]} x2={g.points[b][0]} y2={g.points[b][1]} stroke={palette[i]} stroke-width="3.5" />)}
+        {g.edges.map(([a,b],i) => {
+          const [x,y]=g.points[a], [u,v]=g.points[b];
+          const length=Math.hypot(u-x,v-y);
+          return <text x={(x+u)/2-13*(v-y)/length} y={(y+v)/2+13*(u-x)/length+4} fill="currentColor" font-size="12" text-anchor="middle">{`e${i+1}`}</text>;
+        })}
+        {g.points.map(([x,y],i)=><g><circle cx={x} cy={y} r="12" fill="#475569"/><text x={x} y={y+4} fill="white" text-anchor="middle" font-size="12">{g.labels[i]}</text></g>)}
+      </svg>
+      <small>{g.points.length} vertices · {g.edges.length} edges</small>
+    </div>
+    <span class="line-arrow" aria-hidden="true">→</span>
+    <div class="line-panel">
+      <strong>{g.result}</strong>
+      <svg viewBox="0 0 220 200" role="img" aria-label={`Resulting line graph: ${g.result}`}>
+        {lineEdges.map(([a,b])=><line x1={g.out[a][0]} y1={g.out[a][1]} x2={g.out[b][0]} y2={g.out[b][1]} stroke="currentColor" stroke-opacity=".65" stroke-width="2.5"/>)}
+        {g.out.map(([x,y],i)=><g><circle cx={x} cy={y} r="15" fill={palette[i]}/><text x={x} y={y+4} fill="white" text-anchor="middle" font-size="12">{`e${i+1}`}</text></g>)}
+      </svg>
+      <small>{g.out.length} vertices · {lineEdges.length} edges</small>
+    </div>
+  </div>
+  <figcaption>Each coloured edge on the left becomes the matching coloured vertex on the right.</figcaption>
+</figure>
+<style>
+.line-example { border:1px solid var(--ma-border); border-radius:.85rem; padding:1rem; background:var(--ma-card); margin:1.25rem 0; }
+.line-pair { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:.5rem; }
+.line-panel { display:flex; flex-direction:column; align-items:center; text-align:center; min-width:0; gap:.25rem; }
+.line-example .line-panel > *, .line-example .line-pair > * { margin:0; }
+.line-panel strong { color:var(--ma-indigo); }
+.line-panel svg { display:block; width:100%; max-width:260px; height:auto; }
+.line-panel small, figcaption { color:var(--ma-muted); font-size:.85rem; }
+.line-arrow { font-size:1.8rem; color:var(--ma-indigo); }
+figcaption { text-align:center; margin-top:.75rem; }
+@media(max-width:420px) { .line-pair { grid-template-columns:1fr; } .line-arrow { transform:rotate(90deg); justify-self:center; } }
+</style>

@@ -10,7 +10,18 @@ test('subject registry IDs, lesson paths, quizzes and content files are consiste
   assert.ok(existsSync(new URL(`subjects/${s.id}/index.mdx`,docs)));
   const lessons=availableLessons(s);assert.equal(new Set(lessons.map(l=>l.path)).size,lessons.length);
   for(const l of lessons){const file=new URL(`subjects/${s.id}/${l.path}.mdx`,docs);assert.ok(existsSync(file),file.pathname);const source=readFileSync(file,'utf8');assert.ok(source.includes(`subject="${s.id}"`));assert.ok(source.includes(`lesson="${l.path}"`));if(l.quiz)assert.ok(quizzes[l.quiz]?.length);}
-  assert.equal(sidebarFor(s).items.slice(1).flatMap(c=>c.items).length,lessons.length);
+  const groups=sidebarFor(s).items.slice(1);
+  const noteGroup=groups.find(c=>c.label==='Supplementary notes');
+  assert.equal(groups.filter(c=>c.label!=='Supplementary notes').flatMap(c=>c.items).length,lessons.length);
+  assert.equal(noteGroup?.items.length??0,s.notes?.length??0);
+  for(const note of s.notes??[]){
+    const file=new URL(`subjects/${s.id}/${note.path}.mdx`,docs);
+    assert.ok(existsSync(file),file.pathname);
+    assert.ok(!lessons.some(l=>l.path===note.path));
+    const source=readFileSync(file,'utf8');
+    assert.match(source,/^prev: false$/m);assert.match(source,/^next: false$/m);
+    assert.ok(noteGroup.items.some(i=>i.slug===`subjects/${s.id}/${note.path}`));
+  }
  }
 });
 test('initial subject retains the published lessons and complete learning pathway',()=>{const s=subjects.find(s=>s.id==='algebraic-graph-theory');assert.ok(s);assert.ok(availableLessons(s).length>=5);assert.ok(plannedCount(s)>=21);});
