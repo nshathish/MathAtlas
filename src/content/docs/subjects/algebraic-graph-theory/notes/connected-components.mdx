@@ -1,0 +1,147 @@
+---
+title: Connected components
+description: Connected graphs, disconnected islands, maximal connected subgraphs and line graphs.
+prev: false
+next: false
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import ConnectedComponentsExplorer, { ComponentDiagram, ComponentLineGraphDiagram } from '../../../../../components/mathematics/ConnectedComponentsExplorer.jsx';
+
+[← Return to Section 5 — Connected components](/subjects/algebraic-graph-theory/foundations/line-graphs/#5-connected-components)
+
+**Supplementary note.** Optional background reading. All graphs here are finite, simple and undirected.
+
+## 1. Connected graph
+
+<MathBlock kind="definition">
+
+A graph is **connected** if a path exists between every pair of vertices. A **connected component** is a maximal connected subgraph: an entire connected island that cannot be extended to a larger connected subgraph.
+
+</MathBlock>
+
+Consider a graph $X$ with seven vertices.
+
+<ComponentDiagram />
+
+Starting at vertex $a$, we can reach $g$ by following the path
+
+$$
+a\to c\to d\to e\to f\to g.
+$$
+
+Similarly, every other pair of vertices can be joined by a path. The entire graph forms one connected component.
+
+## 2. Splitting into disconnected components
+
+Remove the edge $\{c,d\}$. This edge is a **bridge**, because removing it increases the number of connected components.
+
+<ComponentDiagram bridge={false} />
+
+The dashed red marker indicates the removed edge, not an edge in the resulting graph. We now have two separate islands.
+
+| Component | Vertex set | Structure |
+|---|---|---|
+| $X_1$ | $\{a,b,c\}$ | Cycle $C_3$ |
+| $X_2$ | $\{d,e,f,g\}$ | Path $P_4$ |
+
+Within each component, every vertex can reach every other vertex of that component. But there is no path from $a$ to $g$.
+
+If $Y=X-\{c,d\}$ denotes the graph obtained by deleting this edge, then
+
+$$
+\boxed{Y\cong C_3\sqcup P_4}.
+$$
+
+The symbol $\sqcup$ denotes disjoint union. Removing an arbitrary edge need not disconnect a graph: for example, deleting one edge of the triangle leaves its three vertices connected.
+
+## 3. Interactive demonstration
+
+Remove or restore the two bridges and observe how the components change. Removing both yields three components: a triangle, a three-vertex path and an isolated vertex.
+
+<ConnectedComponentsExplorer client:visible />
+
+When both bridges are removed, the resulting graph is isomorphic to
+
+$$
+C_3\sqcup P_3\sqcup K_1.
+$$
+
+An isolated vertex is a component in its own right.
+
+## 4. What does maximal connected subgraph mean?
+
+<ComponentDiagram bridge={false} maximal={true} />
+
+The orange subgraph containing $a$ and $b$ is connected. However, it is not maximal: we can include vertex $c$ and its incident edges while preserving connectedness.
+
+Once we include all three vertices and all their edges, the connected subgraph cannot be extended further within this graph. There is no edge connecting it to the other island.
+
+| Vertex set (induced subgraph) | Connected? | Maximal connected? |
+|---|---|---|
+| $\{a\}$ | Yes | No |
+| $\{a,b\}$ | Yes | No |
+| $\{a,b,c\}$ | Yes | Yes |
+| $\{a,b,c,d\}$ | No | No |
+
+**Maximal** does not mean **maximum**. A maximal connected subgraph cannot be extended while remaining connected; it need not be the largest component. Here the triangle and the four-vertex path are both maximal connected subgraphs, even though they have different orders.
+
+## 5. Connection to line graphs
+
+Consider the graph
+
+$$
+X=C_3\sqcup P_3\sqcup K_1.
+$$
+
+<ComponentLineGraphDiagram />
+
+| Property | Original graph | Line graph |
+|---|---:|---:|
+| Vertices | 7 | 5 |
+| Edges | 5 | 4 |
+| Components | 3 | 2 |
+
+The triangle remains a triangle. The path becomes a shorter path. The isolated vertex disappears because it has no incident edges to become vertices in the line graph.
+
+$$
+\boxed{L(X)\cong C_3\sqcup P_2}.
+$$
+
+Edges in different components cannot share an endpoint. Thus the line graph operation transforms each component independently:
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{L(X\sqcup Y)=L(X)\sqcup L(Y)}.
+$$
+
+</MathBlock>
+
+In particular, each component with at least one edge produces exactly one connected component in the line graph. Isolated vertices produce none. If $X$ has $c$ components of which $s$ are isolated vertices, then $L(X)$ has $c-s$ components. Consequently, $X\cong L(X)$ requires $s=0$.
+
+## 6. Check your understanding
+
+<details>
+<summary>Is a graph with one isolated vertex connected?</summary>
+
+Yes, if that is its only vertex. Otherwise the isolated vertex cannot reach any other vertex.
+
+</details>
+
+<details>
+<summary>What happens to the number of components when a bridge is removed?</summary>
+
+It increases by exactly one.
+
+</details>
+
+<details>
+<summary>Find the line graph of the disjoint union of a triangle, a four-vertex path and two isolated vertices.</summary>
+
+$$
+L(C_3\sqcup P_4\sqcup K_1\sqcup K_1)\cong C_3\sqcup P_3.
+$$
+
+</details>
+
+**Key takeaway:** A connected component is an entire connected island. The line graph operation transforms each island independently, with isolated vertices disappearing altogether.

@@ -4,6 +4,7 @@ description: Transforming edges into vertices and characterising self-line graph
 sidebar:
   order: 4
 ---
+import LineGraphConcepts from '../../../../../components/mathematics/LineGraphConcepts.astro';
 import SupplementaryReading from '../../../../../components/mathematics/SupplementaryReading.astro';
 import LineGraphExamples from '../../../../../components/mathematics/LineGraphExamples.astro';
 import {LineLab} from '../../../../../components/Labs.jsx';
@@ -54,61 +55,17 @@ $$
 
 </MathBlock>
 
-:::caution[Important — Understanding the isomorphisms]
+<MathBlock kind="example" title="Important — Which graphs are isomorphic?">
 
-The theorem does not claim that every graph is
-isomorphic to its own line graph.
-
-### Path graphs
-
-$$
-L(P_n)\cong P_{n-1}
-$$
-
-This does **not** mean that
-
-$$
-P_n\cong L(P_n).
-$$
-
-The original path has $n$ vertices and $n-1$ edges,
-whereas its line graph has $n-1$ vertices and
-$n-2$ edges.
-
-### Star graphs
-
-$$
-L(K_{1,n})\cong K_n
-$$
-
-This does **not** mean that
-
-$$
-K_{1,n}\cong L(K_{1,n}).
-$$
-
-The original star has $n+1$ vertices, whereas
-its line graph has $n$ vertices.
-
-### Cycle graphs
-
-$$
-L(C_n)\cong C_n
-$$
-
-Unlike paths and stars, a cycle graph is
-isomorphic to its own line graph.
-
-Both graphs have $n$ vertices, $n$ edges
-and the same cyclic adjacency structure.
-
-:::
+The theorem does not claim that every graph is isomorphic to its own line graph. For paths, $L(P_n)\cong P_{n-1}$, not $P_n$. For stars, $L(K_{1,n})\cong K_n$, not $K_{1,n}$. In both cases the orders differ. Cycles are different: $L(C_n)\cong C_n$ has the same cyclic adjacency structure as the original graph.
 
 | Original graph | Line graph | Isomorphic to original? |
-| --- | --- | --- |
+|---|---|---|
 | $P_n$ | $P_{n-1}$ | No |
 | $K_{1,n}$ | $K_n$ | No |
 | $C_n$ | $C_n$ | Yes |
+
+</MathBlock>
 
 <LineLab client:visible />
 
@@ -140,7 +97,9 @@ $$
 
 </MathBlock>
 
-For example, endpoint degrees 3 and 4 give line graph degree 5.
+<LineGraphConcepts kind="degrees" />
+
+For example, endpoint degrees 3 and 4 give line graph degree 5. The edge $e$ is counted once at each endpoint, but is not adjacent to itself in the line graph. Removing it from both counts leaves two disjoint sets of other incident edges, so $\deg_{L(X)}(e)=(3-1)+(4-1)=5$.
 
 For a non-empty $k$-regular graph with $k\geq1$, its line graph is $(2k-2)$-regular. This is Lemma 1.7.1 in Godsil & Royle. In particular, valency two is unchanged by the transformation.
 
@@ -158,11 +117,15 @@ $$
 
 </MathBlock>
 
+<LineGraphConcepts kind="clique" />
+
 Example: $P_5$ has degrees $1,2,2,2,1$. The sum is $0+1+1+1+0=3$, in agreement with $L(P_5)\cong P_4$.
 
 ## 5. Connected components
 
 A graph is connected when a path exists between every pair of vertices. A component is a maximal connected subgraph. The symbol $\sqcup$ denotes disjoint union.
+
+<SupplementaryReading title="What are connected components?" description="Visual examples of disconnected islands, maximal connected subgraphs and an interactive edge-removal explorer." href="/subjects/algebraic-graph-theory/notes/connected-components/" />
 
 Since edges from distinct components cannot meet,
 
@@ -176,6 +139,8 @@ $$
 L(C_3\sqcup P_3\sqcup K_1)\cong C_3\sqcup P_2.
 $$
 
+<LineGraphConcepts kind="components" />
+
 Thus an isomorphism $X\cong L(X)$ rules out isolated vertices by comparing the numbers of components.
 
 ## 6. Trees
@@ -187,6 +152,8 @@ A tree is a connected acyclic graph. Equivalent descriptions for a finite graph 
 - Acyclic with exactly $n-1$ edges.
 - A unique path between every pair of distinct vertices.
 
+<LineGraphConcepts kind="trees" />
+
 **Proof of the tree edge count.** For one vertex there are no edges. Inductively, a tree with at least two vertices has a leaf (an endpoint of a longest path is a leaf). Remove it and its incident edge, leaving a tree with one fewer vertex. By induction, the smaller tree has one fewer edge than vertices. Restoring the leaf and edge preserves the difference. Hence
 
 <MathBlock kind="theorem">
@@ -197,11 +164,15 @@ $$
 
 </MathBlock>
 
+<LineGraphConcepts kind="leaf" />
+
 A forest with $n$ vertices and $c$ components consequently has $n-c$ edges.
 
 ## 7. Line graphs of trees
 
 A tree on $n$ vertices has a line graph on $n-1$ vertices, and cannot itself be isomorphic to its line graph. But its line graph need not be a tree: $L(K_{1,3})\cong C_3$.
+
+<LineGraphConcepts kind="treeLine" />
 
 **Theorem:** for a connected graph with at least one edge, its line graph is a tree if and only if the graph is a path.
 
@@ -210,6 +181,8 @@ If the original graph has a vertex of degree at least three, its line graph cont
 ## 8. Unicyclic graphs
 
 A unicyclic graph is connected and has exactly one cycle. A connected graph with $n$ vertices and $n$ edges is unicyclic: start with a spanning tree on $n-1$ edges and add the one remaining edge. The unique tree path between the extra edge's endpoints forms the unique cycle together with that edge.
+
+<LineGraphConcepts kind="unicyclic" />
 
 | Edge count of connected graph | Structure |
 |---|---|
@@ -229,19 +202,240 @@ $$
 
 When $n=m$, the average degree is two. But average degree two does not mean that every degree equals two: a triangle with an attached leaf has degree sequence $2,2,3,1$, while $C_4$ has degree sequence $2,2,2,2$.
 
+<LineGraphConcepts kind="regularity" />
+
 A finite connected 2-regular simple graph is a cycle. Follow edges without backtracking until a cycle is formed. Every vertex of that cycle already has two incident edges, so no additional vertex can attach to it. Connectedness implies the cycle is the entire graph. In general, a finite 2-regular graph is a disjoint union of cycles (including the empty union if permitted).
 
 ## 10. Algebraic proof technique: sums of squares
 
-If a sum of squares of real numbers is zero, every squared term is zero. For example, $(a-2)^2+(b-2)^2+(c-2)^2=0$ implies $a=b=c=2$.
+Our goal is to understand why a finite simple graph $X$ satisfying $X\cong L(X)$ must have **every vertex of degree two**, not merely average degree two. Section 9 showed that these are different statements.
 
-Write $d_v=\deg_X(v)$. Then
+### 10.1. The core strategy: why squares?
+
+Every real square is non-negative. A sum of non-negative terms can equal zero only when every term is zero. In particular,
 
 $$
-\begin{aligned}\sum_v(d_v-2)^2&=\sum_v d_v^2-4\sum_v d_v+4n,\\\sum_v d_v&=2m,\\|E(L(X))|&=\frac12\sum_v d_v(d_v-1),\\\sum_v d_v^2&=2|E(L(X))|+\sum_v d_v.\end{aligned}
+(d_1-2)^2+(d_2-2)^2+\cdots+(d_n-2)^2=0
 $$
 
-Under $X\cong L(X)$, substitute the equal order and size conditions into these identities. Try to show the sum of squares vanishes. This is the algebraic route to the classification.
+forces $d_1=d_2=\cdots=d_n=2$.
+
+<MathBlock kind="example" title="Average degree versus degree two at every vertex">
+
+Compare a triangle with an attached leaf, whose degrees are $2,2,3,1$, with the cycle $C_4$, whose degrees are $2,2,2,2$. Both graphs have average degree two.
+
+$$
+\begin{aligned}
+(2-2)^2+(2-2)^2+(3-2)^2+(1-2)^2&=2,\\
+(2-2)^2+(2-2)^2+(2-2)^2+(2-2)^2&=0.
+\end{aligned}
+$$
+
+In the first graph the deviations $+1$ and $-1$ cancel when added, but their squares do not cancel. Squaring detects every deviation from degree two.
+
+</MathBlock>
+
+<LineGraphConcepts kind="regularity" />
+
+Our strategy is therefore to prove that
+
+$$
+S=\sum_{v\in V(X)}(d_v-2)^2=0.
+$$
+
+### 10.2. Understand the notation
+
+| Symbol | Meaning |
+|---|---|
+| $n=\vert V(X)\vert$ | Number of vertices in the original graph |
+| $m=\vert E(X)\vert$ | Number of edges in the original graph |
+| $d_v=\deg_X(v)$ | Degree of vertex $v$ in the original graph |
+| $\sum_v d_v$ | Sum of the degrees of all vertices of $X$ |
+| $\sum_v d_v^2$ | Sum of the squared degrees of all vertices of $X$ |
+| $\vert E(L(X))\vert$ | Number of edges in the line graph |
+
+All sums below run over the vertices of the **original graph** $X$.
+
+### 10.3. Understand the four identities
+
+#### Identity 1 — Expanding the square
+
+For each vertex $v$, ordinary algebra gives
+
+$$
+(d_v-2)^2=d_v^2-4d_v+4.
+$$
+
+Summing over all $n$ vertices gives
+
+$$
+\begin{aligned}
+\sum_v(d_v-2)^2
+&=\sum_v(d_v^2-4d_v+4)\\
+&=\sum_v d_v^2-4\sum_v d_v+\underbrace{4+\cdots+4}_{n\text{ terms}}\\
+&=\sum_v d_v^2-4\sum_v d_v+4n.
+\end{aligned}
+$$
+
+The constant becomes $4n$ because we add four once for each vertex. This is the expression we ultimately want to evaluate.
+
+#### Identity 2 — The handshaking lemma
+
+$$
+\sum_v d_v=2m.
+$$
+
+Every edge has two endpoints. Adding the vertex degrees counts each edge exactly twice. This identity tells us the sum of the degrees without needing to know each individual degree.
+
+#### Identity 3 — Counting edges in the line graph
+
+At vertex $v$, there are $d_v$ incident edges in $X$. Each unordered pair of these edges becomes one edge in $L(X)$, because the two edges share the endpoint $v$.
+
+The number of such pairs is
+
+$$
+\binom{d_v}{2}=\frac{d_v(d_v-1)}2.
+$$
+
+<LineGraphConcepts kind="clique" />
+
+Since $X$ is simple, two distinct edges cannot share both endpoints. Thus each adjacency in the line graph is counted exactly once when we sum over vertices:
+
+$$
+|E(L(X))|=\frac12\sum_v d_v(d_v-1).
+$$
+
+#### Identity 4 — Rearranging to obtain the sum of squared degrees
+
+Multiply Identity 3 by two, expand the product, and rearrange:
+
+$$
+\begin{aligned}
+2|E(L(X))|&=\sum_v d_v(d_v-1)\\
+&=\sum_v(d_v^2-d_v)\\
+&=\sum_v d_v^2-\sum_v d_v.
+\end{aligned}
+$$
+
+Adding $\sum_v d_v$ to both sides gives
+
+$$
+\boxed{\sum_v d_v^2=2|E(L(X))|+\sum_v d_v.}
+$$
+
+This is the missing ingredient: it expresses the sum of squared degrees in terms of edge counts and the ordinary degree sum.
+
+### 10.4. Apply the isomorphism assumption
+
+The four identities hold for any finite simple graph. Now assume $X\cong L(X)$. An isomorphism preserves both order and size.
+
+**Equal order:** every edge of $X$ becomes a vertex of $L(X)$, so
+
+$$
+n=|V(X)|=|V(L(X))|=|E(X)|=m.
+$$
+
+**Equal size:** the two graphs must have the same number of edges, so
+
+$$
+|E(L(X))|=|E(X)|=m.
+$$
+
+These are necessary consequences of isomorphism; equal order and size alone do not generally establish isomorphism.
+
+Using Identity 2 in Identity 4, we obtain
+
+$$
+\begin{aligned}
+\sum_v d_v^2&=2|E(L(X))|+\sum_v d_v\\
+&=2m+2m\\
+&=4m.
+\end{aligned}
+$$
+
+We now know all three quantities required by Identity 1:
+
+| Quantity | Value under the assumption |
+|---|---|
+| $\sum_v d_v^2$ | $4m$ |
+| $\sum_v d_v$ | $2m$ |
+| $n$ | $m$ |
+
+### 10.5. Complete the proof
+
+Substitute those three values into Identity 1:
+
+<MathBlock kind="proof" title="The sum of squares vanishes">
+
+$$
+\begin{aligned}
+\sum_v(d_v-2)^2
+&=\sum_v d_v^2-4\sum_v d_v+4n\\
+&=4m-4(2m)+4m\\
+&=4m-8m+4m\\
+&=0.
+\end{aligned}
+$$
+
+Every term on the left is non-negative. Therefore each term must vanish individually:
+
+$$
+(d_v-2)^2=0\quad\text{for every }v\in V(X).
+$$
+
+Consequently,
+
+$$
+\boxed{d_v=2\quad\text{for every }v\in V(X).}
+$$
+
+Thus $X$ is 2-regular. By Section 9, every connected component of a finite simple 2-regular graph is a cycle. This proves the necessary direction of the classification and rules out all tree components, including isolated vertices.
+
+</MathBlock>
+
+### 10.6. Why this gives the classification
+
+The converse follows from Section 1 and Section 5: each cycle is isomorphic to its line graph, and the line graph operation acts separately on disjoint components. Thus any disjoint union of cycles is isomorphic to its line graph.
+
+<LineGraphConcepts kind="components" />
+
+The component diagram above illustrates why components transform independently (paths shorten and isolated vertices disappear). For a union consisting only of cycles, each component instead retains its structure.
+
+<MathBlock kind="theorem" title="Classification">
+
+A finite simple graph is isomorphic to its own line graph if and only if it is a disjoint union of cycles (including the empty union if the null graph is permitted).
+
+</MathBlock>
+
+### 10.7. Check your understanding
+
+<details>
+
+<summary>Why is an average degree of two not enough to prove 2-regularity?</summary>
+
+Degrees above and below two can cancel in the ordinary degree sum. The sum of squared deviations avoids cancellation, so a zero sum proves that each degree equals two.
+
+</details>
+
+<details>
+
+<summary>Where do the equalities n = m and |E(L(X))| = m come from?</summary>
+
+The first follows from equality of vertex counts and the fact that vertices of the line graph correspond to edges of the original graph. The second follows directly from equality of edge counts under isomorphism.
+
+</details>
+
+<details>
+
+<summary>A graph has n = m = 4 and degrees 2, 2, 3, 1. How many edges does its line graph have?</summary>
+
+$$
+|E(L(X))|=\binom22+\binom22+\binom32+\binom12=1+1+3+0=5.
+$$
+
+The original graph has four edges, so it cannot be isomorphic to its line graph. Its average degree is two, but it is not 2-regular.
+
+</details>
 
 ## 11. Practice proof exercises
 
@@ -281,7 +475,9 @@ Apply $L(X\sqcup Y)=L(X)\sqcup L(Y)$ and the cycle isomorphism separately to bot
 
 <summary>Can a non-empty forest be isomorphic to its line graph?</summary>
 
-No. A forest with $n$ vertices and $c\geq1$ components has $n-c<n$ edges, so its line graph has smaller order.
+No. <LineGraphConcepts kind="leaf" />
+
+A forest with $n$ vertices and $c\geq1$ components has $n-c<n$ edges, so its line graph has smaller order.
 
 </details>
 
@@ -291,6 +487,6 @@ No. A forest with $n$ vertices and $c\geq1$ components has $n-c<n$ edges, so its
 
 **Structural route:** exclude isolated vertices. Suppose there is a tree component and choose one of largest order. Isomorphism forces a component whose line graph is that tree. By the earlier theorem this component is a path; compare its order with that of the supposed largest tree. Then use edge counting and the degree identities to finish the classification.
 
-**Algebraic route:** use equality of order and size together with the sum-of-squares identity to establish regularity directly. This also rules out tree components. Prove the converse using the cycle isomorphism and disjoint unions. Address the empty graph if your convention allows it. The complete proof is left for you to write.
+**Algebraic route:** use equality of order and size together with the sum-of-squares identity to establish regularity directly. This also rules out tree components. Prove the converse using the cycle isomorphism and disjoint unions. Address the empty graph if your convention allows it. Reconstruct the proof from Section 10 without looking at the derivation.
 
 <Progress subject="algebraic-graph-theory" lesson="foundations/line-graphs" client:visible />

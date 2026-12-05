@@ -1,0 +1,68 @@
+---
+interface GraphPanel {
+  title: string;
+  points: number[][];
+  edges: number[][];
+  labels?: string[];
+  edgeColors?: string[];
+  edgeLabels?: string[];
+  nodeColors?: string[];
+  caption: string;
+}
+const blue='#2563eb', teal='#087b73', purple='#9333ea', amber='#b45309', gray='#475569';
+const cases: Record<string,{caption:string;panels:GraphPanel[]}> = {
+  degrees: {caption:'The purple edge becomes a vertex adjacent to the two blue and three teal vertices. The edges inside each colour group also share an original endpoint.',panels:[
+    {title:'Original graph X',points:[[80,80],[160,80],[20,25],[20,135],[220,20],[220,80],[220,140]],edges:[[0,1],[0,2],[0,3],[1,4],[1,5],[1,6]],labels:['u','v','','','','',''],edgeColors:[purple,blue,blue,teal,teal,teal],edgeLabels:['e','a₁','a₂','b₁','b₂','b₃'],nodeColors:[blue,teal],caption:'deg(u) = 3, deg(v) = 4'},
+    {title:'Line graph L(X)',points:[[120,80],[30,30],[30,130],[205,20],[225,80],[205,140]],edges:[[0,1],[0,2],[0,3],[0,4],[0,5],[1,2],[3,4],[3,5],[4,5]],labels:['e','a₁','a₂','b₁','b₂','b₃'],edgeColors:[purple,purple,purple,purple,purple,blue,teal,teal,teal],nodeColors:[purple,blue,blue,teal,teal,teal],caption:'deg(e) = 3 + 4 − 2 = 5'}]},
+  clique:{caption:'Four edges incident with a single vertex create all six possible adjacencies between their corresponding vertices.',panels:[
+    {title:'Four incident edges',points:[[120,80],[40,25],[200,25],[200,135],[40,135]],edges:[[0,1],[0,2],[0,3],[0,4]],edgeColors:[blue,teal,purple,amber],caption:'Degree 4 at the centre'},
+    {title:'Clique in the line graph',points:[[45,25],[195,25],[195,135],[45,135]],edges:[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],nodeColors:[blue,teal,purple,amber],caption:'K₄: 6 edges = 4 choose 2'}]},
+  components:{caption:'Components remain separate under the line graph operation. The isolated vertex disappears because it has no incident edge.',panels:[
+    {title:'C₃ ⊔ P₃ ⊔ K₁',points:[[45,25],[15,85],[75,85],[112,65],[154,65],[196,65],[220,135]],edges:[[0,1],[1,2],[2,0],[3,4],[4,5]],nodeColors:[blue,blue,blue,teal,teal,teal,amber],caption:'7 vertices · 5 edges · 3 components'},
+    {title:'C₃ ⊔ P₂',points:[[55,25],[20,95],[90,95],[145,65],[215,65]],edges:[[0,1],[1,2],[2,0],[3,4]],nodeColors:[blue,blue,blue,teal,teal],caption:'5 vertices · 4 edges · 2 components'}]},
+  trees:{caption:'Both graphs are connected and acyclic. A tree may branch; a path is only one special kind of tree.',panels:[
+    {title:'A path is a tree',points:[[20,80],[70,80],[120,80],[170,80],[220,80]],edges:[[0,1],[1,2],[2,3],[3,4]],caption:'5 vertices · 4 edges'},
+    {title:'A branching tree',points:[[120,45],[45,20],[200,20],[120,100],[65,140]],edges:[[0,1],[0,2],[0,3],[3,4]],caption:'5 vertices · 4 edges'}]},
+  leaf:{caption:'Remove the amber leaf and its only incident edge. The remaining graph is still connected and acyclic, and both counts decrease by one.',panels:[
+    {title:'Before removing a leaf',points:[[120,45],[45,20],[200,20],[120,100],[65,140]],edges:[[0,1],[0,2],[0,3],[3,4]],nodeColors:[blue,blue,blue,blue,amber],edgeColors:[gray,gray,gray,amber],caption:'5 vertices · 4 edges'},
+    {title:'After removing a leaf',points:[[120,45],[45,20],[200,20],[120,100]],edges:[[0,1],[0,2],[0,3]],caption:'4 vertices · 3 edges'}]},
+  treeLine:{caption:'The three edges of the star all meet at its centre. Their corresponding vertices form a triangle, so a tree can have a cyclic line graph.',panels:[
+    {title:'Tree K₁,₃',points:[[120,80],[120,20],[40,130],[200,130]],edges:[[0,1],[0,2],[0,3]],edgeColors:[blue,teal,purple],caption:'4 vertices · 3 edges · no cycle'},
+    {title:'Line graph C₃',points:[[120,20],[40,130],[200,130]],edges:[[0,1],[1,2],[2,0]],nodeColors:[blue,teal,purple],caption:'3 vertices · 3 edges · one cycle'}]},
+  unicyclic:{caption:'Adding the amber edge to the spanning tree closes exactly one cycle, highlighted by the three coloured cycle edges.',panels:[
+    {title:'Spanning tree',points:[[45,35],[145,35],[145,120],[220,120],[20,120]],edges:[[0,1],[1,2],[2,3],[0,4]],caption:'5 vertices · 4 edges · no cycle'},
+    {title:'Add one edge',points:[[45,35],[145,35],[145,120],[220,120],[20,120]],edges:[[0,1],[1,2],[2,3],[0,4],[0,2]],edgeColors:[teal,teal,gray,gray,amber],caption:'5 vertices · 5 edges · one cycle'}]},
+  regularity:{caption:'Both graphs have average degree 2. Only the cycle has degree 2 at every vertex. Equal averages do not imply regularity.',panels:[
+    {title:'Triangle with a leaf',points:[[75,25],[25,115],[125,115],[215,115]],edges:[[0,1],[1,2],[2,0],[2,3]],labels:['2','2','3','1'],nodeColors:[blue,blue,purple,amber],caption:'Degrees: 2, 2, 3, 1'},
+    {title:'Cycle C₄',points:[[50,25],[190,25],[190,135],[50,135]],edges:[[0,1],[1,2],[2,3],[3,0]],labels:['2','2','2','2'],nodeColors:[teal,teal,teal,teal],caption:'Degrees: 2, 2, 2, 2'}]}
+};
+const {kind}=Astro.props;
+const example=cases[kind];
+---
+<figure class="concept-figure">
+  <div class="concept-panels">
+    {example.panels.map(panel => (
+      <div class="concept-panel">
+        <strong>{panel.title}</strong>
+        <svg viewBox="0 0 240 160" role="img" aria-label={`${panel.title}. ${panel.caption}`}>
+          {panel.edges.map(([a,b],i)=><line x1={panel.points[a][0]} y1={panel.points[a][1]} x2={panel.points[b][0]} y2={panel.points[b][1]} stroke={panel.edgeColors?.[i] ?? 'currentColor'} stroke-width="2.5" stroke-linecap="round"/>)}
+          {panel.edges.map(([a,b],i)=>panel.edgeLabels?.[i] && <text x={(panel.points[a][0]+panel.points[b][0])/2} y={(panel.points[a][1]+panel.points[b][1])/2-7} fill="currentColor" text-anchor="middle" font-size="11">{panel.edgeLabels[i]}</text>)}
+          {panel.points.map(([x,y],i)=><g><circle cx={x} cy={y} r="12" fill={panel.nodeColors?.[i] ?? blue}/>{panel.labels?.[i] && <text x={x} y={y+4} fill="white" font-size="12" text-anchor="middle">{panel.labels[i]}</text>}</g>)}
+        </svg>
+        <small>{panel.caption}</small>
+      </div>
+    ))}
+  </div>
+  <figcaption>{example.caption}</figcaption>
+</figure>
+<style>
+.concept-figure {border:1px solid var(--ma-border, var(--sl-color-gray-5)); background:var(--ma-card, var(--sl-color-bg)); border-radius:.85rem;padding:1rem;}
+.concept-panels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start;}
+.concept-panel {display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center;min-width:0;}
+.concept-figure .concept-panels > *, .concept-figure .concept-panel > * {margin:0;}
+.concept-panel svg {width:100%;max-width:280px;height:auto;display:block;}
+.concept-panel strong {color:var(--sl-color-accent-high);}
+.concept-panel small,figcaption {color:var(--sl-color-gray-2);font-size:.85rem;}
+figcaption {text-align:center;margin-top:1rem;}
+@media(max-width:500px){.concept-panels {grid-template-columns:1fr;}}
+</style>
