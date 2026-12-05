@@ -9,20 +9,123 @@ import SupplementaryReading from '../../../../../components/mathematics/Suppleme
 import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
 import Quiz from '../../../../../components/Quiz.jsx';
 import Progress from '../../../../../components/Progress.jsx';
-
-**Reading:** Godsil & Royle, §1.8.
+import {FaceExplorer,BridgeExplorer,CycleExamples,GirthExplorer,TreeExample} from '../../../../../components/mathematics/FaceGirthExplorer.jsx';
 
 ## 1. Planar and plane graphs
 
+The key distinction is between a graph and the way we draw it. A graph specifies which vertices are connected by edges; it does not prescribe where those vertices must be placed on a page.
+
 <MathBlock kind="definition">
 
-A graph is planar if it can be drawn in the plane without edge crossings except at common endpoints. A particular crossing-free drawing is a plane embedding. A drawing with crossings is not evidence that no plane embedding exists.
+A graph is **planar** if it has at least one drawing in the plane in which edges meet only at common endpoints. Such a crossing-free drawing is called a **plane embedding**. A **plane graph** is a graph together with a particular plane embedding.
 
 </MathBlock>
 
-<DiagramGallery kind="planarity" />
+### Example: two drawings of the same graph
 
-Both drawings represent $K_4$, which is planar.
+Consider the complete graph $K_4$. Its four vertices are labelled $1,2,3,4$, and every pair of distinct vertices is joined by an edge. Thus
+
+$$
+|V(K_4)|=4,\qquad |E(K_4)|=\binom{4}{2}=6.
+$$
+
+<div className="lab two">
+  <div className="tile">
+    <svg className="diagram" viewBox="0 0 300 210" role="img" aria-label="K4 with a highlighted crossing between edges 1–3 and 2–4">
+      <title>Drawing with a crossing</title>
+      <g stroke="currentColor" strokeOpacity="0.65" strokeWidth="2.5" fill="none">
+        <path d="M55 35 H245 V175 H55 Z M55 35 L245 175 M245 35 L55 175" />
+      </g>
+      <circle cx="150" cy="105" r="10" fill="#dc2626" fillOpacity="0.18" stroke="#dc2626" strokeWidth="2.5" />
+      <path d="M145 100 L155 110 M155 100 L145 110" stroke="#dc2626" strokeWidth="2" strokeLinecap="round" />
+      <g fill="#2563eb">
+        <circle cx="55" cy="35" r="13" />
+        <circle cx="245" cy="35" r="13" />
+        <circle cx="245" cy="175" r="13" />
+        <circle cx="55" cy="175" r="13" />
+      </g>
+      <g fill="white" fontSize="11" textAnchor="middle">
+        <text x="55" y="39">1</text>
+        <text x="245" y="39">2</text>
+        <text x="245" y="179">3</text>
+        <text x="55" y="179">4</text>
+      </g>
+    </svg>
+
+$$
+K_4
+$$
+
+Drawing with a crossing (highlighted in red)
+
+  </div>
+  <div className="tile">
+    <svg className="diagram" viewBox="0 0 300 210" role="img" aria-label="Crossing-free plane drawing of K4">
+      <title>Plane drawing</title>
+      <g stroke="currentColor" strokeOpacity="0.65" strokeWidth="2.5" fill="none">
+        <path d="M150 20 L35 185 H265 Z M150 125 L150 20 M150 125 L35 185 M150 125 L265 185" />
+      </g>
+      <g fill="#2563eb">
+        <circle cx="150" cy="20" r="13" />
+        <circle cx="35" cy="185" r="13" />
+        <circle cx="265" cy="185" r="13" />
+        <circle cx="150" cy="125" r="13" />
+      </g>
+      <g fill="white" fontSize="11" textAnchor="middle">
+        <text x="150" y="24">1</text>
+        <text x="35" y="189">2</text>
+        <text x="265" y="189">3</text>
+        <text x="150" y="129">4</text>
+      </g>
+    </svg>
+
+$$
+K_4
+$$
+
+Plane drawing (no crossings)
+
+  </div>
+</div>
+
+**First drawing — edges cross.** The vertices are arranged at the corners of a square. The edges $\{1,3\}$ and $\{2,4\}$ cross in the middle. The red circle and cross highlight this intersection; they do not represent a new vertex. This intersection is not a vertex of $K_4$, so the drawing is not a plane embedding.
+
+**Second drawing — edges do not cross.** Vertices $1,2,3$ form the outer triangle, and vertex $4$ lies inside it. The three edges joining vertex $4$ to the outer vertices meet only at vertex $4$. No edges cross away from their common endpoints.
+
+In both drawings the vertex set and edge set are identical:
+
+$$
+\begin{aligned}
+V&=\{1,2,3,4\},\\
+E&=\{\{1,2\},\{1,3\},\{1,4\},\\
+&\qquad\{2,3\},\{2,4\},\{3,4\}\}.
+\end{aligned}
+$$
+
+We have changed only the positions of the vertices and the drawing of the edges. We have not added or removed any vertices or edges. The second drawing is a plane embedding, and its existence proves that $K_4$ is planar.
+
+### What does “except at common endpoints” mean?
+
+Two edges may meet at a vertex they share. For example, the edges $\{1,4\}$ and $\{2,4\}$ meet at vertex $4$ in the second drawing. This is allowed. However, the intersection of the two diagonals in the first drawing is not a common endpoint and is therefore a crossing. An intersection in a drawing does not automatically create a new vertex.
+
+### Planar, plane and non-planar graphs
+
+| Term | Meaning |
+| --- | --- |
+| Planar graph | A graph for which at least one crossing-free drawing exists. |
+| Plane embedding | A particular crossing-free drawing of a graph. |
+| Plane graph | A graph with a specified plane embedding. |
+| Non-planar graph | A graph for which no crossing-free drawing exists, even if edges may be drawn as curves. |
+
+<MathBlock kind="example" title="The logical distinction">
+
+**To prove planarity:** exhibit one crossing-free drawing.
+
+**To prove non-planarity:** establish that every possible drawing has a crossing. Finding a drawing with crossings is not enough.
+
+</MathBlock>
+
+For example, $K_4$ is planar, whereas $K_5$ and $K_{3,3}$ are non-planar. We will prove the latter claims using Euler's formula and the edge-count inequalities later in this lesson, rather than relying on their appearance in a diagram.
 
 ## 2. Faces
 
@@ -40,7 +143,7 @@ $$
 
 </MathBlock>
 
-where $v$, $e$, $f$ count vertices, edges and faces, including the exterior. This is Theorem 1.2 in MT365 Graphs 3, p. 10.
+where $v$, $e$, $f$ count vertices, edges and faces, including the exterior.
 
 <EulerLab client:visible />
 
@@ -64,9 +167,43 @@ Connectedness matters when applying Euler's formula in a proof.
 
 ## 4. Face degree and the face handshaking lemma
 
-A face degree is the number of edge occurrences encountered when tracing its boundary. A triangular face has degree three, a square face degree four. Every edge has two sides. Thus
+### 4.1 Understanding faces and their boundaries
 
-<MathBlock kind="theorem">
+Recall that a face is a region of the plane separated from other regions by the edges of a plane graph. The unbounded exterior region also counts as one face.
+
+Consider a square with vertices $a,b,c,d$ in cyclic order and one diagonal $ac$. There are four vertices, five edges and three faces: two bounded triangular regions and the exterior region outside the square.
+
+<MathBlock kind="definition" title="Face degree">
+
+The **degree of a face**, written $\deg(F)$, is the number of edge occurrences encountered when tracing its boundary. If an edge occurs twice on the boundary, count it twice. If a face has several boundary walks, count the occurrences on all of them.
+
+</MathBlock>
+
+Imagine walking around a face, counting one step for each edge traversed. Face degree measures boundary length in edges, not physical area or the number of distinct boundary vertices.
+
+<FaceExplorer client:visible />
+
+| Face | Boundary walk | Degree |
+|---|---|---:|
+| $F_1$ (upper triangle) | $a\to b\to c\to a$ | 3 |
+| $F_2$ (lower triangle) | $a\to c\to d\to a$ | 3 |
+| $F_3$ (exterior) | $a\to b\to c\to d\to a$ | 4 |
+
+Even though the exterior region has infinite area, its degree is four. The diagonal $ac$ is not part of the exterior boundary.
+
+### 4.2 Why the sum of face degrees is twice the edge count
+
+Recall the ordinary handshaking lemma, which counts edge endpoints:
+
+$$
+\sum_{v\in V(X)}\deg_X(v)=2e.
+$$
+
+The face handshaking lemma counts **edge sides** instead. Every edge in a plane embedding has two sides. Each side contributes one occurrence to a face boundary. The two sides may belong to different faces or to the same face.
+
+<MathBlock kind="theorem" title="Face handshaking lemma">
+
+For a finite plane graph with $e$ edges, summing over all faces, including the exterior, gives
 
 $$
 \boxed{\sum_F\deg(F)=2e.}
@@ -74,24 +211,99 @@ $$
 
 </MathBlock>
 
-For two triangles joined along an edge, the face degrees are $3,3,4$. Their sum is $10=2\times5$. A bridge (an edge whose removal increases the component count) has the same face on both sides and must be counted twice in that face. A triangle with one pendant edge has face degrees 3 and 5; their sum is $8=2\times4$.
+In the square example, the diagonal contributes once to $F_1$ and once to $F_2$. Each of the four outer edges contributes once to an interior face and once to $F_3$.
 
-This is the face handshaking lemma (MT365 Graphs 3, Theorem 1.1, p. 9).
+<MathBlock kind="example" title="Checking the identity">
+
+$$
+\begin{aligned}
+\sum_F\deg(F)&=3+3+4\\
+&=10\\
+&=2\times5=2e.
+\end{aligned}
+$$
+
+</MathBlock>
+
+### 4.3 Bridges: why an edge may be counted twice in the same face
+
+A **bridge** is an edge whose removal increases the number of connected components. Consider a triangle $abc$ with a pendant edge $cd$ joining the triangle to a new vertex $d$. Removing $cd$ isolates $d$, so $cd$ is a bridge.
+
+The bridge does not enclose a new region. Both sides of it belong to the exterior face. Trace the exterior boundary: travel along $ab$, then $bc$, then $cd$ to the leaf, return along $dc$, and finally travel along $ca$.
+
+<BridgeExplorer client:visible />
+
+The exterior boundary walk is
+
+$$
+a\to b\to c\to d\to c\to a.
+$$
+
+There are five edge occurrences, even though there are only four distinct edges. The bridge $cd$ occurs twice. The interior triangle has degree three, so
+
+$$
+\deg(F_1)+\deg(F_2)=3+5=8=2\times4.
+$$
+
+:::caution[Count edge occurrences, not distinct edges]
+
+A face boundary need not be a cycle: it may repeat vertices and edges. In particular, a bridge contributes twice to the same face. The exterior face must always be included in the face handshaking lemma.
+
+:::
 
 ## 5. Girth
 
-The girth $g(X)$ is the length of a shortest cycle in a graph containing a cycle. A tree has no finite girth (often defined as infinity).
+### 5.1 What is the length of a cycle?
 
-| Graph | Girth |
-|---|---:|
-| $C_3$ | 3 |
-| $C_4$ | 4 |
-| $C_n$ | $n$ |
-| $K_n$ for $n\geq3$ | 3 |
-| $K_{m,n}$ for $m,n\geq2$ | 4 |
-| Petersen graph | 5 |
+A cycle is a closed route that returns to its starting vertex without repeating any other vertex. In a simple graph it contains at least three edges. Its length is the number of edges traversed, including the final edge that closes the cycle.
 
-Girth is the length of a shortest cycle, whereas diameter is the largest shortest-path distance. For example, $C_6$ has girth six and diameter three.
+<MathBlock kind="definition" title="Girth">
+
+The **girth** $g(X)$ of a graph containing a cycle is the length of its shortest cycle.
+
+$$
+\boxed{g(X)=\min\{|E(C)|:C\text{ is a cycle in }X\}.}
+$$
+
+</MathBlock>
+
+For a cycle graph $C_n$, the only simple cycle uses all $n$ edges. Its girth is therefore $n$.
+
+<CycleExamples />
+
+### 5.2 A graph can contain cycles of different lengths
+
+Consider a triangle and a square sharing an edge. Their common edge is $bc$. The graph contains three different simple cycles: a triangle, a square and the five-edge outer cycle.
+
+<GirthExplorer client:visible />
+
+| Cycle | Boundary route | Length |
+|---|---|---:|
+| Triangle | $a\to b\to c\to a$ | 3 |
+| Square | $b\to d\to e\to c\to b$ | 4 |
+| Outer cycle | $a\to b\to d\to e\to c\to a$ | 5 |
+
+The girth is $\min\{3,4,5\}=3$. Girth is not the number of cycles, the longest cycle or the average cycle length. Finding one triangle in a simple graph is enough to conclude its girth is three.
+
+### 5.3 What is the girth of a tree?
+
+A tree is connected and acyclic. Since it contains no cycles, there is no shortest cycle. We commonly use the convention $g(T)=\infty$; some definitions leave the girth of acyclic graphs undefined instead. The same convention applies to forests.
+
+<TreeExample />
+
+### 5.4 Girth of familiar graphs
+
+| Graph | Girth | Reason |
+|---|---:|---|
+| $C_3$ | 3 | Triangle |
+| $C_4$ | 4 | Square with no diagonal |
+| $C_n$ | $n$ | Its unique cycle has length $n$ |
+| $K_n$, $n\geq3$ | 3 | Any three vertices form a triangle |
+| $K_{m,n}$, $m,n\geq2$ | 4 | No triangles; two vertices from each part form a four-cycle |
+| Petersen graph | 5 | Has five-cycles but no triangles or four-cycles (proved later) |
+
+Girth is different from diameter. Girth measures the shortest cycle, whereas diameter measures the largest shortest-path distance between vertices in a connected graph. For example, $C_6$ has girth six and diameter three.
+
 
 ## 6. Bipartite graphs
 
