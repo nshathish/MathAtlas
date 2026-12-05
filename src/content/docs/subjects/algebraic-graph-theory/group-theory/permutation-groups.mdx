@@ -1,0 +1,173 @@
+---
+title: "B2 — Permutations, transitivity and fixed points"
+description: "Permutations, transitivity and fixed points: definitions, examples, visual explanations and proofs."
+sidebar:
+  order: 2
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz';
+import Progress from '../../../../../components/Progress';
+import { PermutationExplorer, CompositionExplorer, OrbitExplorer } from '../../../../../components/mathematics/PermutationLabs';
+
+
+## Learning objectives
+Understand permutations as bijections, compute their compositions and inverses, recognise permutation groups and transitive actions, and prove the existence of a fixed-point-free element in a nontrivial transitive action.
+
+## 1. Permutations are rearrangements
+
+Let $V=\{1,2,3\}$. A permutation is a bijection $\sigma:V\to V$: every input has exactly one output, and every output is used exactly once. Think of moving labels between seats. The seats remain the same; the assignments change.
+
+<MathBlock kind="definition" title="Permutation">
+
+A permutation of a set $V$ is a bijection from $V$ to itself. The set of all permutations is $\operatorname{Sym}(V)$, also written $S_n$ when $|V|=n$.
+
+</MathBlock>
+
+For example, $1\mapsto2$, $2\mapsto3$, $3\mapsto1$ is a permutation, but sending both 1 and 2 to 3 is not injective and therefore is not a permutation. Two-row notation records inputs above outputs:
+
+
+$$
+\sigma=\begin{pmatrix}1&2&3\\2&3&1\end{pmatrix}.
+$$
+
+
+<PermutationExplorer client:visible />
+
+## 2. Cycle notation
+
+Start at 1 and follow its image repeatedly. The sequence $1\to2\to3\to1$ is written $(1\ 2\ 3)$. This is a permutation cycle, not necessarily a cycle in a graph. It describes how labels move.
+
+The permutation $(1\ 3)(2\ 4)$ swaps 1 with 3 and 2 with 4. Disjoint cycles act on different points and commute. Points omitted from cycle notation are fixed. The identity permutation $e$ fixes every point. A transposition is a cycle of length two.
+
+To calculate the order of a permutation, take the least common multiple of its disjoint cycle lengths. Each cycle returns to its starting configuration after its length many repetitions; all cycles return simultaneously at the least common multiple.
+
+For example $\operatorname{ord}((1\ 2\ 3)(4\ 5))=\operatorname{lcm}(3,2)=6$.
+
+## 3. Composition and inverses
+
+We use the convention that $\sigma\tau$ means apply $\tau$ first and then $\sigma$:
+
+
+$$
+(\sigma\tau)(x)=\sigma(\tau(x)).
+$$
+
+
+Let $\sigma=(1\ 2)$ and $\tau=(2\ 3)$. To calculate $\sigma\tau$, follow each point separately:
+
+| Input | After $\tau$ | After $\sigma$ |
+| --- | --- | --- |
+| 1 | 1 | 2 |
+| 2 | 3 | 3 |
+| 3 | 2 | 1 |
+
+Thus $\sigma\tau=(1\ 2\ 3)$, but $\tau\sigma=(1\ 3\ 2)$. Composition need not commute. The inverse reverses every arrow: $(1\ 2\ 3)^{-1}=(1\ 3\ 2)$.
+
+<CompositionExplorer client:visible />
+
+## 4. The symmetric group
+
+The permutations of $n$ points form a group under composition: composition is again a bijection, function composition is associative, the identity exists, and every bijection has an inverse. To count the elements, choose the image of the first point in $n$ ways, the second in $n-1$ remaining ways, and so on.
+
+
+$$
+|S_n|=n!.
+$$
+
+
+A permutation group on $V$ is a subgroup of $\operatorname{Sym}(V)$. For example the rotations of a square form the subgroup $\{e,r,r^2,r^3\}$ where $r=(1\ 2\ 3\ 4)$. The full square symmetry group also contains four reflections, so has order eight. It is a proper subgroup of $S_4$, which has order 24. A graph automorphism is a permutation preserving adjacency in both directions; all automorphisms form a permutation group.
+
+## 5. Transitivity
+
+<MathBlock kind="definition" title="Transitive permutation group">
+
+A permutation group $G$ on $V$ is transitive if, for every $x,y\in V$, there is some $g\in G$ with $g(x)=y$.
+
+</MathBlock>
+
+The element can depend on the pair. It need not send all points to the same point (which would violate bijectivity). For square rotations, repeated quarter-turns move any vertex to any other. By contrast, $\{e,(1\ 2)\}$ on four points cannot move 1 to 3, so it is intransitive.
+
+<OrbitExplorer client:visible />
+
+## 6. Fixed points and derangements
+
+Define $\operatorname{fix}(g)=\{x\in V:g(x)=x\}$. A fixed point is a point left in its original position, not necessarily a point with no incident edges in a graph.
+
+| Permutation on four points | Fixed points | Count |
+| --- | --- | --- |
+| $e$ | 1,2,3,4 | 4 |
+| $(1\ 2)$ | 3,4 | 2 |
+| $(1\ 2\ 3)$ | 4 | 1 |
+| $(1\ 2)(3\ 4)$ | none | 0 |
+
+A permutation with no fixed points is called a derangement. A transitive group need not consist solely of derangements: its identity always fixes every point.
+
+## 7. Counting fixed points in a transitive group
+
+Let $|G|=m$, $|V|=n$, and assume $G$ is transitive. For a fixed $x$, define $G_x=\{g\in G:g(x)=x\}$. This is a subgroup: the identity fixes $x$, and compositions and inverses of elements fixing $x$ also fix $x$.
+
+For each $y$ choose $h$ with $h(x)=y$. The set of elements sending $x$ to $y$ is exactly $hG_x$: if $g(x)=y$, then $h^{-1}g(x)=x$. Conversely every $hk$ with $k\in G_x$ sends $x$ to $y$. All these sets have the same size and partition $G$ into $n$ pieces. Therefore $|G_x|=m/n$.
+
+Now count the set $A=\{(g,x):g(x)=x\}$ in two ways. Counting by $g$ gives $\sum_g|\operatorname{fix}(g)|$; counting by $x$ gives $\sum_x |G_x|=n(m/n)=m$.
+
+<MathBlock kind="theorem" title="Average fixed-point count in a transitive group">
+
+
+$$
+\boxed{\frac1{|G|}\sum_{g\in G}|\operatorname{fix}(g)|=1.}
+$$
+
+
+</MathBlock>
+
+## 8. Existence of a fixed-point-free element
+
+<MathBlock kind="theorem" title="Derangement theorem">
+
+A finite transitive permutation group on a set of at least two points contains a fixed-point-free permutation.
+
+</MathBlock>
+
+**Proof.** Assume every element fixes at least one point. The identity fixes all $n$ points, so
+
+
+$$
+\sum_{g\in G}|\operatorname{fix}(g)|\geq n+(m-1)>m
+$$
+
+
+because $n\geq2$. This contradicts the identity in Section 7. Hence at least one element fixes no points. $\square$
+
+For $S_3$, the identity fixes three points, the three transpositions fix one each, and the two 3-cycles fix none. The total is $3+3+0=6$, so the average is one. The identity contributes more than the average, which must be balanced by elements below the average.
+
+## 9. Practice exercises
+
+<details>
+<summary>Write the inverse and order of (1 2 3 4)(5 6).</summary>
+
+The inverse is $(1\ 4\ 3\ 2)(5\ 6)$ and the order is $\operatorname{lcm}(4,2)=4$.
+
+</details>
+
+<details>
+<summary>Is the subgroup generated by (1 2)(3 4) transitive on four points?</summary>
+
+No. Its two orbits are $\{1,2\}$ and $\{3,4\}$.
+
+</details>
+
+<details>
+<summary>Why is the hypothesis of at least two points necessary?</summary>
+
+On a one-point set the identity is the only permutation and fixes the point.
+
+</details>
+
+## Summary
+A permutation is a bijection, a permutation group is a group of such bijections, and transitivity means every point is reachable from every other under the group. The average fixed-point count for a transitive group is one, which forces a derangement when there is more than one point.
+
+## Knowledge check
+
+<Quiz lesson="b2" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="group-theory/permutation-groups" client:visible />

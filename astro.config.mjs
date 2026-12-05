@@ -4,9 +4,9 @@ import starlight from '@astrojs/starlight';
 import react from '@astrojs/react';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
-import remarkValidateMath from './src/lib/remark-validate-math.mjs';
+import remarkValidateMath from './src/lib/remark-validate-math.ts';
 
-import { subjects, sidebarFor } from './src/config/subjects.mjs';
+import { subjects, sidebarFor } from './src/config/subjects.ts';
 
 export default defineConfig({
   output: 'static',

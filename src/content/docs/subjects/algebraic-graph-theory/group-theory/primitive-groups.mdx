@@ -1,0 +1,142 @@
+---
+title: "B4 — Blocks and primitive groups"
+description: "Blocks and primitive groups: definitions, examples, visual explanations and proofs."
+sidebar:
+  order: 4
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz';
+import Progress from '../../../../../components/Progress';
+import { BlockExplorer, OrbitExplorer } from '../../../../../components/mathematics/PermutationLabs';
+
+
+## Learning objectives
+Recognise blocks, distinguish primitive and imprimitive actions, prove that block translates partition a transitive action, and use a transposition to establish 2-transitivity.
+
+## 1. Transitivity is not the whole story
+
+The rotations of a square are transitive on its vertices. Nevertheless the opposite pairs $\{1,3\}$ and $\{2,4\}$ form a partition that every rotation respects: a quarter-turn exchanges the pairs, and a half-turn preserves them. There is hidden structure even though every vertex can reach every other.
+
+## 2. Blocks
+
+<MathBlock kind="definition" title="Block of a permutation group">
+
+A nonempty subset $B\subseteq V$ is a block for $G$ if for every $g\in G$,
+
+
+$$
+gB=B\quad\text{or}\quad gB\cap B=\varnothing,
+$$
+
+
+where $gB=\{gx:x\in B\}$.
+
+</MathBlock>
+
+A block may move as a whole, but it may never partially overlap its original position. It need not be fixed by every group element. The singleton subsets and the entire set are always blocks; these are the trivial blocks.
+
+Consider the square rotation $r=(1\ 2\ 3\ 4)$. For $B=\{1,3\}$, the four images alternate between $\{1,3\}$ and $\{2,4\}$. Thus it is a block. For $B=\{1,2\}$, a quarter-turn gives $\{2,3\}$: the intersection is $\{2\}$, but the sets are unequal. This is not a block.
+
+<BlockExplorer client:visible />
+
+The explorer tests the condition against every group element, not merely the selected one. A single counterexample suffices to disprove that a candidate is a block.
+
+## 3. Block systems and partitions
+
+Suppose $G$ acts transitively and $B$ is a block. Its translates $gB$ cover $V$: choose $b\in B$ and for any $v\in V$ choose $g$ with $gb=v$. Two translates are either equal or disjoint: applying $g^{-1}$ to $gB$ and $hB$ reduces the comparison to $B$ and $g^{-1}hB$, which satisfy the block condition. All translates have the same size because group elements act as bijections.
+
+Consequently distinct translates partition $V$ into equally sized blocks, permuted by $G$.
+
+
+$$
+|V|=(\text{number of blocks})|B|.
+$$
+
+
+For six points, possible nontrivial block sizes are two and three; for prime many points there are none.
+
+## 4. Primitive and imprimitive groups
+
+<MathBlock kind="definition" title="Primitive action">
+
+A transitive action is primitive if its only blocks are singletons and the entire point set. A transitive action with a nontrivial block is imprimitive.
+
+</MathBlock>
+
+An intransitive action is not primitive under this definition. Every primitive action is transitive, but not conversely: the square rotation group is a counterexample. The symmetric group on at least two points is primitive: if $B$ contains distinct $a,b$ but omits $c$, the transposition $(b\ c)$ fixes $a$ and changes $B$, causing partial overlap.
+
+<MathBlock kind="theorem" title="Prime degree">
+
+Every transitive permutation group on a prime number of points is primitive.
+
+</MathBlock>
+
+**Proof.** The size of a block divides the number of points by the partition argument. A prime has only the divisors one and itself. $\square$
+
+## 5. Two-transitivity and point stabilisers
+
+An action is 2-transitive if for any ordered pairs of distinct points $(x,y)$ and $(u,v)$ there is some $g\in G$ with $gx=u$ and $gy=v$.
+
+For a transitive group, this is equivalent to $G_x$ acting transitively on $V\setminus\{x\}$. In one direction, apply 2-transitivity to $(x,y)$ and $(x,z)$. In the other direction, first send $x$ to $u$, and then use $G_u$ to move the second image to $v$ without moving $u$. Transitivity conjugates the stabilisers, so it suffices to test one point.
+
+<OrbitExplorer client:visible />
+
+In the full square symmetry group the stabiliser of vertex 1 can interchange 2 and 4 but cannot move 3 to 2. Thus this group is transitive but not 2-transitive.
+
+Every 2-transitive group is primitive: if a block contains $x,y$ but omits $z$, choose an element fixing $x$ and sending $y$ to $z$. The resulting translate partially overlaps the block, a contradiction. The converse need not hold: the cyclic rotations of five points are primitive by prime degree but their point stabilisers are trivial, so they are not 2-transitive.
+
+## 6. Primitive groups containing a transposition
+
+We now establish a stronger result when a primitive group contains a transposition. Let $(x\ y)\in G$ and define an auxiliary graph $Y$ with vertex set $V$. Two distinct points $a,b$ are adjacent in $Y$ exactly when $(a\ b)\in G$.
+
+For any $g\in G$, conjugation sends $(a\ b)$ to $(ga\ gb)$. (The next lesson derives this identity explicitly.) Therefore every $g$ preserves adjacency in $Y$ and maps connected components to connected components. Each component is a block. Since $Y$ has at least one edge, its component containing that edge has at least two points. Primitivity forces that component to be all of $V$. Hence $Y$ is connected.
+
+Along a path, swaps generate new swaps: if $(a\ b)$ and $(b\ c)$ belong to $G$ then
+
+
+$$
+(a\ b)(b\ c)(a\ b)=(a\ c)\in G.
+$$
+
+
+Inducting along a simple path from $a$ to $b$ shows $(a\ b)\in G$ for any distinct points $a,b$. In particular, all swaps of points different from $x$ fix $x$, so belong to $G_x$. This proves the following.
+
+<MathBlock kind="theorem" title="Transitivity of the point stabiliser">
+
+If a primitive permutation group $G$ contains a transposition $(x\ y)$, then $G_x$ is transitive on $V\setminus\{x\}$.
+
+</MathBlock>
+
+Notice why primitivity matters: it rules out a disconnected transposition graph with nontrivial components. We have actually proved the stronger statement that all transpositions belong to $G$; the next lesson uses this to identify $G$.
+
+## 7. Practice exercises
+
+<details>
+<summary>Show that the opposite pair {1,3} is a block for the full square symmetry group.</summary>
+
+All square symmetries preserve opposite vertices. Its image is either the same opposite pair or the complementary opposite pair, so the block condition holds.
+
+</details>
+
+<details>
+<summary>Can a transitive group on seven points be imprimitive?</summary>
+
+No. Seven is prime, so only block sizes one and seven are possible.
+
+</details>
+
+<details>
+<summary>Why are connected components of the transposition graph blocks?</summary>
+
+Each group element is a graph automorphism by conjugation, and an automorphism maps a maximal connected subgraph to another maximal connected subgraph. Components are equal or disjoint.
+
+</details>
+
+## Summary
+Blocks are subsets that move as units under the group. Primitivity excludes nontrivial block systems. Two-transitivity implies primitivity; a primitive group containing a transposition is 2-transitive by the connected transposition graph argument.
+
+## Knowledge check
+
+<Quiz lesson="b4" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="group-theory/primitive-groups" client:visible />

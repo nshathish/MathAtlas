@@ -1,0 +1,591 @@
+---
+title: B1 — Finite groups and orders of elements
+description: Groups, modular arithmetic, cyclic subgroups, cosets, Lagrange's theorem and elements of prime order.
+sidebar:
+  order: 1
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz';
+import Progress from '../../../../../components/Progress';
+import { RotationExplorer, RotationPowers, ModularAdditionExplorer, CayleyTableExplorer, ElementOrderExplorer, GeneratorGallery, SymmetryComparison, CosetExplorer, TupleShiftExplorer, ProofFlow, RotationGallery, InverseGallery, OrderDivisibilityFlow, TupleClassExample } from '../../../../../components/mathematics/FiniteGroupLabs';
+
+Group theory provides the algebraic machinery needed to describe symmetry, graph automorphisms and Cayley graphs. We start with basic operations and develop the counting argument that guarantees elements of prime order in finite groups.
+
+## Learning objectives
+
+- Understand the group axioms and distinguish group order from element order.
+- Calculate with modular arithmetic, cyclic groups and subgroups.
+- Distinguish Abelian and non-Abelian groups.
+- Understand cosets and prove Lagrange's theorem.
+- Prove Frobenius's lemma on elements of prime order.
+
+## 1. Why group theory in graph theory?
+
+Consider a square, represented by the cycle graph $C_4$. Rotating it through $0^\circ,90^\circ,180^\circ$ or $270^\circ$ preserves adjacency: a pair of vertices joined by an edge remains joined by an edge after rotation. The graph itself is unchanged, even though labelled vertices move to new positions.
+
+<RotationExplorer client:visible />
+
+Rotations can be combined. For instance,
+
+$$
+90^\circ+180^\circ=270^\circ,\qquad
+270^\circ+90^\circ\equiv0^\circ\pmod{360^\circ}.
+$$
+
+The four rotations, with composition as the operation, form a group. The zero rotation does nothing, and every rotation has an inverse. Reflections are not included in this particular group. Later we will study the full symmetry group of the square.
+
+## 2. Binary operations
+
+<MathBlock kind="definition" title="Binary operation">
+
+A binary operation on a set $G$ is a function
+
+$$
+*:G\times G\longrightarrow G.
+$$
+
+It takes two elements $a,b\in G$ and produces exactly one element $a*b\in G$.
+
+</MathBlock>
+
+<div className="lab">
+  <svg className="diagram" viewBox="0 0 340 175" role="img" aria-label="Two inputs a and b enter a binary operation, which produces a star b in G">
+    <rect x="40" y="10" width="90" height="45" rx="9" fill="#2563eb" fillOpacity=".13" stroke="#2563eb" />
+    <rect x="210" y="10" width="90" height="45" rx="9" fill="#087b73" fillOpacity=".13" stroke="#087b73" />
+    <g fill="currentColor" textAnchor="middle" fontSize="19"><text x="85" y="39">a</text><text x="255" y="39">b</text></g>
+    <path d="M85 55 V75 H170 V90 M255 55 V75 H170" stroke="currentColor" strokeWidth="2" fill="none" />
+    <rect x="105" y="90" width="130" height="35" rx="8" fill="#6366f1" fillOpacity=".15" stroke="#6366f1" />
+    <text x="170" y="112" fill="currentColor" textAnchor="middle" fontSize="14">Operation *</text>
+    <path d="M170 125 V142 M164 136 L170 142 L176 136" stroke="currentColor" strokeWidth="2" fill="none" />
+    <text x="170" y="164" fill="currentColor" textAnchor="middle" fontSize="18">a * b ∈ G</text>
+  </svg>
+</div>
+
+| Set | Operation | Example |
+| --- | --- | --- |
+| Integers | Addition | $3+5=8$ |
+| Real numbers | Multiplication | $3\times5=15$ |
+| Square rotations | Composition | $90^\circ+90^\circ=180^\circ$ |
+| Invertible matrices | Matrix multiplication | $AB$ |
+| Permutations | Function composition | $\sigma\circ\tau$ |
+
+The symbol $*$ denotes the chosen operation; it need not be multiplication. Not every binary operation defines a group.
+
+## 3. What is a group?
+
+<MathBlock kind="definition" title="Group">
+
+A group $(G,*)$ is a non-empty set $G$ with a binary operation satisfying closure, associativity, the existence of an identity and the existence of inverses.
+
+</MathBlock>
+
+### 3.1 Closure
+
+For all $a,b\in G$, the result $a*b$ belongs to $G$. This is already built into the definition of a binary operation on $G$, but it is useful to check explicitly when testing examples.
+
+Integers are closed under addition: $3+5=8\in\mathbb Z$. Positive integers are not closed under subtraction: $3-5=-2\notin\mathbb Z_{>0}$.
+
+### 3.2 Associativity
+
+Grouping operations differently does not change the result:
+
+$$
+(a*b)*c=a*(b*c).
+$$
+
+Addition is associative: $(2+3)+4=2+(3+4)=9$. Subtraction is not: $(10-4)-2=4$, but $10-(4-2)=8$.
+
+Associativity is about parentheses, not about swapping the order of elements.
+
+### 3.3 Identity
+
+There exists an element $e\in G$ satisfying
+
+$$
+e*a=a*e=a\quad\text{for every }a\in G.
+$$
+
+| Operation | Identity |
+| --- | --- |
+| Addition | $0$ |
+| Multiplication | $1$ |
+| Rotation composition | $0^\circ$ |
+| Matrix multiplication | Identity matrix $I$ |
+| Permutation composition | Identity permutation |
+
+For addition, $a+0=0+a=a$. For multiplication, $a\times1=1\times a=a$.
+
+### 3.4 Inverses
+
+For every $a\in G$, there exists $a^{-1}\in G$ such that
+
+$$
+a*a^{-1}=a^{-1}*a=e.
+$$
+
+An inverse reverses the operation. In an additive group we normally write $-a$ rather than $a^{-1}$.
+
+| Operation | Inverse example |
+| --- | --- |
+| Addition | $5+(-5)=0$ |
+| Multiplication | $5\times\frac15=1$ |
+| Rotation | $90^\circ+270^\circ\equiv0^\circ\pmod{360^\circ}$ |
+| Matrix multiplication | $AA^{-1}=I$ |
+
+<InverseGallery />
+
+### 3.5 Examples and non-examples
+
+| Set and operation | Closed | Associative | Identity | Inverses | Group? |
+| --- | --- | --- | --- | --- | --- |
+| $(\mathbb Z,+)$ | Yes | Yes | Yes | Yes | Yes |
+| $(\mathbb Z,\times)$ | Yes | Yes | Yes | No | No |
+| $(\mathbb R,+)$ | Yes | Yes | Yes | Yes | Yes |
+| $(\mathbb R,\times)$ | Yes | Yes | Yes | No | No |
+| $(\mathbb R\setminus\{0\},\times)$ | Yes | Yes | Yes | Yes | Yes |
+
+Integers under multiplication fail because, for example, $2$ has no inverse in the integers. Real numbers under multiplication fail because zero has no multiplicative inverse. Removing zero fixes that problem.
+
+## 4. Finite groups and group order
+
+<MathBlock kind="definition" title="Order of a finite group">
+
+The order $|G|$ of a finite group is the number of its elements.
+
+</MathBlock>
+
+The four rotations of the square form a finite group
+
+$$
+G=\{0^\circ,90^\circ,180^\circ,270^\circ\},\qquad |G|=4.
+$$
+
+<RotationGallery />
+
+Do not confuse the number of elements in a group with the number of repetitions needed to return an individual element to the identity.
+
+## 5. Modular arithmetic
+
+The additive group $\mathbb Z_n$ consists of the residues $0,1,\ldots,n-1$ with addition modulo $n$. The notation $a\equiv b\pmod n$ means that $n$ divides $a-b$. In $\mathbb Z_4$,
+
+$$
+2+1\equiv3,\quad2+2\equiv0,\quad3+2\equiv1\pmod4.
+$$
+
+Think of a clock: when we reach $n$, we wrap around to zero.
+
+<ModularAdditionExplorer client:visible />
+
+The identity is zero. The additive inverse of $a$ is the residue of $-a$ modulo $n$. Associativity follows from integer addition, and every sum has a unique residue. Hence $\mathbb Z_n$ really is a group of order $n$.
+
+## 6. Cayley tables
+
+A Cayley table records the result of combining every pair of elements. The entry in row $a$, column $b$ is $a*b$.
+
+| $+$ mod 4 | 0 | 1 | 2 | 3 |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 0 | 1 | 2 | 3 |
+| 1 | 1 | 2 | 3 | 0 |
+| 2 | 2 | 3 | 0 | 1 |
+| 3 | 3 | 0 | 1 | 2 |
+
+Row 3, column 2 gives 1 because $3+2\equiv1\pmod4$.
+
+<CayleyTableExplorer client:visible />
+
+Each row and column contains every element exactly once: left or right multiplication by a fixed group element is a bijection (multiplication by its inverse reverses it).
+
+## 7. Order of an element
+
+<MathBlock kind="definition" title="Element order">
+
+The order of $a\in G$, denoted $\operatorname{ord}(a)$, is the smallest positive integer $k$ for which $a^k=e$. If no such integer exists, the element has infinite order. In additive notation, the equation is $ka=0$.
+
+$$
+a^k=\underbrace{a*a*\cdots*a}_{k\text{ times}}.
+$$
+
+</MathBlock>
+
+### Example 1: quarter-turn rotation
+
+Let $r$ be the clockwise rotation by $90^\circ$. The rotations $r,r^2,r^3$ are not the identity, but $r^4=e$. Therefore $\operatorname{ord}(r)=4$.
+
+<RotationPowers />
+
+### Example 2: the element 2 in the additive group of order six
+
+$$
+0\xrightarrow{+2}2\xrightarrow{+2}4\xrightarrow{+2}0.
+$$
+
+The first positive return to zero is after three additions: $3\cdot2\equiv0\pmod6$. Therefore $\operatorname{ord}(2)=3$ in $\mathbb Z_6$.
+
+<ElementOrderExplorer client:visible />
+
+| Group | Element | Order |
+| --- | ---: | ---: |
+| $\mathbb Z_8$ | 1 | 8 |
+| $\mathbb Z_8$ | 2 | 4 |
+| $\mathbb Z_8$ | 4 | 2 |
+| $\mathbb Z_8$ | 0 | 1 |
+
+The identity has order one, not zero, because the definition asks for the smallest **positive** integer. Every element in a finite group has finite order: among $e,a,a^2,\ldots,a^{|G|}$ two powers must coincide, and cancellation gives a positive power equal to $e$.
+
+## 8. Cyclic groups and generators
+
+<MathBlock kind="definition" title="Cyclic group">
+
+A group $G$ is cyclic if there exists $a\in G$ such that $G=\langle a\rangle=\{a^j:j\in\mathbb Z\}$. Such an element is a generator.
+
+</MathBlock>
+
+Starting from zero and repeatedly adding one modulo six visits every residue:
+
+$$
+0\to1\to2\to3\to4\to5\to0.
+$$
+
+Thus $\langle1\rangle=\mathbb Z_6$. In contrast, repeatedly adding two visits only $0,2,4$.
+
+<GeneratorGallery />
+
+Both 1 and 5 generate $\mathbb Z_6$. The elements 2 and 3 generate proper subgroups. In general, $\operatorname{ord}(a)=n/\gcd(a,n)$ in $\mathbb Z_n$, since $ka\equiv0\pmod n$ exactly when $n/\gcd(a,n)$ divides $k$.
+
+## 9. Subgroups
+
+<MathBlock kind="definition" title="Subgroup">
+
+A subgroup $H\leq G$ is a subset of $G$ which is a group under the same operation as $G$.
+
+</MathBlock>
+
+For example, $H=\{0,2,4\}$ is a subgroup of $\mathbb Z_6$ under addition modulo six. It contains zero, is closed under addition and contains additive inverses. Associativity is inherited from the whole group.
+
+<div className="lab">
+  <svg className="diagram" viewBox="0 0 340 230" role="img" aria-label="The subgroup H contains zero, two and four inside Z6, while one, three and five are outside H">
+    <ellipse cx="170" cy="115" rx="155" ry="105" fill="#64748b" fillOpacity=".06" stroke="currentColor" strokeOpacity=".45" />
+    <ellipse cx="105" cy="125" rx="76" ry="75" fill="#2563eb" fillOpacity=".12" stroke="#2563eb" strokeWidth="2" />
+    <text x="170" y="34" textAnchor="middle" fontSize="16" fill="currentColor">G = ℤ₆</text>
+    <text x="105" y="75" textAnchor="middle" fontSize="13" fill="currentColor">Subgroup H</text>
+    <g fill="#2563eb"><circle cx="105" cy="111" r="16" /><circle cx="65" cy="160" r="16" /><circle cx="145" cy="160" r="16" /></g>
+    <g fill="#475569"><circle cx="230" cy="77" r="16" /><circle cx="275" cy="120" r="16" /><circle cx="230" cy="163" r="16" /></g>
+    <g fill="white" textAnchor="middle" fontSize="14"><text x="105" y="116">0</text><text x="65" y="165">2</text><text x="145" y="165">4</text><text x="230" y="82">1</text><text x="275" y="125">3</text><text x="230" y="168">5</text></g>
+  </svg>
+</div>
+
+| $+$ mod 6 | 0 | 2 | 4 |
+| --- | ---: | ---: | ---: |
+| 0 | 0 | 2 | 4 |
+| 2 | 2 | 4 | 0 |
+| 4 | 4 | 0 | 2 |
+
+Notice that $|H|=3$ and $|G|=6$.
+
+### The subgroup generated by an element
+
+If $a$ has finite order $k$, then
+
+$$
+\langle a\rangle=\{e,a,a^2,\ldots,a^{k-1}\}.
+$$
+
+These powers are distinct: if $a^i=a^j$ with $0\leq i<j<k$, cancellation gives $a^{j-i}=e$, contradicting minimality of $k$. Every integer power reduces to one of these $k$ powers because $a^k=e$. Therefore
+
+$$
+\boxed{|\langle a\rangle|=\operatorname{ord}(a)}.
+$$
+
+## 10. Abelian and non-Abelian groups
+
+A group is Abelian if its operation is commutative: $a*b=b*a$ for all $a,b\in G$. Addition modulo $n$ is commutative, so $\mathbb Z_n$ is Abelian.
+
+For the square, let $r$ be the clockwise quarter-turn and $s$ the reflection across the vertical axis. Composition is read from right to left: $s\circ r$ means apply $r$ first and then $s$.
+
+<SymmetryComparison />
+
+The final arrangements differ, so $s\circ r\ne r\circ s$. The full symmetry group of the square is non-Abelian. Commutativity is **not** required by the group axioms.
+
+## 11. Lagrange's theorem
+
+<MathBlock kind="theorem" title="Lagrange's theorem">
+
+If $G$ is a finite group and $H\leq G$, then $|H|$ divides $|G|$. Equivalently,
+
+$$
+\boxed{|G|=[G:H]|H|},
+$$
+
+where $[G:H]$ is the number of distinct left cosets of $H$ in $G$.
+
+</MathBlock>
+
+A group of order twelve can only have subgroups of orders $1,2,3,4,6,12$. A subgroup of order five is impossible. The theorem gives necessary conditions; it does not guarantee subgroups of every divisor order.
+
+### 11.1 Cosets
+
+For $a\in G$, the left coset $aH=\{ah:h\in H\}$ is the set formed by multiplying every element of $H$ on the left by $a$. In additive notation, write $a+H=\{a+h:h\in H\}$.
+
+Consider $G=\mathbb Z_6$ and $H=\{0,2,4\}$. Then
+
+$$
+\begin{aligned}
+0+H&=\{0,2,4\},\\
+1+H&=\{1,3,5\},\\
+2+H&=\{2,4,0\}=H.
+\end{aligned}
+$$
+
+<div className="lab">
+  <div className="two">
+    <div className="tile" style={{borderColor:'#2563eb',margin:0}}><strong>0 + H</strong><p>0, 2, 4</p><p>Three elements</p></div>
+    <div className="tile" style={{borderColor:'#087b73',margin:0}}><strong>1 + H</strong><p>1, 3, 5</p><p>Three elements</p></div>
+  </div>
+</div>
+
+There are only two distinct cosets: they partition the group into equally sized, disjoint pieces. Thus $6=2\times3$.
+
+<CosetExplorer client:visible />
+
+### 11.2 Proof of Lagrange's theorem
+
+**Step 1 — Every coset has the same size.** The map $f:H\to aH$ given by $f(h)=ah$ is a bijection, with inverse $x\mapsto a^{-1}x$. Thus $|aH|=|H|$.
+
+**Step 2 — Distinct cosets are disjoint.** Suppose $aH$ and $bH$ have a common element. Then $ah_1=bh_2$ for some $h_1,h_2\in H$. Rearranging gives
+
+$$
+a=bh_2h_1^{-1}.
+$$
+
+The element $h_2h_1^{-1}$ belongs to $H$. Multiplying $H$ by any of its elements leaves $H$ unchanged (the map is a bijection onto $H$). Consequently $aH=bH$. Cosets therefore cannot overlap without being identical.
+
+**Step 3 — Cosets cover the whole group.** Every $a\in G$ belongs to $aH$, since $a=ae$ and $e\in H$.
+
+**Step 4 — Count.** If there are $k$ distinct cosets, each contains $|H|$ elements, so $|G|=k|H|$. This proves $|H|\mid |G|$. $\square$
+
+## 12. Element orders divide group order
+
+Because $\langle a\rangle\leq G$ and $|\langle a\rangle|=\operatorname{ord}(a)$, Lagrange's theorem yields
+
+$$
+\boxed{\operatorname{ord}(a)\mid |G|}.
+$$
+
+<OrderDivisibilityFlow />
+
+For instance, in a group of order 20 the only possible element orders are $1,2,4,5,10,20$. This does not mean that all of these orders occur.
+
+If $|G|=n$, then $n=k\operatorname{ord}(a)$ for an integer $k$, so
+
+$$
+a^n=\left(a^{\operatorname{ord}(a)}\right)^k=e^k=e.
+$$
+
+## 13. Frobenius's lemma: elements of prime order
+
+Lagrange's theorem tells us that the order of an element must divide the group order. Can we reverse this statement when the divisor is prime?
+
+<MathBlock kind="theorem" title="Frobenius's lemma">
+
+Let $G$ be a finite group and let $p$ be a prime dividing $|G|$. Then $G$ contains at least $p-1$ elements of order $p$.
+
+</MathBlock>
+
+The existence of at least one element of order $p$ is commonly known as Cauchy's theorem. The counting proof below gives the stronger numerical lower bound directly.
+
+For a group of order 60, the prime divisors are 2, 3 and 5. Hence there is at least one element of order 2, at least two of order 3 and at least four of order 5. These are minimum guarantees, not exact counts.
+
+### Why does one element give at least p − 1 elements?
+
+If $a$ has prime order $p$, its generated subgroup has $p$ distinct elements. Each non-identity element in this subgroup has order dividing $p$ by Lagrange's theorem, and therefore must have order $p$.
+
+<div className="lab">
+  <svg className="diagram" viewBox="0 0 340 250" role="img" aria-label="A cyclic subgroup of order five with one identity and four non-identity elements">
+    <path d="M170 25 L260 90 L226 195 L114 195 L80 90 Z" stroke="currentColor" strokeOpacity=".55" strokeWidth="2" fill="none" />
+    <circle cx="170" cy="25" r="18" fill="#475569" />
+    <g fill="#2563eb"><circle cx="260" cy="90" r="18" /><circle cx="226" cy="195" r="18" /><circle cx="114" cy="195" r="18" /><circle cx="80" cy="90" r="18" /></g>
+    <g textAnchor="middle" fontSize="15" fill="white"><text x="170" y="30">e</text><text x="260" y="95">a</text><text x="226" y="200">a²</text><text x="114" y="200">a³</text><text x="80" y="95">a⁴</text></g>
+    <text x="170" y="113" textAnchor="middle" fill="currentColor" fontSize="14">Cyclic subgroup</text>
+    <text x="170" y="133" textAnchor="middle" fill="currentColor" fontSize="14">Order 5</text>
+    <text x="170" y="239" textAnchor="middle" fill="currentColor" fontSize="12">Four elements of order five</text>
+  </svg>
+</div>
+
+The difficult part is establishing that an element of prime order exists. The next proof does this without assuming the result.
+
+## 14. Proof of Frobenius's lemma
+
+### Step 1 — Construct ordered tuples
+
+Let $p$ be prime with $p\mid |G|$. Define
+
+$$
+S=\{(x_1,\ldots,x_p)\in G^p:x_1x_2\cdots x_p=e\}.
+$$
+
+Here $G^p$ denotes the Cartesian product of $p$ copies of $G$. A tuple is ordered: changing the positions of its entries can change the tuple and, in a non-Abelian group, its product.
+
+### Step 2 — Count the tuples
+
+The first $p-1$ entries can be chosen freely. Once chosen, the final entry is forced to be
+
+$$
+x_p=(x_1x_2\cdots x_{p-1})^{-1}.
+$$
+
+<div className="lab">
+  <div className="two"><div className="tile" style={{borderColor:'#2563eb',margin:0}}><strong>First p − 1 entries</strong><p>Choose each freely from G.</p></div><div className="tile" style={{borderColor:'#b45309',margin:0}}><strong>Final entry</strong><p>Uniquely determined by the product condition.</p></div></div>
+</div>
+
+There are $|G|$ choices for each free entry. Thus
+
+$$
+|S|=\underbrace{|G|\times\cdots\times|G|}_{p-1\text{ factors}}=|G|^{p-1}.
+$$
+
+Since $p\mid |G|$ and $p-1\geq1$, we obtain $p\mid |S|$.
+
+### Step 3 — Rotate the tuples
+
+Define the cyclic shift
+
+$$
+T(x_1,x_2,\ldots,x_p)=(x_2,\ldots,x_p,x_1).
+$$
+
+<TupleShiftExplorer client:visible />
+
+We must show that the shifted tuple still belongs to $S$, even if $G$ is non-Abelian. Because $x_1x_2\cdots x_p=e$, multiplication on the left by $x_1^{-1}$ gives
+
+$$
+x_2\cdots x_p=x_1^{-1}.
+$$
+
+Therefore $x_2\cdots x_px_1=x_1^{-1}x_1=e$. This proves closure of $S$ under cyclic shifting, without assuming commutativity. Also $T^p=\mathrm{id}$, so $T$ is a bijection of $S$.
+
+### Step 4 — Partition into rotation classes
+
+Repeated cyclic shifts partition $S$ into disjoint classes. For a given tuple, let $d$ be the smallest positive number of shifts returning it to itself. Since $T^p$ returns every tuple to itself, division with remainder shows that $d\mid p$: writing $p=qd+r$ with $0\leq r<d$ would otherwise give an earlier return after $r$ shifts.
+
+Because $p$ is prime, the class sizes are precisely among $1,p$.
+
+For $p=3$, a non-constant tuple $(a,b,c)$ with $abc=e$ belongs to the class
+
+$$
+(a,b,c)\longrightarrow(b,c,a)\longrightarrow(c,a,b)\longrightarrow(a,b,c).
+$$
+
+A constant tuple $(a,a,a)$ is fixed by a single shift, and belongs to $S$ exactly when $a^3=e$. In general, a class of size one corresponds precisely to a tuple $(a,a,\ldots,a)$ with $a^p=e$.
+
+### Step 5 — Count singleton classes
+
+Let $r$ be the number of singleton classes and $k$ the number of classes of size $p$. Then
+
+$$
+|S|=r+kp.
+$$
+
+Since $p\mid |S|$ and $p\mid kp$, subtraction gives $p\mid r$.
+
+<div className="lab">
+  <div className="two"><div className="tile" style={{borderColor:'#6366f1',margin:0}}><strong>Size-p classes</strong><p>Contribute a multiple of p tuples.</p></div><div className="tile" style={{borderColor:'#087b73',margin:0}}><strong>Singleton classes</strong><p>Their number must also be a multiple of p.</p></div></div>
+</div>
+
+The tuple $(e,e,\ldots,e)$ is certainly in $S$ and fixed by the shift. Hence $r\geq1$. A positive multiple of $p$ is at least $p$, so $r\geq p$. There are therefore at least $p$ distinct elements satisfying $a^p=e$.
+
+<TupleClassExample />
+
+### Step 6 — Exclude the identity
+
+Exactly one of these elements is the identity. The order of any other such element divides $p$ (use division with remainder by its order), and cannot be one. Since $p$ is prime, it is exactly $p$.
+
+Thus $G$ contains at least $p-1$ elements of order $p$, as required. $\square$
+
+<ProofFlow />
+
+## 15. Knowledge check
+
+<Quiz lesson="b1" client:visible />
+
+## 16. Practice exercises
+
+<details>
+
+<summary>Exercise 1 — Find the order of every element in ℤ₈.</summary>
+
+| Element | Order |
+| --- | ---: |
+| 0 | 1 |
+| 1 | 8 |
+| 2 | 4 |
+| 3 | 8 |
+| 4 | 2 |
+| 5 | 8 |
+| 6 | 4 |
+| 7 | 8 |
+
+Use $\operatorname{ord}(a)=8/\gcd(a,8)$, including $\gcd(0,8)=8$.
+
+</details>
+
+<details>
+
+<summary>Exercise 2 — Prove that every group of prime order is cyclic.</summary>
+
+Let $|G|=p$ be prime and choose $a\ne e$. Lagrange's theorem gives $\operatorname{ord}(a)\mid p$. Since its order is not one, it is $p$. Thus $|\langle a\rangle|=p=|G|$, and $\langle a\rangle=G$.
+
+</details>
+
+<details>
+
+<summary>Exercise 3 — If a group has order 42, what does Frobenius's lemma guarantee?</summary>
+
+Since $42=2\times3\times7$, the group contains at least one element of order 2, two of order 3 and six of order 7.
+
+</details>
+
+<details>
+
+<summary>Exercise 4 — Prove that every cyclic group is Abelian.</summary>
+
+Let $G=\langle a\rangle$. For arbitrary $x,y\in G$, write $x=a^r$, $y=a^s$. Then $xy=a^{r+s}=a^{s+r}=yx$. Thus $G$ is Abelian.
+
+</details>
+
+<details>
+
+<summary>Exercise 5 — Why does a group of odd order have no element of order two?</summary>
+
+If $a$ had order two, Lagrange's theorem applied to $\langle a\rangle$ would imply $2\mid |G|$, contradicting oddness.
+
+</details>
+
+## 17. Summary and formula reference
+
+| Concept | Meaning |
+| --- | --- |
+| Group | Set with an associative binary operation, identity and inverses |
+| Finite group | Group with finitely many elements |
+| Group order | Number of elements in the group |
+| Element order | First positive power equal to the identity |
+| Subgroup | Subset forming a group under the same operation |
+| Cyclic group | Group generated by a single element |
+| Generator | Element whose integer powers generate the entire group |
+| Abelian group | Group with a commutative operation |
+| Coset | Translation of a subgroup by a group element |
+| Lagrange's theorem | Subgroup order divides group order |
+| Frobenius's lemma | Prime divisor p guarantees at least p − 1 elements of order p |
+
+$$
+\begin{aligned}
+\operatorname{ord}(a)&=\min\{k\geq1:a^k=e\}\\
+|\langle a\rangle|&=\operatorname{ord}(a)\\
+|G|&=[G:H]|H|\\
+\operatorname{ord}(a)&\mid |G|\\
+ p\mid |G|,\ p\text{ prime}&\implies\text{at least }p-1\text{ elements of order }p.
+\end{aligned}
+$$
+
+<Progress subject="algebraic-graph-theory" lesson="group-theory/finite-groups" client:visible />
+
+The next lesson introduces permutations and transitivity, showing how group elements act on vertices.

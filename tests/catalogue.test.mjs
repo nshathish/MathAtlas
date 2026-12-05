@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
-import {subjects,availableLessons,plannedCount,sidebarFor} from '../src/config/subjects.mjs';
-import {quizzes} from '../src/lib/quizzes.mjs';
+import {subjects,availableLessons,plannedCount,sidebarFor} from '../src/config/subjects.ts';
+import {quizzes} from '../src/lib/quizzes.ts';
 const docs=new URL('../src/content/docs/',import.meta.url);
 test('subject registry IDs, lesson paths, quizzes and content files are consistent',()=>{
  assert.equal(new Set(subjects.map(s=>s.id)).size,subjects.length);

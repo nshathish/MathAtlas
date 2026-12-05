@@ -1,6 +1,6 @@
 ---
-import { subjects, availableLessons, subjectUrl } from '../../config/subjects.mjs';
-import { quizzes } from '../../lib/quizzes.mjs';
+import { subjects, availableLessons, subjectUrl } from '../../config/subjects.ts';
+import { quizzes } from '../../lib/quizzes.ts';
 import SubjectIcon from './SubjectIcon.astro';
 import HeroArt from './HeroArt.astro';
 const lessons = subjects.flatMap(availableLessons);
