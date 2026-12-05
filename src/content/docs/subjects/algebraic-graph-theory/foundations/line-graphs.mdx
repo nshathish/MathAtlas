@@ -4,6 +4,8 @@ description: Transforming edges into vertices and characterising self-line graph
 sidebar:
   order: 4
 ---
+import SupplementaryReading from '../../../../../components/mathematics/SupplementaryReading.astro';
+import LineGraphExamples from '../../../../../components/mathematics/LineGraphExamples.astro';
 import {LineLab} from '../../../../../components/Labs.jsx';
 import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
 import Quiz from '../../../../../components/Quiz.jsx';
@@ -21,9 +23,28 @@ The vertices of $L(X)$ are the edges of $X$. Two distinct vertices of $L(X)$ are
 
 </MathBlock>
 
+### Example 1 — A path
+<span id="path-example"></span>
+
+<LineGraphExamples kind="path" />
+
+<SupplementaryReading title="What is a path graph?" description="Definitions, notation, diagrams, properties and an interactive explorer." href="/subjects/algebraic-graph-theory/notes/path-graphs/" />
+
 For the path $a-b-c-d$, let $e_1=\{a,b\}$, $e_2=\{b,c\}$, $e_3=\{c,d\}$. Edges $e_1,e_2$ share $b$, and $e_2,e_3$ share $c$, but $e_1,e_3$ share no endpoint. Thus $L(P_4)\cong P_3$.
 
-For the star $K_{1,4}$, every edge shares the centre, so the line graph is $K_4$. For the cycle $C_5$, every edge meets exactly the preceding and succeeding edges, so the line graph is another five-cycle.
+### Example 2 — A star
+
+<LineGraphExamples kind="star" />
+
+<SupplementaryReading title="What is a complete bipartite graph?" description="Understand K_{m,n}, star graphs, degrees, cycles and planarity with an interactive explorer." href="/subjects/algebraic-graph-theory/notes/complete-bipartite-graphs/" />
+
+For the star $K_{1,4}$, every edge shares the centre, so the line graph is $K_4$.
+
+### Example 3 — A cycle
+
+<LineGraphExamples kind="cycle" />
+
+For the cycle $C_5$, every edge meets exactly the preceding and succeeding edges, so the line graph is another five-cycle.
 
 <MathBlock kind="theorem">
 
@@ -32,6 +53,62 @@ $$
 $$
 
 </MathBlock>
+
+:::caution[Important — Understanding the isomorphisms]
+
+The theorem does not claim that every graph is
+isomorphic to its own line graph.
+
+### Path graphs
+
+$$
+L(P_n)\cong P_{n-1}
+$$
+
+This does **not** mean that
+
+$$
+P_n\cong L(P_n).
+$$
+
+The original path has $n$ vertices and $n-1$ edges,
+whereas its line graph has $n-1$ vertices and
+$n-2$ edges.
+
+### Star graphs
+
+$$
+L(K_{1,n})\cong K_n
+$$
+
+This does **not** mean that
+
+$$
+K_{1,n}\cong L(K_{1,n}).
+$$
+
+The original star has $n+1$ vertices, whereas
+its line graph has $n$ vertices.
+
+### Cycle graphs
+
+$$
+L(C_n)\cong C_n
+$$
+
+Unlike paths and stars, a cycle graph is
+isomorphic to its own line graph.
+
+Both graphs have $n$ vertices, $n$ edges
+and the same cyclic adjacency structure.
+
+:::
+
+| Original graph | Line graph | Isomorphic to original? |
+| --- | --- | --- |
+| $P_n$ | $P_{n-1}$ | No |
+| $K_{1,n}$ | $K_n$ | No |
+| $C_n$ | $C_n$ | Yes |
 
 <LineLab client:visible />
 
@@ -169,6 +246,7 @@ Under $X\cong L(X)$, substitute the equal order and size conditions into these i
 ## 11. Practice proof exercises
 
 <details>
+
 <summary>Prove L(Cₙ) is isomorphic to Cₙ.</summary>
 
 Label vertices cyclically by $v_i$ and edges by $e_i=\{v_i,v_{i+1}\}$ with indices modulo $n$. The bijection $v_i\mapsto e_i$ preserves adjacency because $e_i$ meets exactly $e_{i-1}$ and $e_{i+1}$.
@@ -176,6 +254,7 @@ Label vertices cyclically by $v_i$ and edges by $e_i=\{v_i,v_{i+1}\}$ with indic
 </details>
 
 <details>
+
 <summary>Show that a degree-four vertex creates a four-clique in the line graph.</summary>
 
 Its four incident edges become four vertices, all pairwise adjacent because they share the original vertex.
@@ -183,6 +262,7 @@ Its four incident edges become four vertices, all pairwise adjacent because they
 </details>
 
 <details>
+
 <summary>Suppose a non-empty regular graph is isomorphic to its line graph. Find its valency.</summary>
 
 The valencies must coincide, so $k=2k-2$, giving $k=2$. A non-empty graph of valency zero cannot be isomorphic to its empty line graph.
@@ -190,6 +270,7 @@ The valencies must coincide, so $k=2k-2$, giving $k=2$. A non-empty graph of val
 </details>
 
 <details>
+
 <summary>Prove the disjoint union of a triangle and a five-cycle is isomorphic to its line graph.</summary>
 
 Apply $L(X\sqcup Y)=L(X)\sqcup L(Y)$ and the cycle isomorphism separately to both components.
@@ -197,6 +278,7 @@ Apply $L(X\sqcup Y)=L(X)\sqcup L(Y)$ and the cycle isomorphism separately to bot
 </details>
 
 <details>
+
 <summary>Can a non-empty forest be isomorphic to its line graph?</summary>
 
 No. A forest with $n$ vertices and $c\geq1$ components has $n-c<n$ edges, so its line graph has smaller order.

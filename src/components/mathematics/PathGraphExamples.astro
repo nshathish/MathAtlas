@@ -1,0 +1,20 @@
+---
+interface Props { kind: 'sequence' | 'comparison' | 'degrees' | 'families' }
+const {kind}=Astro.props;
+const cases = [
+ {title:'Path graph', detail:'Single continuous chain', points:[[25,65],[70,65],[115,65],[160,65]], edges:[[0,1],[1,2],[2,3]], valid:true},
+ {title:'Path graph', detail:'It need not be straight', points:[[25,25],[70,105],[115,25],[160,105]], edges:[[0,1],[1,2],[2,3]], valid:true},
+ {title:'Not a path graph', detail:'Contains a branch', points:[[90,65],[25,25],[155,25],[90,115]], edges:[[0,1],[0,2],[0,3]], valid:false},
+ {title:'Not a path graph', detail:'Contains a cycle', points:[[40,25],[140,25],[140,105],[40,105]], edges:[[0,1],[1,2],[2,3],[3,0]], valid:false},
+];
+---
+<div class="path-examples">
+{kind==='sequence' && [1,2,3,4,5,6].map(n=><div class="path-row"><span>P<sub>{n}</sub></span><svg viewBox="0 0 300 42" role="img" aria-label={`Path with ${n} vertices and ${n-1} edges`}><line x1="18" y1="21" x2={18+(n-1)*52} y2="21" stroke="currentColor" stroke-width="2"/>{Array.from({length:n},(_,i)=><g><circle cx={18+i*52} cy="21" r="12" fill="#2563eb"/><text x={18+i*52} y="25" text-anchor="middle" fill="white" font-size="11">{i+1}</text></g>)}</svg><small>{n-1} {n===2?'edge':'edges'}</small></div>)}
+{kind==='comparison' && <div class="comparison">{cases.map(c=><figure><svg viewBox="0 0 185 140" role="img" aria-label={c.detail}>{c.edges.map(([a,b])=><line x1={c.points[a][0]} y1={c.points[a][1]} x2={c.points[b][0]} y2={c.points[b][1]} stroke="currentColor" stroke-width="2.5"/>)}{c.points.map(([x,y])=><circle cx={x} cy={y} r="10" fill={c.valid?'#16834b':'#64748b'}/>)}</svg><figcaption><strong>{c.title}</strong><br/>{c.detail}</figcaption></figure>)}</div>}
+{kind==='degrees' && <figure><svg viewBox="0 0 340 112" role="img" aria-label="Path P5 with endpoint degrees 1 and internal degrees 2"><path d="M30 38 H310" stroke="currentColor" stroke-width="2.5"/>{[0,1,2,3,4].map(i=><g><circle cx={30+i*70} cy="38" r="14" fill={i===0||i===4?'#d97706':'#2563eb'}/><text x={30+i*70} y="42" text-anchor="middle" fill="white" font-size="12">v{i+1}</text><text x={30+i*70} y="78" text-anchor="middle" fill="currentColor" font-size="11">deg = {i===0||i===4?1:2}</text></g>)}</svg><figcaption>Amber: endpoints. Blue: internal vertices.</figcaption></figure>}
+{kind==='families' && <figure><svg viewBox="0 0 340 220" role="img" aria-label="Path graphs are a subset of trees; cycle graphs are separate from trees"><rect x="5" y="5" width="330" height="210" rx="18" fill="#64748b" fill-opacity=".07" stroke="#64748b"/><rect x="18" y="48" width="190" height="150" rx="16" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"/><rect x="35" y="105" width="155" height="72" rx="14" fill="#16834b" fill-opacity=".13" stroke="#16834b"/><rect x="221" y="88" width="100" height="77" rx="12" fill="#d97706" fill-opacity=".12" stroke="#d97706"/><g text-anchor="middle" font-size="13" fill="currentColor"><text x="170" y="30">Graphs</text><text x="113" y="79">Trees</text><text x="112" y="145">Path graphs</text><text x="271" y="119">Cycle</text><text x="271" y="138">graphs</text></g></svg><figcaption>Every path graph is a tree, but not every tree is a path graph.</figcaption></figure>}
+</div>
+<style>
+.path-examples{border:1px solid var(--sl-color-gray-5);border-radius:.8rem;padding:1rem;background:var(--ma-card,var(--sl-color-gray-6));margin:1rem 0;}
+.path-row{display:grid;grid-template-columns:2rem minmax(0,1fr) 4rem;gap:.5rem;align-items:center;margin:0;}.path-row > *{margin:0;}.path-row svg{width:100%;max-width:400px;}.path-row small{text-align:right;}.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;}.path-examples figure{margin:0;text-align:center;}.comparison figure{border:1px solid var(--sl-color-gray-5);border-radius:.5rem;padding:.5rem;}.path-examples figure svg{display:block;width:100%;max-width:440px;margin:auto;}.path-examples figcaption{font-size:.86rem;color:var(--sl-color-gray-2);}
+</style>

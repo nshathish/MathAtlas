@@ -1,0 +1,117 @@
+---
+title: Complete bipartite graphs
+description: Understanding K_{m,n}, star graphs, degrees, cycles and planarity.
+prev: false
+next: false
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import BipartiteExplorer, {BipartiteExamples} from '../../../../../components/mathematics/BipartiteGraph.jsx';
+
+[← Line graphs](/subjects/algebraic-graph-theory/foundations/line-graphs/) · [Planarity and girth →](/subjects/algebraic-graph-theory/foundations/planarity/)
+
+**Supplementary note.** All graphs here are finite, simple and undirected, and $m,n$ are positive integers.
+
+## 1. What does the notation mean?
+
+$K_{m,n}$ is a **complete bipartite graph**. The vertices are divided into two disjoint groups of sizes $m$ and $n$. Every vertex in one group is adjacent to every vertex in the other group. There are no edges within either group.
+
+The letter $K$ denotes completeness, while the two subscripts describe the sizes of the two parts, not degrees or edge counts.
+
+<BipartiteExamples />
+
+## 2. Bipartite versus complete bipartite
+
+A bipartite graph only requires that edges go between the two parts. A complete bipartite graph requires **every possible** edge between the parts.
+
+<BipartiteExamples comparison={true} />
+
+## 3. Formal definition
+
+<MathBlock kind="definition">
+
+Let $U=\{u_1,\ldots,u_m\}$ and $W=\{w_1,\ldots,w_n\}$ be disjoint sets. Then
+
+$$
+V(K_{m,n})=U\cup W,\qquad E(K_{m,n})=\{\{u_i,w_j\}:1\le i\le m,\ 1\le j\le n\}.
+$$
+
+</MathBlock>
+
+## 4. Properties and proofs
+
+| Property | Value |
+|---|---|
+| Order | $m+n$ |
+| Size | $mn$ |
+| Degree of each vertex in $U$ | $n$ |
+| Degree of each vertex in $W$ | $m$ |
+| Regular | Exactly when $m=n$ |
+| Independence number | $\max(m,n)$ |
+| Chromatic number | $2$ |
+| Diameter | $2$ except $K_{1,1}$, which has diameter $1$ |
+| Girth | $4$ if $m,n\ge2$; otherwise no cycles |
+| Planar | Exactly when $\min(m,n)\le2$ |
+
+**Counting edges.** Each of the $m$ vertices in $U$ has exactly $n$ neighbours in $W$. Counting from $U$ counts each edge once, giving $mn$. Counting degrees on both sides verifies the handshaking lemma:
+
+$$
+\sum_{v\in V}\deg(v)=mn+nm=2mn=2|E|.
+$$
+
+**Distance.** Vertices in different parts are adjacent. Distinct vertices in the same part have a common neighbour and hence distance two. An independent set cannot contain vertices from both parts, since any such pair is adjacent. Thus the larger part is a maximum independent set.
+
+**Cycles.** A cycle must alternate between the parts, so all cycles have even length. If both parts contain at least two vertices, $u_1,w_1,u_2,w_2,u_1$ is a four-cycle. If either part has size one, the graph is a tree.
+
+**Planarity.** If both sizes are at least three, the graph contains $K_{3,3}$ as a subgraph, so it is nonplanar. For $K_{2,n}$, draw $n$ internally disjoint arcs between the two vertices of the smaller part and place one vertex of the other part on each arc. These arcs need not cross. Stars are also planar.
+
+## 5. Interactive explorer
+
+<BipartiteExplorer client:visible />
+
+Try changing the two part sizes independently. Notice that the graph is regular only when the sizes agree. A drawing with crossings is not necessarily nonplanar.
+
+## 6. Special cases and connections
+
+- $K_{1,1}\cong P_2$: a single edge.
+- $K_{1,n}$: a star with one centre and $n$ leaves.
+- $K_{2,2}\cong C_4$: a cycle of length four.
+- $K_{3,3}$: the standard nonplanar complete bipartite graph.
+- $K_{m,n}\cong K_{n,m}$: exchange the two parts.
+
+For a star, all edges share the centre. Consequently every pair of vertices in its line graph is adjacent:
+
+$$
+\boxed{L(K_{1,n})\cong K_n.}
+$$
+
+This explains the star example in the line graphs lesson. For comparison, a complete graph $K_{m+n}$ has edges within the two parts as well as between them.
+
+## 7. Practice exercises
+
+<details>
+<summary>How many vertices and edges does K(3,5) have?</summary>
+
+There are $3+5=8$ vertices and $3\cdot5=15$ edges. The three vertices have degree five and the five vertices have degree three.
+
+</details>
+
+<details>
+<summary>When is a complete bipartite graph regular?</summary>
+
+Exactly when $m=n$, since the degrees in the two parts are $n$ and $m$ respectively.
+
+</details>
+
+<details>
+<summary>Why is K(3,3) nonplanar?</summary>
+
+It has six vertices, nine edges and girth four. The planar girth inequality requires $e\le2(v-2)=8$, a contradiction.
+
+</details>
+
+<details>
+<summary>What is the line graph of K(1,6)?</summary>
+
+It is $K_6$, since all six original edges share the central vertex.
+
+</details>

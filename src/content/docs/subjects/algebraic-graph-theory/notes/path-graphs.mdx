@@ -1,0 +1,137 @@
+---
+title: Path graphs
+description: Understanding path graphs, notation, degrees and their relationship to trees.
+prev: false
+next: false
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import PathGraphExamples from '../../../../../components/mathematics/PathGraphExamples.astro';
+import PathGraphExplorer from '../../../../../components/mathematics/PathGraphExplorer.jsx';
+
+[← Return to line graphs](/subjects/algebraic-graph-theory/foundations/line-graphs/#path-example)
+
+**Supplementary note.** This page is optional background reading, not a sequential lesson. All graphs here are finite, simple and undirected.
+
+## 1. What is a path graph?
+
+<MathBlock kind="definition">
+
+A **path graph** is a graph whose vertices are connected sequentially in a single chain, without branches or cycles. Think of a sequence of stepping stones, where each stone is connected to the next one.
+
+</MathBlock>
+
+The notation $P_n$ denotes a path graph with $n$ vertices. The letter $P$ stands for path. The subscript is the number of vertices, **not** the number of edges.
+
+<PathGraphExamples kind="sequence" />
+
+For example, $P_4$ has four vertices, three edges and length three. With vertices labelled $a,b,c,d$,
+
+$$
+V(P_4)=\{a,b,c,d\},\qquad E(P_4)=\{\{a,b\},\{b,c\},\{c,d\}\}.
+$$
+
+## 2. What makes a graph a path graph?
+
+<PathGraphExamples kind="comparison" />
+
+The geometric shape does not matter. What matters is how vertices are connected. A bent chain is isomorphic to a straight chain of the same order. A graph with a branch or cycle cannot be a path graph.
+
+## 3. Formal mathematical definition
+
+<MathBlock kind="definition">
+
+For a positive integer $n$, the path graph $P_n$ has vertex set
+
+$$
+V(P_n)=\{v_1,v_2,\ldots,v_n\}
+$$
+
+and edge set
+
+$$
+E(P_n)=\{\{v_i,v_{i+1}\}:1\leq i\leq n-1\}.
+$$
+
+</MathBlock>
+
+Each vertex is connected to the next vertex in the sequence, with no additional edges. The special case $P_1$ is a single vertex with degree zero.
+
+## 4. Properties of a path graph
+
+Consider $P_5$.
+
+<PathGraphExamples kind="degrees" />
+
+The degrees in path order are $(1,2,2,2,1)$ (the usual non-increasing degree sequence is $(2,2,2,1,1)$).
+
+For $n\geq2$:
+
+| Property | Value |
+| --- | --- |
+| Number of vertices | $n$ |
+| Number of edges | $n-1$ |
+| Number of endpoints | $2$ |
+| Degree of endpoints | $1$ |
+| Degree of internal vertices | $2$ |
+| Diameter | $n-1$ |
+| Connected | Yes |
+| Acyclic | Yes |
+| Is a tree | Yes |
+
+The two endpoints are furthest apart, and the unique path between them uses all $n-1$ edges.
+
+## 5. Interactive path graph explorer
+
+Change the number of vertices to see the graph, its degrees and the handshaking lemma update.
+
+<PathGraphExplorer client:visible />
+
+The handshaking lemma gives
+
+$$
+\sum_{v\in V(P_n)}\deg(v)=1+2(n-2)+1=2(n-1).
+$$
+
+## 6. Relationship between paths, trees and cycles
+
+<PathGraphExamples kind="families" />
+
+Every path graph is a tree, but not every tree is a path graph, because trees may have branches.
+
+<MathBlock kind="theorem">
+
+A finite nonempty graph is a path graph if and only if it is a tree with maximum degree at most two.
+
+</MathBlock>
+
+A path is connected, acyclic and has maximum degree at most two. Conversely, take a longest path in a finite tree of maximum degree at most two. If a vertex lies outside it, connectedness supplies an edge from outside to the path. At an endpoint that edge extends the path, contradicting maximality. At an internal vertex it creates degree at least three, also a contradiction. Thus the path contains all vertices, and acyclicity rules out extra edges.
+
+## 7. Connection to line graphs
+
+Each edge in $P_n$ becomes a vertex in its line graph. Consecutive edges share an endpoint and non-consecutive edges do not. Therefore,
+
+$$
+\boxed{L(P_n)\cong P_{n-1},\qquad n\geq2.}
+$$
+
+In particular, $L(P_4)\cong P_3$. Return to the [line graphs lesson](/subjects/algebraic-graph-theory/foundations/line-graphs/#path-example) to see the corresponding diagrams.
+
+## 8. Check your understanding
+
+<details>
+
+<summary>How many edges and what diameter does a path graph on eight vertices have?</summary>
+
+Both are seven, since $n-1=8-1=7$.
+
+</details>
+
+<details>
+
+<summary>Is every tree a path graph?</summary>
+
+No. A tree with a vertex of degree three or more has a branch and is not a path graph.
+
+</details>
+
+[← Return to the main lesson](/subjects/algebraic-graph-theory/foundations/line-graphs/#path-example)

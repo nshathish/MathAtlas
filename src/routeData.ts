@@ -11,4 +11,7 @@ export const onRequest = defineRouteMiddleware((context) => {
   const pages = [{href:subjectUrl(subject.id),label:'Subject overview'}, ...availableLessons(subject).map(l=>({href:subjectUrl(subject.id)+l.path+'/',label:l.title}))];
   const i = pages.findIndex(p=>p.href.replace(/\/$/,'')===path);
   if(i>=0) route.pagination = {prev: pages[i-1], next: pages[i+1]};
+  else if (subject.notes?.some(n => (subjectUrl(subject.id)+n.path).replace(/\/$/, '') === path)) {
+    route.pagination = {prev: undefined, next: undefined};
+  }
 });
