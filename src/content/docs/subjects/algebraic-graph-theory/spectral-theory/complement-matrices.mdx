@@ -1,0 +1,145 @@
+---
+title: "D4 — Complement matrices and characteristic polynomials"
+description: "Complement matrices and characteristic polynomials: definitions, visual examples and detailed proofs."
+sidebar:
+  order: 4
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz';
+import Progress from '../../../../../components/Progress';
+import { ComplementExplorer } from '../../../../../components/mathematics/SpectralLabs';
+
+## Learning objectives
+Derive the adjacency matrix of a complement, understand the role of regularity and orthogonality, and prove the complement characteristic polynomial identity.
+
+## 1. Three matrices
+
+Let $X$ be a simple graph on $n$ vertices. Write $A$ for its adjacency matrix, $I$ for the identity matrix, and $J$ for the all-ones matrix. The matrix $J-I$ represents the complete graph: its diagonal is zero and every other entry is one.
+
+The complement $\overline X$ has an edge exactly when the original graph does not, between distinct vertices. Thus
+
+$$
+\boxed{\overline A=J-I-A.}
+$$
+
+For example, for $P_3$,
+
+$$
+A=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix},\quad \overline A=\begin{pmatrix}0&0&1\\0&0&0\\1&0&0\end{pmatrix}.
+$$
+
+The complement is one edge and one isolated vertex. The diagonal stays zero because a complement never introduces loops.
+
+<ComplementExplorer client:visible />
+
+## 2. The all-ones vector and coordinate sums
+
+For $x=(x_1,\ldots,x_n)^T$, every row of $J$ is the same. Consequently
+
+$$
+Jx=(x_1+\cdots+x_n)\mathbf1.
+$$
+
+In particular $J\mathbf1=n\mathbf1$, while $Jx=0$ whenever $x\perp\mathbf1$, meaning the coordinate sum is zero. For example, $(1,-1,0)^T$ has coordinate sum zero, while $(1,1,1)^T$ does not.
+
+## 3. What happens to eigenvectors?
+
+Suppose $Ax=\theta x$ and $x$ is nonzero with coordinate sum zero. Then
+
+$$
+\begin{aligned}
+\overline Ax&=(J-I-A)x\\
+&=0-x-\theta x\\
+&=(-1-\theta)x.
+\end{aligned}
+$$
+
+<MathBlock kind="theorem" title="Complement eigenvalue transformation">
+
+For any eigenvector of $A$ perpendicular to $\mathbf1$, the same vector is an eigenvector of $\overline A$ with eigenvalue $-1-\theta$.
+
+</MathBlock>
+
+The perpendicularity condition matters: it is what eliminates $Jx$. This part does not actually require regularity.
+
+## 4. Why regularity makes the entire spectrum accessible
+
+If $X$ is $k$-regular, $A\mathbf1=k\mathbf1$. Its complement is $(n-1-k)$-regular because each vertex has $n-1$ possible neighbours. Therefore $\overline A\mathbf1=(n-1-k)\mathbf1$.
+
+Since $A$ is symmetric, choose an orthonormal eigenbasis beginning with $q_1=\mathbf1/\sqrt n$. All other basis vectors have coordinate sum zero. This remains possible when $k$ has multiplicity greater than one: choose the remaining vectors in its eigenspace perpendicular to $q_1$.
+
+If the original eigenvalues in this basis are $k,\theta_2,\ldots,\theta_n$, the complement eigenvalues in the same basis are
+
+$$
+\boxed{n-1-k,-1-\theta_2,\ldots,-1-\theta_n.}
+$$
+
+Only one occurrence of $k$ is treated specially, namely the all-ones direction. For example, $C_4$ has spectrum $2,0,0,-2$, so its complement has spectrum $1,-1,-1,1$, as expected for two disjoint edges.
+
+## 5. Characteristic polynomial identity
+
+Use the convention $\phi_X(t)=\det(tI-A)$. From the eigenbasis above,
+
+$$
+\phi_X(t)=(t-k)\prod_{i=2}^n(t-\theta_i).
+$$
+
+The complement has characteristic polynomial
+
+$$
+\phi_{\overline X}(t)=(t+k+1-n)\prod_{i=2}^n(t+1+\theta_i).
+$$
+
+To relate these, substitute $-1-t$ into the original polynomial:
+
+$$
+\begin{aligned}
+\phi_X(-1-t)&=(-1-t-k)\prod_{i=2}^n(-1-t-\theta_i)\\
+&=(-1)^n(t+k+1)\prod_{i=2}^n(t+1+\theta_i).
+\end{aligned}
+$$
+
+There are $n$ negative factors, which explains the sign $(-1)^n$. Rearranging and multiplying by the exceptional complement factor gives the identity.
+
+<MathBlock kind="theorem" title="Characteristic polynomial of a regular graph's complement">
+
+$$
+\boxed{\phi_{\overline X}(t)=(-1)^n\frac{t+k+1-n}{t+k+1}\phi_X(-1-t).}
+$$
+
+</MathBlock>
+
+The quotient is interpreted after cancelling the factor $t+k+1$, so the result is a polynomial even at $t=-k-1$. Equivalently multiply both sides by that factor to obtain a polynomial identity valid everywhere.
+
+## 6. Worked examples
+
+For $K_3$, $n=3,k=2$ and $\phi_X(t)=(t-2)(t+1)^2$. Substitution gives $\phi_X(-1-t)=-(t+3)t^2$. Then
+
+$$
+\phi_{\overline X}(t)=-\frac{t}{t+3}[-(t+3)t^2]=t^3.
+$$
+
+This is exactly the characteristic polynomial of three isolated vertices.
+
+For two disjoint edges, $n=4,k=1$, the spectrum is $1,1,-1,-1$. The complement spectrum is $2,-2,0,0$, which is that of $C_4$. Notice the second occurrence of $1$ becomes $-2$, not $2$.
+
+## 7. Practice
+<details>
+<summary>Find the spectrum of the complement of C5.</summary>
+
+The complement is another five-cycle. Transform the all-ones eigenvalue to $5-1-2=2$, and the other eigenvalues by $-1-\theta$. This exchanges the two nontrivial eigenvalues, each of multiplicity two.
+
+</details>
+
+<details>
+<summary>Does the all-ones vector have to be an eigenvector of every adjacency matrix?</summary>
+
+No. Its image is the vector of vertex degrees. It is an eigenvector exactly when the graph is regular (assuming a nonempty vertex set).
+
+</details>
+
+## Knowledge check
+
+<Quiz lesson="d4" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="spectral-theory/complement-matrices" client:visible />

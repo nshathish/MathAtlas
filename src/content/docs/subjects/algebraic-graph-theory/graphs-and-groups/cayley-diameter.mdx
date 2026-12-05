@@ -1,0 +1,157 @@
+---
+title: "C5 — Cayley diameter and counting"
+description: "Cayley diameter and counting: definitions, visual examples, proofs and practice."
+sidebar:
+  order: 5
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz';
+import Progress from '../../../../../components/Progress';
+import { DiameterCountingExplorer } from '../../../../../components/mathematics/GraphsAndGroupsLabs';
+
+## Learning objectives
+
+Understand distance in Cayley graphs as word length, derive a general degree–diameter counting bound, and sharpen it for Abelian Cayley graphs of diameter two.
+
+## 1. Distance as a product of generators
+
+In $X(G;C)$ a walk from the identity of length $r$ reaches a product $c_1\cdots c_r$. The distance from $e$ to $x$ is the minimum length of a product representing $x$. The identity is represented by the empty product of length zero.
+
+Left translations are automorphisms, so $d(x,y)=d(e,x^{-1}y)$. For a connected Cayley graph the diameter is therefore the greatest distance from the identity to any group element.
+
+For the cycle $X(\mathbb Z_n;\{\pm1\})$, the distance from 0 to residue $j$ is $\min(j,n-j)$, so the diameter is $\lfloor n/2\rfloor$.
+
+## 2. Counting a radius-two ball
+
+Let $X$ be a simple connected graph of maximum degree $d$. From a vertex $v$, at most $d$ vertices are at distance one. Each of those neighbours has at most $d-1$ further neighbours besides $v$. Hence the number of vertices at distance at most two satisfies
+
+$$
+|B_2(v)|\leq1+d+d(d-1)=1+d^2.
+$$
+
+This is an upper bound, not necessarily an exact count. Different two-step walks may reach the same vertex. If the diameter is two, the ball covers the graph, giving $|V(X)|\leq1+d^2$.
+
+## 3. Why commutativity improves the bound
+
+Let $G$ be Abelian and let $C=C^{-1}$ be a connection set of size $d$, excluding the identity. If the Cayley graph has diameter two, every element is either $e$, a connection element, or a product of two connection elements.
+
+$$
+G=\{e\}\cup C\cup\{ab:a,b\in C\}.
+$$
+
+Because $ab=ba$, a product of two distinct generators only needs to be counted once. There are $\binom d2$ unordered pairs of distinct elements and $d$ possible squares. At first this gives
+
+$$
+|G|\leq1+d+\binom d2+d.
+$$
+
+But inverse pairs all produce the identity, which is already counted. We must remove these redundant candidate products.
+
+## 4. Count inverse pairs carefully
+
+Let $t$ be the number of elements $c\in C$ satisfying $c=c^{-1}$, equivalently $c^2=e$. These are involutions, because the identity is excluded. The other $d-t$ elements occur in distinct inverse pairs. There are $(d-t)/2$ such unordered pairs, each giving $e$.
+
+Among the $d$ square candidates, $t$ are also the identity. Consequently the total number of candidates that need to be removed is
+
+$$
+t+\frac{d-t}{2}=\frac{d+t}{2}.
+$$
+
+Further duplicate products may exist, including products already in $C$. Ignoring those further duplicates only makes the estimate an upper bound.
+
+<MathBlock kind="theorem" title="Abelian Cayley graphs of diameter two">
+
+If $X(G;C)$ is a finite Abelian Cayley graph of degree $d$ and diameter two, then
+
+$$
+\boxed{|G|\leq1+d+\frac{d^2}{2}.}
+$$
+
+</MathBlock>
+
+**Proof.** Combining the counts above gives
+
+$$
+\begin{aligned}
+|G|&\leq1+d+\binom d2+d-\frac{d+t}{2}\\
+&=1+2d+\frac{d(d-1)}2-\frac{d+t}2\\
+&=1+d+\frac{d^2-t}{2}\\
+&\leq1+d+\frac{d^2}{2}.
+\end{aligned}
+$$
+
+The final inequality uses $t\geq0$. This proves the result. $\square$
+
+Notice that the sharper bound includes involutions; this avoids assuming every inverse pair has two distinct elements.
+
+## 5. Interactive radius-two ball
+
+<DiameterCountingExplorer client:visible />
+
+The explorer uses $\mathbb Z_n$ with connection set $\{\pm1,\pm s\}$, removing duplicate residues. Distance colours show the layers from the identity. If all points lie within two steps, the radius-two ball is the entire group. Otherwise the bound shown applies to the ball, not necessarily to the full group order. The generator 1 guarantees connectivity.
+
+## 6. Worked example: attaining the bound
+
+Use $G=\mathbb Z_{13}$ and $C=\{\pm1,\pm5\}$. There are four distance-one residues: $1,12,5,8$. Products are sums in this additive group. The nonidentity sums of two generators, counted without ordering, are
+
+$$
+\pm2,\quad\pm10,\quad\pm6,\quad\pm4.
+$$
+
+Modulo thirteen these are $2,11,10,3,6,7,4,9$. They are eight distinct residues, different from 0 and the four generators. Thus all thirteen residues occur within two steps, and the diameter is exactly two.
+
+$$
+1+4+\frac{4^2}{2}=13.
+$$
+
+This example attains the bound. The bound is not always attainable for arbitrary degrees or connection sets.
+
+## 7. Compare the two bounds
+
+| Degree | General bound | Abelian bound (integer part) |
+| ---: | ---: | ---: |
+| 2 | 5 | 5 |
+| 3 | 10 | 8 |
+| 4 | 17 | 13 |
+| 6 | 37 | 25 |
+| 8 | 65 | 41 |
+
+For odd $d$, the inverse-closed set must contain an odd number of involutions, because $d-t$ is even. The sharper bound is automatically an integer. The weaker bound can be rounded down because group order is an integer.
+
+The mathematical technique is counting representations rather than listing every vertex. In an Abelian group, commutativity makes many representations redundant, and inverse closure creates further unavoidable repetitions.
+
+## Practice exercises
+
+<details>
+<summary>Find the Abelian diameter-two upper bound for degree six.</summary>
+
+$1+6+6^2/2=25$.
+
+</details>
+
+<details>
+<summary>Why must the number of non-involutory connection elements be even?</summary>
+
+Inversion pairs each such element with a distinct inverse, partitioning them into pairs.
+
+</details>
+
+<details>
+<summary>What is the sharper bound for degree five and three involutions?</summary>
+
+$1+5+(25-3)/2=17$.
+
+</details>
+
+<details>
+<summary>Does a graph of order 13 and degree four necessarily have diameter two?</summary>
+
+No. The inequality is necessary, not sufficient. Distances depend on the actual graph.
+
+</details>
+
+## Knowledge check
+
+<Quiz lesson="c5" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="graphs-and-groups/cayley-diameter" client:visible />

@@ -105,23 +105,67 @@ export const subjects: Subject[] = [
         id: 'graphs-and-groups',
         title: 'Graphs and Groups',
         lessons: [
-          { title: 'Hypercubes, Hamiltonian cycles and induction' },
-          { title: 'Cayley graphs and generating sets' },
-          { title: 'Automorphisms and transitivity' },
-          { title: 'Abelian groups and regular actions' },
-          { title: 'Cayley diameter and counting' },
+          {
+            title: 'Hypercubes, Hamiltonian cycles and induction',
+            path: 'graphs-and-groups/hypercubes',
+            quiz: 'c1'
+          },
+          {
+            title: 'Cayley graphs and generating sets',
+            path: 'graphs-and-groups/cayley-graphs',
+            quiz: 'c2'
+          },
+          {
+            title: 'Automorphisms and transitivity',
+            path: 'graphs-and-groups/automorphisms',
+            quiz: 'c3'
+          },
+          {
+            title: 'Abelian groups and regular actions',
+            path: 'graphs-and-groups/regular-actions',
+            quiz: 'c4'
+          },
+          {
+            title: 'Cayley diameter and counting',
+            path: 'graphs-and-groups/cayley-diameter',
+            quiz: 'c5'
+          },
         ],
       },
       {
         id: 'spectral-theory',
         title: 'Spectral Graph Theory',
         lessons: [
-          { title: 'Adjacency matrices, eigenvalues and eigenspaces' },
-          { title: 'Roots of unity and cycle spectra' },
-          { title: 'Matrix powers, closed walks and cospectrality' },
-          { title: 'Complement matrices and characteristic polynomials' },
-          { title: 'Spectral theorem and matrix polynomials' },
-          { title: 'Distinct eigenvalues and diameter' },
+          {
+            title: 'Adjacency matrices, eigenvalues and eigenspaces',
+            path: 'spectral-theory/adjacency-matrices',
+            quiz: 'd1',
+          },
+          {
+            title: 'Roots of unity and cycle spectra',
+            path: 'spectral-theory/cycle-spectra',
+            quiz: 'd2',
+          },
+          {
+            title: 'Matrix powers, closed walks and cospectrality',
+            path: 'spectral-theory/closed-walks',
+            quiz: 'd3',
+          },
+          {
+            title: 'Complement matrices and characteristic polynomials',
+            path: 'spectral-theory/complement-matrices',
+            quiz: 'd4',
+          },
+          {
+            title: 'Spectral theorem and matrix polynomials',
+            path: 'spectral-theory/matrix-polynomials',
+            quiz: 'd5',
+          },
+          {
+            title: 'Distinct eigenvalues and diameter',
+            path: 'spectral-theory/eigenvalues-diameter',
+            quiz: 'd6',
+          },
         ],
       },
     ],

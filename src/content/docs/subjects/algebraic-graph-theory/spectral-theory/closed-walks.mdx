@@ -1,0 +1,122 @@
+---
+title: "D3 — Matrix powers, closed walks and cospectrality"
+description: "Matrix powers, closed walks and cospectrality: definitions, visual examples and detailed proofs."
+sidebar:
+  order: 3
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz';
+import Progress from '../../../../../components/Progress';
+import { WalkExplorer } from '../../../../../components/mathematics/SpectralLabs';
+
+## Learning objectives
+Count walks using adjacency matrix powers, relate traces to eigenvalues, and prove that cospectral graphs have the same odd girth.
+
+## 1. Walks, paths and cycles
+
+A walk is a sequence of vertices in which consecutive vertices are adjacent. Vertices and edges may repeat. A path has no repeated vertices; a cycle closes up without repeating intermediate vertices. Length counts edges, not vertices.
+
+For the path $1-2-3$, the sequence $1,2,1,2,3$ is a walk of length four, but not a path. The sequence $1,2,1$ is a closed walk of length two, not a cycle in a simple graph. This distinction is crucial for interpreting matrix powers.
+
+## 2. Why matrix powers count walks
+
+<MathBlock kind="theorem" title="Walk-counting theorem">
+
+For a graph with adjacency matrix $A$, the entry $(A^k)_{ij}$ equals the number of walks of length $k$ from vertex $i$ to vertex $j$.
+
+</MathBlock>
+
+For $k=0$, $A^0=I$ counts the one empty walk at each vertex. For $k=1$, adjacency gives the result directly. For the induction step,
+
+$$
+(A^{k+1})_{ij}=\sum_r(A^k)_{ir}A_{rj}.
+$$
+
+Every walk of length $k+1$ has a unique penultimate vertex $r$. First choose a length-$k$ walk to $r$, then take the final edge to $j$. Summing counts every walk exactly once. This proves the result by induction.
+
+<WalkExplorer client:visible />
+
+## 3. Worked example: P3
+
+$$
+A=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix},\qquad A^2=\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}.
+$$
+
+The entry $(A^2)_{22}=2$ counts the walks $2,1,2$ and $2,3,2$. The entry $(A^2)_{13}=1$ counts $1,2,3$. Diagonal entries count closed walks based at that vertex.
+
+## 4. Trace and spectral moments
+
+The trace of a square matrix is the sum of its diagonal entries. Therefore
+
+$$
+\operatorname{tr}(A^k)=\sum_i(A^k)_{ii}
+$$
+
+counts all closed walks of length $k$ with distinguished starting vertex. A real symmetric matrix has an orthonormal eigenbasis, so $A=QDQ^T$ with diagonal eigenvalue matrix $D$. Then $A^k=QD^kQ^T$. Trace is invariant under similarity, because $\operatorname{tr}(BC)=\operatorname{tr}(CB)$ (expand the diagonal sums).
+
+<MathBlock kind="theorem" title="Spectral moments">
+
+If the eigenvalues, with multiplicity, are $\lambda_1,\ldots,\lambda_n$, then
+
+$$
+\boxed{\operatorname{tr}(A^k)=\sum_{i=1}^n\lambda_i^k.}
+$$
+
+</MathBlock>
+
+For $k=0$ this counts vertices, for $k=1$ it is zero for a simple graph, and for $k=2$ it is twice the number of edges: each edge can be traversed out and back from either endpoint. For $k=3$ it is six times the number of triangles: three choices of start and two directions.
+
+## 5. Cospectrality
+
+Two graphs are cospectral if their adjacency spectra, including multiplicities, coincide. Isomorphic graphs are cospectral because their matrices are similar. The converse is false.
+
+Example: $K_{1,4}$ and $C_4\sqcup K_1$ both have spectrum $2,-2,0,0,0$. For the star, vectors supported on the leaves with sum zero form a three-dimensional zero eigenspace. The remaining two eigenvalues are $\pm2$, obtained by giving all leaves a common value and solving the centre equation. For the second graph, the cycle spectrum is $2,0,0,-2$ and the isolated vertex adds zero. The graphs are not isomorphic: one is connected and the other is not.
+
+Cospectral graphs have the same trace of every nonnegative power, so they have the same closed-walk counts, vertex count, edge count and triangle count. They need not have the same connectedness or degree sequence.
+
+## 6. Odd girth
+
+Odd girth is the length of the shortest odd cycle, or infinity if no odd cycle exists. It is not necessarily ordinary girth. A graph with a square and a pentagon joined by a bridge has girth four and odd girth five.
+
+### Why every odd closed walk contains an odd cycle
+
+Take an odd closed walk. If there is a repeated vertex other than the closing repetition, split the walk at that repetition into two shorter closed walks. Their lengths add to the original odd length, so one is odd. Repeat this reduction. The length strictly decreases at each stage, so eventually an odd closed walk with no intermediate repetitions remains. It is an odd cycle. In a simple graph its length is at least three.
+
+Consequently, the shortest odd closed walk has exactly the length of the shortest odd cycle: any odd cycle is a closed walk, and any odd closed walk contains an odd cycle no longer than itself.
+
+## 7. Main theorem: cospectral graphs have equal odd girth
+
+<MathBlock kind="proof" title="Proof using spectral moments">
+
+Let $X,Y$ be cospectral with adjacency matrices $A,B$. For every positive odd integer $k$,
+
+$$
+\operatorname{tr}(A^k)=\sum_i\lambda_i^k=\operatorname{tr}(B^k).
+$$
+
+These traces count odd closed walks and are nonnegative integers. The least positive odd $k$ with positive trace is precisely the odd girth. If none exists, the odd girth is infinite. The two graphs have the same trace sequence, so their odd girths coincide. $\square$
+
+</MathBlock>
+
+This argument also shows that bipartiteness is determined by the spectrum, since a graph is bipartite exactly when it has no odd cycle.
+
+## 8. Practice
+<details>
+<summary>A graph has eigenvalues 2, −1, −1. Find its edge and triangle counts.</summary>
+
+The sum of squares is six, giving three edges. The sum of cubes is six, giving one triangle.
+
+</details>
+
+<details>
+<summary>Why does a positive trace of A² not imply a cycle of length two?</summary>
+
+A walk can traverse an edge and immediately return. A simple graph has no two-edge cycle. The odd-walk reduction is special to odd lengths.
+
+</details>
+
+## Knowledge check
+
+<Quiz lesson="d3" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="spectral-theory/closed-walks" client:visible />

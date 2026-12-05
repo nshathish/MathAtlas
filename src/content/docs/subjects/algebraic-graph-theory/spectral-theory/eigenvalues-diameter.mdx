@@ -1,0 +1,143 @@
+---
+title: "D6 — Distinct eigenvalues and diameter"
+description: "Distinct eigenvalues and diameter: definitions, visual examples and detailed proofs."
+sidebar:
+  order: 6
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz';
+import Progress from '../../../../../components/Progress';
+import { DiameterExplorer } from '../../../../../components/mathematics/SpectralLabs';
+
+## Learning objectives
+Connect distances to matrix powers, prove their linear independence up to the diameter, and derive the spectral lower bound for the number of distinct eigenvalues.
+
+## 1. Distance is not walk count
+
+For a connected graph $X$, the distance $d(u,v)$ is the length of a shortest path from $u$ to $v$. The diameter $d$ is the maximum of these distances. The adjacency power $(A^k)_{uv}$ counts walks of length $k$.
+
+If $d(u,v)=r$, there cannot be a walk from $u$ to $v$ of length less than $r$, since removing repeated portions of a walk yields a path no longer than the walk. A shortest path itself is a walk of length $r$.
+
+$$
+\boxed{(A^k)_{uv}=0\ (k<r),\qquad (A^r)_{uv}>0.}
+$$
+
+This does not claim that all longer walk lengths are possible. For example, parity restricts walks in bipartite graphs.
+
+<DiameterExplorer client:visible />
+
+## 2. A concrete example: P4
+
+The endpoint distance is three. Number the vertices in path order. At the entry $(1,4)$,
+
+$$
+I_{14}=0,\quad A_{14}=0,\quad (A^2)_{14}=0,\quad (A^3)_{14}=1.
+$$
+
+The first three matrices cannot be combined to produce $A^3$ because their $(1,4)$ entries are all zero. This is the fundamental idea behind the proof.
+
+## 3. Why all intermediate distances occur
+
+Choose vertices $u,v$ at distance $d$ and a shortest path $u=v_0,v_1,\ldots,v_d=v$. Every initial segment is itself a shortest path: if there were a shorter route from $v_0$ to $v_r$, following it by the remaining segment would give a shorter walk to $v_d$, contradicting the distance $d$.
+
+Therefore $d(v_0,v_r)=r$ for every $0\le r\le d$.
+
+## 4. Linear independence of matrix powers
+
+<MathBlock kind="theorem" title="Independent powers up to diameter">
+
+For a finite connected graph of diameter $d$, the matrices
+
+$$
+I,A,A^2,\ldots,A^d
+$$
+
+are linearly independent over $\mathbb R$.
+
+</MathBlock>
+
+**Proof.** Suppose a linear combination vanishes:
+
+$$
+c_0I+c_1A+\cdots+c_dA^d=0.
+$$
+
+Assume some coefficient is nonzero. Let $r$ be the largest index for which $c_r\ne0$. There are vertices $u,v$ at distance $r$. For $r=0$ take the same vertex twice. Inspect the $(u,v)$ entry of the relation. All terms with index greater than $r$ have zero coefficient. All terms with index less than $r$ have zero matrix entry by the walk-counting theorem. Thus
+
+$$
+0=c_r(A^r)_{uv}.
+$$
+
+But $c_r\ne0$ and $(A^r)_{uv}>0$. This contradiction proves every coefficient is zero. $\square$
+
+An equivalent approach is to begin with a pair at distance $d$ to force $c_d=0$, then use distances $d-1,d-2,\ldots,0$ in descending order.
+
+## 5. Main theorem: diameter bounds distinct eigenvalues
+
+Let $s$ be the number of distinct eigenvalues of $A$. Since $A$ is symmetric, the polynomial
+
+$$
+p(t)=\prod_{i=1}^{s}(t-\lambda_i)=t^s+c_{s-1}t^{s-1}+\cdots+c_0
+$$
+
+annihilates $A$. Suppose $s\le d$. Then
+
+$$
+A^s+c_{s-1}A^{s-1}+\cdots+c_0I=0
+$$
+
+is a nontrivial linear relation among $I,A,\ldots,A^d$ because the coefficient of $A^s$ is one. This contradicts their linear independence. Hence $s>d$, which for integers means $s\ge d+1$.
+
+<MathBlock kind="theorem" title="Spectral diameter bound">
+
+For a finite connected nonempty graph with diameter $d$ and $s$ distinct adjacency eigenvalues,
+
+$$
+\boxed{s\ge d+1.}
+$$
+
+Equivalently, $d\le s-1$.
+
+</MathBlock>
+
+## 6. Examples and limitations
+
+| Graph | Diameter | Distinct eigenvalues |
+| --- | --- | --- |
+| $K_n$, $n\ge2$ | 1 | 2 |
+| $P_3$ | 2 | 3 |
+| $C_4$ | 2 | 3 |
+| $C_6$ | 3 | 4 |
+| $K_1$ | 0 | 1 |
+
+All these achieve equality. But equality is not universal: the complete bipartite graph $K_{2,3}$ has diameter two and three distinct eigenvalues, whereas a triangle with one pendant vertex has diameter two and four distinct eigenvalues. For the latter, the characteristic polynomial is $(t+1)(t^3-t^2-3t+1)$; the cubic has three distinct roots (one in each of $(-2,-1),(0,1),(2,3)$) and none equals $-1$.
+
+The theorem concerns distinct eigenvalues, not their multiplicities, and gives a necessary upper bound on diameter rather than an exact value.
+
+## 7. Practice
+<details>
+<summary>A connected graph has four distinct eigenvalues. What can you infer about its diameter?</summary>
+
+Its diameter is at most three. The spectrum alone need not determine its diameter exactly.
+
+</details>
+
+<details>
+<summary>Why is the leading coefficient of the annihilating polynomial important?</summary>
+
+It is one, ensuring the matrix relation is nontrivial. Without a nonzero coefficient, a zero linear combination would not contradict linear independence.
+
+</details>
+
+<details>
+<summary>Prove that a connected graph of diameter n − 1 on n vertices has n distinct eigenvalues.</summary>
+
+The theorem gives at least $n$ distinct eigenvalues. An $n\times n$ matrix has at most $n$, so there are exactly $n$.
+
+</details>
+
+## Knowledge check
+
+<Quiz lesson="d6" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="spectral-theory/eigenvalues-diameter" client:visible />

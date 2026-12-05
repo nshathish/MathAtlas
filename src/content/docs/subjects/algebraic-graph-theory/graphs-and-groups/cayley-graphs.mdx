@@ -1,0 +1,130 @@
+---
+title: "C2 — Cayley graphs and generating sets"
+description: "Cayley graphs and generating sets: definitions, visual examples, proofs and practice."
+sidebar:
+  order: 2
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz';
+import Progress from '../../../../../components/Progress';
+import { CayleyExplorer } from '../../../../../components/mathematics/GraphsAndGroupsLabs';
+
+## Learning objectives
+
+Translate group operations into graph adjacency, distinguish a connection set from a generating set, prove that Cayley graphs are vertex-transitive, and recognise the hypercube as a Cayley graph.
+
+## 1. A graph built from a group
+
+Consider the additive group $\mathbb Z_6=\{0,1,2,3,4,5\}$. Join each element to the elements obtained by adding $1$ or $-1$ modulo six. The resulting graph is a six-cycle. The group elements become vertices, while the allowed steps determine the edges.
+
+<MathBlock kind="definition" title="Undirected Cayley graph">
+
+Let $G$ be a finite group with identity $e$, and let $C\subseteq G\setminus\{e\}$ satisfy $C=C^{-1}$. The Cayley graph $X(G;C)$ has vertices $G$ and adjacency
+
+$$
+x\sim y\iff x^{-1}y\in C.
+$$
+
+Equivalently, $y=xc$ for some $c\in C$.
+
+</MathBlock>
+
+Excluding the identity prevents loops. Inverse closure ensures adjacency is symmetric: if $y=xc$, then $x=yc^{-1}$. We use right multiplication for edges and left multiplication for translations. In additive Abelian groups, adjacency is simply $y-x\in C$.
+
+## 2. Degree and edge count
+
+The neighbours of $x$ are precisely $xc$ for $c\in C$. Distinct connection elements give distinct neighbours by cancellation. Consequently the graph is $|C|$-regular and has $|G||C|/2$ edges.
+
+For $\mathbb Z_8$ with $C=\{1,7\}=\{\pm1\}$, the graph is $C_8$. With $C=\{2,6\}$, it consists of two four-cycles on the even and odd residues. Both graphs have degree two, but only the first is connected.
+
+<CayleyExplorer client:visible />
+
+Choose step 2 in $\mathbb Z_8$ to see two components. Add step 1 to connect them. Translations shift every label by the same residue, preserving all differences.
+
+## 3. Connectivity and generating sets
+
+The subgroup $\langle C\rangle$ consists of all finite products of elements of $C$ and their inverses, including the empty product $e$. Because $C$ is inverse-closed, inverses are already allowed steps.
+
+A walk from $e$ of length $r$ has endpoint $c_1\cdots c_r$, and every such product gives a walk. Thus the component containing the identity is exactly $\langle C\rangle$. Starting from $x$ gives the component $x\langle C\rangle$, a left coset.
+
+<MathBlock kind="theorem" title="Connectivity criterion">
+
+$$
+X(G;C)\text{ is connected}\iff\langle C\rangle=G.
+$$
+
+</MathBlock>
+
+For cyclic additive groups, steps generate $\mathbb Z_n$ precisely when the greatest common divisor of $n$ and the steps is one. This follows from Bézout's identity. In particular, steps $\pm2$ generate $\mathbb Z_7$ but not $\mathbb Z_8$.
+
+## 4. Why Cayley graphs are vertex-transitive
+
+For $a\in G$, define $L_a(x)=ax$. This map is bijective, with inverse $L_{a^{-1}}$. Moreover,
+
+$$
+(ax)^{-1}(ay)=x^{-1}a^{-1}ay=x^{-1}y.
+$$
+
+Therefore $x\sim y$ if and only if $ax\sim ay$. Each left translation is an automorphism. Given vertices $x,y$, choose $a=yx^{-1}$. Then $L_a(x)=y$. Thus the left translations form a transitive group of automorphisms. In fact exactly one such translation sends $x$ to $y$; this is a regular action.
+
+## 5. Hypercubes are Cayley graphs
+
+Let $G=(\mathbb Z_2)^k$, the group of binary strings under coordinatewise addition modulo two. Let $e_i$ be the string containing a single 1 in position $i$, and zero elsewhere. Set
+
+$$
+C=\{e_1,\ldots,e_k\}.
+$$
+
+Every $e_i$ is its own inverse because $e_i+e_i=0$. The set excludes the zero string and generates the entire group: any binary string is the sum of the unit strings in its nonzero positions.
+
+For two strings $x,y$, the difference $y-x$ equals $y+x$ because subtraction equals addition modulo two. This difference has exactly one nonzero coordinate precisely when $x$ and $y$ differ in exactly one bit. Thus the Cayley adjacency condition is exactly the hypercube adjacency condition.
+
+<MathBlock kind="theorem" title="Hypercube as a Cayley graph">
+
+For every $k\geq1$,
+
+$$
+\boxed{Q_k=X((\mathbb Z_2)^k;\{e_1,\ldots,e_k\}).}
+$$
+
+</MathBlock>
+
+## 6. Other examples and an important warning
+
+Taking $C=G\setminus\{e\}$ produces the complete graph on $|G|$ vertices. Taking $C=\varnothing$ produces the edgeless graph. The same group can yield very different graphs depending on its connection set. Conversely, a graph can have Cayley representations using different groups. Being vertex-transitive alone is not sufficient to conclude that an arbitrary graph is Cayley; the existence of a regular subgroup of automorphisms is the key condition.
+
+## Practice exercises
+
+<details>
+<summary>Describe the Cayley graph on Z10 with steps ±2.</summary>
+
+Two disjoint cycles of length five; the subgroup generated by 2 has order five.
+
+</details>
+
+<details>
+<summary>What happens if the identity is included in C?</summary>
+
+Every vertex becomes adjacent to itself, creating loops.
+
+</details>
+
+<details>
+<summary>Prove that X(G;C) has degree |C|.</summary>
+
+Its neighbours at $x$ are $xc$, and cancellation shows they are distinct.
+
+</details>
+
+<details>
+<summary>Give a Cayley representation of the complete graph K6.</summary>
+
+Use $G=\mathbb Z_6$ and $C=\{1,2,3,4,5\}$.
+
+</details>
+
+## Knowledge check
+
+<Quiz lesson="c2" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="graphs-and-groups/cayley-graphs" client:visible />

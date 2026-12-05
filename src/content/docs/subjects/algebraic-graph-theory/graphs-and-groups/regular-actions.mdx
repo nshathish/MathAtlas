@@ -1,0 +1,136 @@
+---
+title: "C4 — Abelian groups and regular actions"
+description: "Abelian groups and regular actions: definitions, visual examples, proofs and practice."
+sidebar:
+  order: 4
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz';
+import Progress from '../../../../../components/Progress';
+import { RegularActionExplorer } from '../../../../../components/mathematics/GraphsAndGroupsLabs';
+
+## Learning objectives
+
+Distinguish transitive, free and regular actions, prove that every transitive Abelian permutation group is regular, construct an infinite family of nonregular transitive groups, and establish the regular subgroup criterion for Cayley graphs.
+
+## 1. Transitive versus regular
+
+Let a group $G$ act on a nonempty finite set $V$. Transitivity means that for each pair $u,v\in V$, some element sends $u$ to $v$. It does not require that the element be unique.
+
+<MathBlock kind="definition" title="Regular action">
+
+An action is regular if for every ordered pair $u,v\in V$ there is exactly one $g\in G$ such that $g(u)=v$.
+
+Equivalently, it is transitive and every point stabiliser is trivial.
+
+</MathBlock>
+
+To prove the equivalence, suppose $g(u)=h(u)$. Then $h^{-1}g$ fixes $u$. If $G_u=\{e\}$, then $h^{-1}g=e$ and $g=h$. Conversely, regularity implies that the identity is the unique element sending $u$ to itself.
+
+By orbit–stabiliser a finite transitive action satisfies $|G|=|V||G_u|$. It is regular exactly when $|G|=|V|$.
+
+<RegularActionExplorer client:visible />
+
+The additive group $\mathbb Z_n$ acts regularly by translations: the unique translation sending $x$ to $y$ adds $y-x$. Compare this with $S_n$, where many permutations may send the same point to the same target.
+
+## 2. Faithfulness matters
+
+A permutation group on $V$ is a subgroup of $\operatorname{Sym}(V)$, so an element that fixes every point is the identity permutation. This property is called faithfulness.
+
+An abstract group action need not be faithful. For instance $\mathbb Z_4$ can act transitively on two points by reducing its elements modulo two. The element 2 fixes both points but is not the identity of $\mathbb Z_4$. This Abelian action is transitive but not regular. Thus our theorem specifically concerns permutation groups (or faithful actions).
+
+## 3. Every transitive Abelian permutation group is regular
+
+<MathBlock kind="theorem" title="Abelian transitive permutation groups">
+
+Let $G\leq\operatorname{Sym}(V)$ be Abelian and transitive on a nonempty set $V$. Then $G$ is regular.
+
+</MathBlock>
+
+**Proof.** Fix $u\in V$ and suppose $h\in G_u$, so $h(u)=u$. Take an arbitrary $v\in V$. Transitivity gives $g\in G$ such that $g(u)=v$. Commutativity gives $hg=gh$. Consequently,
+
+$$
+\begin{aligned}
+h(v)&=h(g(u))\\
+&=(hg)(u)\\
+&=(gh)(u)\\
+&=g(h(u))\\
+&=g(u)=v.
+\end{aligned}
+$$
+
+Thus $h$ fixes every point. Since $G$ is a permutation group, $h=e$. Hence $G_u=\{e\}$. The action is transitive with trivial stabilisers, so it is regular. $\square$
+
+The crucial insight is that commutativity lets a fixed point be transported to every other point. No counting or classification of Abelian groups is needed.
+
+## 4. An infinite family of non-Abelian nonregular actions
+
+Take the natural action of $S_n$ on $\{1,\ldots,n\}$ for every $n\geq3$. It is transitive because any point can be mapped to any other by a permutation. It is non-Abelian because $(1\ 2)$ and $(2\ 3)$ do not commute. It is not regular because $(2\ 3)$ fixes 1 and is not the identity.
+
+More quantitatively, the stabiliser of a point is isomorphic to $S_{n-1}$, so it has order $(n-1)!>1$. There are infinitely many such groups as $n$ varies.
+
+Non-Abelian groups can also act regularly: every group acts regularly on itself by left translations. Noncommutativity alone does not imply nonregularity.
+
+## 5. The regular subgroup criterion for Cayley graphs
+
+<MathBlock kind="theorem" title="Regular automorphism criterion">
+
+A nonempty graph is isomorphic to a Cayley graph if and only if its automorphism group contains a subgroup acting regularly on its vertex set.
+
+</MathBlock>
+
+One direction was proved in the Cayley graph lesson: left translations form a regular subgroup of automorphisms.
+
+For the converse, suppose $H\leq\operatorname{Aut}(X)$ acts regularly. Fix $v_0\in V(X)$. The map $h\mapsto h(v_0)$ is bijective by regularity. Define
+
+$$
+C=\{h\in H:v_0\sim h(v_0)\}.
+$$
+
+The identity is excluded because there are no loops. The set is inverse-closed: applying $h^{-1}$ to $v_0\sim h(v_0)$ gives $h^{-1}(v_0)\sim v_0$.
+
+Finally, applying $a^{-1}$ to two vertices labelled by $a,b\in H$ shows
+
+$$
+a(v_0)\sim b(v_0)\iff v_0\sim a^{-1}b(v_0)\iff a^{-1}b\in C.
+$$
+
+Thus the bijection is a graph isomorphism from $X(H;C)$ to $X$. $\square$
+
+In particular a graph with a transitive Abelian subgroup of automorphisms is Cayley, because the subgroup is automatically regular.
+
+## Practice exercises
+
+<details>
+<summary>A transitive permutation group has order 15 and acts on five points. Is it regular?</summary>
+
+No. The stabiliser has order $15/5=3$.
+
+</details>
+
+<details>
+<summary>Why is the natural action of S3 not regular?</summary>
+
+The nonidentity transposition $(2\ 3)$ fixes point 1.
+
+</details>
+
+<details>
+<summary>Does every regular action have an Abelian group?</summary>
+
+No. Any group, including $S_3$, acts regularly on itself by left translation.
+
+</details>
+
+<details>
+<summary>Explain the role of faithfulness in the Abelian regularity proof.</summary>
+
+It ensures that an element fixing every point is the identity of the acting group.
+
+</details>
+
+## Knowledge check
+
+<Quiz lesson="c4" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="graphs-and-groups/regular-actions" client:visible />
