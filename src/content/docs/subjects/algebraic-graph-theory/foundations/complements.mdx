@@ -1,0 +1,173 @@
+---
+title: A1 — Complements, isomorphism and regularity
+description: Graph invariants, modular arithmetic and self-complementary graphs.
+sidebar:
+  order: 1
+---
+import {ComplementLab, HandshakeLab} from '../../../../../components/Labs.jsx';
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz.jsx';
+import Progress from '../../../../../components/Progress.jsx';
+
+**Reading:** Godsil & Royle, Chapter 1.
+
+## 1. Graphs and complete graphs
+
+A finite simple undirected graph $X=(V,E)$ consists of a vertex set $V$ and an edge set $E$ of unordered pairs of distinct vertices. Its order is $n=|V|$ and its size is $m=|E|$. A path $P_4$ has vertices $1,2,3,4$ and edges $12,23,34$.
+
+In the complete graph $K_n$, every pair of distinct vertices is adjacent. Each vertex has $n-1$ possible neighbours, but counting all of these counts each edge twice.
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{|E(K_n)|=\binom n2=\frac{n(n-1)}2}
+$$
+
+</MathBlock>
+
+For example, $K_5$ contains ten edges. A path on $n$ vertices has $n-1$ edges.
+
+## 2. Complements
+
+<MathBlock kind="definition">
+
+The complement $\overline X$ has the same vertex set as $X$. For distinct vertices, adjacency is reversed:
+
+</MathBlock>
+
+$$
+u\sim_{\overline X}v\iff u\not\sim_X v.
+$$
+
+Every possible edge belongs to exactly one of the two graphs. Hence
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{|E(X)|+|E(\overline X)|=\frac{n(n-1)}2.}
+$$
+
+</MathBlock>
+
+<ComplementLab client:visible />
+
+## 3. Isomorphism
+
+An isomorphism between $X$ and $Y$ is a bijection $f:V(X)\to V(Y)$ satisfying
+
+$$
+u\sim_Xv\iff f(u)\sim_Y f(v).
+$$
+
+Isomorphic graphs have the same order, size, degree sequence and number of connected components. The converse need not hold: matching invariants are necessary but not sufficient to prove isomorphism.
+
+A graph is self-complementary if $X\cong\overline X$. For $P_4$, the original edges are $12,23,34$ and the complement has edges $13,14,24$. This is the path $3,1,4,2$. An explicit isomorphism is
+
+$$
+1\mapsto3,\quad2\mapsto1,\quad3\mapsto4,\quad4\mapsto2.
+$$
+
+The cycle $C_5$ is another example. Label its vertices by residues modulo five. Multiplication by two sends differences $\pm1$ to $\pm2$, exactly the complement adjacencies.
+
+## 4. Regular graphs and the handshaking lemma
+
+A graph is $k$-regular when each vertex has degree $k$. For an arbitrary vertex $v$,
+
+$$
+\deg_{\overline X}(v)=n-1-\deg_X(v).
+$$
+
+Thus the complement of a $k$-regular graph is $(n-1-k)$-regular. Since every edge has two endpoints,
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{\sum_{v\in V(X)}\deg_X(v)=2m.}
+$$
+
+</MathBlock>
+
+For a regular graph, this simplifies to $nk=2m$. The degree sum is always even; for example, a 3-regular graph on seven vertices is impossible.
+
+<HandshakeLab client:visible />
+
+## 5. Modular arithmetic
+
+The relation $a\equiv b\pmod4$ means that $4$ divides $a-b$. Every integer has one of four residues modulo four. For example, to study divisibility of $n(n+1)$, examine:
+
+| $n\bmod4$ | $n(n+1)\bmod4$ |
+|---:|---:|
+| 0 | 0 |
+| 1 | 2 |
+| 2 | 2 |
+| 3 | 0 |
+
+This is a model for a similar argument involving $n(n-1)$.
+
+## 6. Self-complementarity and constructing examples
+
+If $X\cong\overline X$, isomorphism preserves size, so the two graphs must split the edges of $K_n$ equally. If $X$ is regular as well, its valency equals that of its complement. Combine these observations with divisibility and the handshaking lemma.
+
+For constructing examples, the complementing permutation technique is useful: find a permutation of vertices whose action on unordered pairs has even-length orbits, and choose alternating pairs in each orbit as edges. The permutation then interchanges edges and non-edges. As a small example, on four vertices the permutation $(1\ 2\ 3\ 4)$ has pair orbits of lengths four and two; alternate edges in each. For graphs of orders eight and nine, try two disjoint 4-cycles, with an additional fixed vertex for order nine. Check each pair orbit yourself. This is supplementary construction guidance, leaving the complete construction as an exercise.
+
+## 7. Practice exercises
+
+<details>
+<summary>A graph of order 10 has 17 edges. Find the complement size.</summary>
+
+$$
+\binom{10}2-17=45-17=28.
+$$
+
+</details>
+
+<details>
+<summary>Can a 3-regular graph have seven vertices?</summary>
+
+No. The degree sum would be $7\times3=21$, which cannot equal the even integer $2m$.
+
+</details>
+
+<details>
+<summary>Prove that the five-cycle is self-complementary.</summary>
+
+Label vertices modulo 5. The map $i\mapsto 2i\pmod5$ is a bijection sending edges of difference $\pm1$ to edges of difference $\pm2$ and vice versa.
+
+</details>
+
+<details>
+<summary>Find the complement valency of a 4-regular graph on eleven vertices.</summary>
+
+$$
+11-1-4=6.
+$$
+
+</details>
+
+<details>
+<summary>Why must a self-complementary graph have half the possible edges?</summary>
+
+Isomorphism gives $|E(X)|=|E(\overline X)|$. Their sum is $\binom n2$.
+
+</details>
+
+<details>
+<summary>Show that the two residues 1 and 2 make n(n+1) non-divisible by four.</summary>
+
+Substitute $n=4q+1$ and $n=4q+2$, respectively. In both cases the product has residue 2.
+
+</details>
+
+<Quiz lesson="a1" client:visible />
+
+## 8. Proof challenge
+
+Prove the general congruence condition using equality of edge counts. For regular self-complementary graphs, obtain the degree from complement regularity and apply parity. For the examples of orders eight and nine, exhibit a graph and a complementing bijection; matching edge counts alone is not enough.
+
+## Formula reference
+
+$$
+\begin{aligned}|E(K_n)|&=\frac{n(n-1)}2\\|E(X)|+|E(\overline X)|&=\binom n2\\\deg_{\overline X}(v)&=n-1-\deg_X(v)\\\sum_v\deg(v)&=2m.\end{aligned}
+$$
+
+<Progress subject="algebraic-graph-theory" lesson="foundations/complements" client:visible />

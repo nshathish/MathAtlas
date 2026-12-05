@@ -1,0 +1,16 @@
+---
+import {getSubject,availableLessons,plannedCount,subjectUrl} from '../../config/subjects.mjs';
+import SubjectIcon from './SubjectIcon.astro';
+import Progress from '../Progress.jsx';
+const {id}=Astro.props;
+const subject=getSubject(id);
+if(!subject) throw new Error(`Unknown subject: ${id}`);
+const lessons=availableLessons(subject);
+---
+<div class="ma-subject-overview">
+  <a class="ma-back" href="/">← All subjects</a>
+  <div class="ma-subject-intro"><span class="ma-icon"><SubjectIcon icon={subject.icon}/></span><p>{subject.introduction}</p><div class="ma-meta"><span>{lessons.length} available lessons</span><span>{subject.chapters.length} chapters</span><span>{subject.level}</span></div>{lessons[0] && <a class="ma-cta" href={subjectUrl(id)+lessons[0].path+'/'}>Start learning →</a>}</div>
+  <Progress subject={id} client:load />
+  <h2 id="learning-pathway">Learning pathway</h2><p>{lessons.length} of {plannedCount(subject)} planned lessons are available.</p>
+  {subject.chapters.map((chapter,i)=><section class="ma-chapter"><div class="ma-chapter-head"><span class="ma-chapter-number">{String(i+1).padStart(2,'0')}</span><div><h3>{chapter.title}</h3><span class="ma-caption">{chapter.lessons.filter(l=>l.path).length} of {chapter.lessons.length} lessons available</span></div></div><ol>{chapter.lessons.map(l=><li>{l.path?<a href={subjectUrl(id)+l.path+'/'}>{l.title}<span aria-hidden="true">→</span></a>:<span class="ma-planned">{l.title}<small>Planned</small></span>}</li>)}</ol></section>)}
+</div>

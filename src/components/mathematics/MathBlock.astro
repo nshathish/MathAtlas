@@ -1,0 +1,9 @@
+---
+interface Props { kind?: 'definition' | 'theorem' | 'proof' | 'example' | 'exercise' | 'result'; title?: string }
+const { kind='theorem', title } = Astro.props;
+const labels = {definition:'Definition',theorem:'Theorem',proof:'Proof',example:'Worked example',exercise:'Exercise',result:'Key result'};
+---
+<section class:list={['math-block',`math-${kind}`]}>
+  <div class="math-block-label">{title || labels[kind]}</div>
+  <div class="math-block-body"><slot /></div>
+</section>

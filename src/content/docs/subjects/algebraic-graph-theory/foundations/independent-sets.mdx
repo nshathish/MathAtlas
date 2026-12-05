@@ -1,0 +1,209 @@
+---
+title: A3 — Independent sets, orthogonality and linear independence
+description: Using vector space dimension to bound independent sets in a graph.
+sidebar:
+  order: 3
+---
+import {IndependentLab, VectorLab, DiagramGallery} from '../../../../../components/Labs.jsx';
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz.jsx';
+import Progress from '../../../../../components/Progress.jsx';
+
+**Supporting reading:** Linear algebra and vector spaces.
+
+Instead of counting edges or constructing paths, we use linear algebra to restrict graph structure.
+
+## 1. Independent sets
+
+<MathBlock kind="definition">
+
+An independent set $I\subseteq V(X)$ contains no two distinct adjacent vertices:
+
+</MathBlock>
+
+$$
+\forall u,v\in I,\quad u\neq v\implies u\not\sim v.
+$$
+
+For a finite graph, the independence number is the largest independent set size:
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{\alpha(X)=\max\{|I|:I\text{ is independent}\}.}
+$$
+
+</MathBlock>
+
+For the complete graph $\alpha(K_4)=1$; for a square $\alpha(C_4)=2$; for an empty four-vertex graph $\alpha(\overline{K_4})=4$. In a six-cycle, the alternating vertices 1, 3 and 5 form an independent set.
+
+<IndependentLab client:visible />
+
+## 2. Real vector spaces
+
+A vector in $\mathbb R^m$ has $m$ real coordinates:
+
+$$
+\mathbf x=(x_1,x_2,\ldots,x_m).
+$$
+
+In $\mathbb R^3$, the standard basis consists of $\mathbf e_1=(1,0,0)$, $\mathbf e_2=(0,1,0)$ and $\mathbf e_3=(0,0,1)$. For example,
+
+$$
+(4,2,7)=4\mathbf e_1+2\mathbf e_2+7\mathbf e_3.
+$$
+
+The dimension of a finite-dimensional vector space is the number of vectors in a basis.
+
+## 3. Standard dot product
+
+For real vectors with $m$ coordinates,
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{\mathbf x\cdot\mathbf y=\sum_{i=1}^m x_i y_i.}
+$$
+
+</MathBlock>
+
+Example: $(1,2,3)\cdot(4,5,6)=4+10+18=32$.
+
+Another example: $(1,2)\cdot(2,-1)=2-2=0$.
+
+## 4. Orthogonality
+
+Two vectors are orthogonal if their dot product vanishes:
+
+$$
+\mathbf x\perp\mathbf y\iff\mathbf x\cdot\mathbf y=0.
+$$
+
+For non-zero real vectors, this means they are perpendicular geometrically.
+
+<VectorLab client:visible />
+
+Three properties of the dot product are crucial:
+
+$$
+\begin{aligned}\mathbf x\cdot\mathbf y&=\mathbf y\cdot\mathbf x,\\(a\mathbf x+b\mathbf y)\cdot\mathbf z&=a(\mathbf x\cdot\mathbf z)+b(\mathbf y\cdot\mathbf z),\\\mathbf x\cdot\mathbf x&=\sum_i x_i^2=\|\mathbf x\|^2.\end{aligned}
+$$
+
+The last identity implies positive definiteness: if $\mathbf x\neq\mathbf0$, then $\mathbf x\cdot\mathbf x>0$.
+
+## 5. Linear independence
+
+A finite collection $\{\mathbf v_1,\ldots,\mathbf v_r\}$ is linearly independent if
+
+$$
+a_1\mathbf v_1+\cdots+a_r\mathbf v_r=\mathbf0\implies a_1=\cdots=a_r=0.
+$$
+
+No vector in an independent collection can be expressed as a linear combination of the others.
+
+For $(1,0)$ and $(0,1)$, the equation $a(1,0)+b(0,1)=(0,0)$ forces $a=b=0$. These two vectors are independent.
+
+For $(1,1)$ and $(2,2)$, the non-trivial relation $2(1,1)-(2,2)=\mathbf0$ proves dependence.
+
+## 6. Dimension theorem
+
+Any linearly independent set in an $m$-dimensional vector space has at most $m$ vectors. In particular, three-dimensional space cannot contain four linearly independent vectors.
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{S\text{ linearly independent}\implies|S|\leq\dim(V).}
+$$
+
+</MathBlock>
+
+Orthogonality is a condition on dot products; linear independence is a condition on linear combinations. Non-zero pairwise orthogonal vectors are independent, but the converse is false. For example, $(1,0)$ and $(1,1)$ are independent but have dot product one.
+
+## 7. Why non-zero orthogonal vectors are independent
+
+Suppose $\mathbf u,\mathbf v,\mathbf w$ are non-zero and mutually orthogonal, and
+
+$$
+a\mathbf u+b\mathbf v+c\mathbf w=\mathbf0.
+$$
+
+Take the dot product with $\mathbf u$ and use linearity:
+
+$$
+\begin{aligned}a(\mathbf u\cdot\mathbf u)+b(\mathbf v\cdot\mathbf u)+c(\mathbf w\cdot\mathbf u)&=0,\\a(\mathbf u\cdot\mathbf u)&=0.\end{aligned}
+$$
+
+The cross terms vanish by orthogonality. Since $\mathbf u\cdot\mathbf u>0$, we get $a=0$. Repeating with the other vectors gives $b=c=0$. Thus they are independent. The same method generalises to any finite number of vectors: dot products isolate individual coefficients.
+
+## 8. Constructing graphs from vectors
+
+Let
+
+$$
+\begin{aligned}\mathbf v_1&=(1,0),&\mathbf v_2&=(0,1),\\\mathbf v_3&=(1,1),&\mathbf v_4&=(1,-1).\end{aligned}
+$$
+
+Define adjacency between distinct vertices by $\mathbf v_i\sim\mathbf v_j\iff\mathbf v_i\cdot\mathbf v_j\neq0$.
+
+| Pair | Dot product | Adjacent? |
+|---|---:|---|
+| 1, 2 | 0 | No |
+| 1, 3 | 1 | Yes |
+| 1, 4 | 1 | Yes |
+| 2, 3 | 1 | Yes |
+| 2, 4 | −1 | Yes |
+| 3, 4 | 0 | No |
+
+<DiagramGallery kind="vectorgraph" />
+
+The graph is $K_{2,2}$. Both $\{\mathbf v_1,\mathbf v_2\}$ and $\{\mathbf v_3,\mathbf v_4\}$ are independent. A set of three mutually orthogonal non-zero vectors cannot exist in two-dimensional space.
+
+## 9. Why exclude the zero vector?
+
+The zero vector has zero dot product with every vector. It would be an isolated vertex under this adjacency rule. In $\mathbb R^2$, the three vectors $\{(0,0),(1,0),(0,1)\}$ would form an independent set of size three, exceeding the dimension two. The hypothesis is essential.
+
+## 10. Practice exercises
+
+<details>
+<summary>Calculate the dot product of (2,3,1) and (1,−1,4).</summary>
+
+$$
+2(1)+3(-1)+1(4)=3.
+$$
+
+</details>
+
+<details>
+<summary>Find a non-zero vector perpendicular to (3,4).</summary>
+
+The vector $(4,-3)$ works because $3(4)+4(-3)=0$.
+
+</details>
+
+<details>
+<summary>Explain why orthogonality implies independence for non-zero vectors.</summary>
+
+Take a vanishing linear combination and dot it with each vector in turn. The cross terms vanish, leaving the corresponding coefficient times the positive squared norm. Every coefficient is therefore zero.
+
+</details>
+
+<details>
+<summary>Give an example showing that independence does not imply orthogonality.</summary>
+
+$(1,0)$ and $(1,1)$ are independent but their dot product is one.
+
+</details>
+
+<Quiz lesson="a3" client:visible />
+
+## 11. Proof challenge
+
+Start with an arbitrary independent set of the graph defined by non-zero dot products. Translate non-adjacency into pairwise orthogonality. Apply the non-zero orthogonality theorem and then the dimension theorem. If the vertex set is infinite, an independent set with more than $m$ vertices would contain $m+1$ distinct vectors, and the same finite-dimensional argument would give a contradiction. Generalise the three-vector example to write your own proof.
+
+## Formula reference
+
+$$
+\begin{aligned}\mathbf x\perp\mathbf y&\iff\mathbf x\cdot\mathbf y=0,\\\mathbf x\cdot\mathbf x&=\|\mathbf x\|^2>0\quad(\mathbf x\neq\mathbf0),\\\text{pairwise orthogonal non-zero vectors}&\implies\text{linearly independent}\\&\implies |I|\leq m.\end{aligned}
+$$
+
+<Progress subject="algebraic-graph-theory" lesson="foundations/independent-sets" client:visible />

@@ -1,0 +1,209 @@
+---
+title: A2 — Johnson graphs, distance and diameter
+description: Sets, adjacency, shortest paths, and upper and lower bounds.
+sidebar:
+  order: 2
+---
+import {JohnsonIntersection, JohnsonPath, JohnsonLab} from '../../../../../components/Labs.jsx';
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz.jsx';
+import Progress from '../../../../../components/Progress.jsx';
+
+**Reading:** Godsil & Royle, §1.6.
+
+We convert graph theory into set theory. We investigate $J(v,k,k-2)$ with $k\geq2$ and $v\geq2k+1$.
+
+## 1. Sets and subsets
+
+<MathBlock kind="definition">
+
+Let $\Omega=\{1,2,3,4,5\}$. A $k$-subset contains exactly $k$ elements. The ten 2-subsets are $12,13,14,15,23,24,25,34,35,45$, where 12 denotes $\{1,2\}$.
+
+</MathBlock>
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{\binom vk=\frac{v!}{k!(v-k)!}}
+$$
+
+</MathBlock>
+
+For $A=\{1,2,3,4\}$ and $B=\{3,4,5,6\}$, their intersection is $\{3,4\}$, while $A\setminus B=\{1,2\}$ and $B\setminus A=\{5,6\}$.
+
+For two $k$-subsets,
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{|A\setminus B|=|B\setminus A|=k-|A\cap B|.}
+$$
+
+</MathBlock>
+
+This counts how many elements must be replaced to transform one set into another.
+
+## 2. The graph family J(v,k,i)
+
+Godsil and Royle define the vertices of $J(v,k,i)$ as all $k$-subsets of a fixed $v$-element set. Distinct vertices are adjacent exactly when their intersection has size $i$:
+
+$$
+V(J)=\{A\subseteq\Omega:|A|=k\},\qquad A\sim B\iff |A\cap B|=i.
+$$
+
+The order is $\binom vk$, not $v$. In $J(4,2,1)$ there are six vertices, twelve edges and valency four. For example $12\sim13$ but $12\not\sim34$.
+
+<JohnsonIntersection client:visible />
+
+## 3. Ordinary Johnson graphs
+
+The conventional Johnson graph $J(v,k,k-1)$ allows exactly one replacement per edge. For $k=4$, the sets $1234$ and $1235$ are adjacent because their intersection has size three.
+
+By contrast, $J(v,k,k-2)$ allows exactly two replacements per edge: $1234\sim1256$ when $k=4$. It is not enough that the sets differ in at most two elements; they must differ by exactly two replacements.
+
+## 4. Distance and diameter
+
+The distance $d_X(u,v)$ is the length of a shortest path between two vertices. The diameter of a connected graph is
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{\operatorname{diam}(X)=\max_{u,v\in V(X)}d_X(u,v).}
+$$
+
+</MathBlock>
+
+It is the longest *shortest* path, not the longest path. Examples:
+
+| Graph | Diameter |
+|---|---:|
+| $K_n$ ($n\geq2$) | 1 |
+| $P_n$ | $n-1$ |
+| $C_n$ | $\lfloor n/2\rfloor$ |
+| $K_{3,3}$ | 2 |
+
+## 5. Worked example: ordinary Johnson distance
+
+In $J(8,4,3)$, consider disjoint vertices $1234$ and $5678$. Replace one element per step:
+
+$$
+1234\to2345\to3456\to4567\to5678.
+$$
+
+<JohnsonPath client:visible />
+
+More generally, let $r=k-|A\cap B|$. At least $r$ steps are needed because one edge can introduce at most one required element. Conversely, replacing one unwanted element with one needed element at each step yields a path of length $r$. Thus
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{d(A,B)=k-|A\cap B|\quad\text{in }J(v,k,k-1).}
+$$
+
+</MathBlock>
+
+The two arguments are a lower bound and an upper bound. To prove an exact distance, both are needed.
+
+## 6. The complication with two replacements
+
+In $J(9,4,2)$, disjoint sets $1234$ and $5678$ have a path $1234\to3456\to5678$ of length two. Each edge replaces two elements, so this is shortest.
+
+But $1234$ and $1235$ are not adjacent, despite differing by just one element. Their intersection has size three instead of two. A possible intermediate vertex is $1267$:
+
+$$
+1234\sim1267\sim1235.
+$$
+
+Both intersections along the path have size two. Thus their distance is two, not one.
+
+For an odd number of required replacements, a temporary element may be necessary. Think carefully about the final three replacements, and the special case of a single replacement.
+
+## 7. Ceiling and floor functions
+
+The floor $\lfloor x\rfloor$ rounds down to an integer; the ceiling $\lceil x\rceil$ rounds up. For example $\lfloor3.5\rfloor=3$ and $\lceil3.5\rceil=4$. Seven required replacements, at most two per move, need at least $\lceil7/2\rceil=4$ moves. This does not itself construct the path.
+
+## 8. A general lower bound
+
+Take arbitrary vertices $A,B$ of $J(v,k,k-2)$ and put $r=k-|A\cap B|$. A path $A=A_0,A_1,\ldots,A_t=B$ can introduce at most two new elements of $B$ per step. Thus $2t\geq r$, so
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{d(A,B)\geq\left\lceil\frac{k-|A\cap B|}{2}\right\rceil.}
+$$
+
+</MathBlock>
+
+## 9. Why the underlying set has at least 2k+1 elements
+
+By inclusion–exclusion,
+
+$$
+\begin{aligned}|A\cup B|&=2k-|A\cap B|,\\|\Omega\setminus(A\cup B)|&=v-2k+|A\cap B|\\&\geq1+|A\cap B|.\end{aligned}
+$$
+
+Even two disjoint $k$-subsets leave at least one spare element. When the sets are almost equal, there are even more spare elements. Such elements can be used temporarily to build legal two-replacement paths.
+
+## 10. Computational investigation
+
+<JohnsonLab client:visible />
+
+Observe distances for $k=2$ and for intersection size $k-1$. Can you conjecture a formula? The breadth-first search verifies finite cases, not all possible values of the parameters.
+
+## 11. Practice exercises
+
+<details>
+<summary>Find the order of J(7,3,1).</summary>
+
+$$
+\binom73=35.
+$$
+
+</details>
+
+<details>
+<summary>Are 1234 and 2356 adjacent in J(9,4,2)?</summary>
+
+Yes, their intersection is $\{2,3\}$.
+
+</details>
+
+<details>
+<summary>Distance between disjoint vertices of J(10,5,4)?</summary>
+
+Five, because exactly one element is replaced per edge.
+
+</details>
+
+<details>
+<summary>Find a shortest path from 1–6 to 7–12 in J(13,6,4).</summary>
+
+$$
+\begin{aligned}\{1,2,3,4,5,6\}&\to\{3,4,5,6,7,8\}\\&\to\{5,6,7,8,9,10\}\\&\to\{7,8,9,10,11,12\}.\end{aligned}
+$$
+
+The lower bound is three, so the path is shortest.
+
+</details>
+
+<details>
+<summary>In J(7,3,1), find a two-edge path from 123 to 124.</summary>
+
+Use $\{1,5,6\}$ as the intermediate vertex; both adjacent intersections have size one.
+
+</details>
+
+<details>
+<summary>If two k-subsets intersect in k−3 elements, what lower bound can you establish?</summary>
+
+At least $\lceil3/2\rceil=2$ steps.
+
+</details>
+
+<Quiz lesson="a2" client:visible />
+
+## 12. Proof challenge
+
+Define $r$ for arbitrary vertices. Establish the lower bound. Construct paths for even $r$, odd $r\geq3$, and $r=1$ separately (also note $r=0$). Explain why sufficient spare elements exist. Then maximise over all pairs, examining disjoint subsets and exceptional small values of $k$. The full general proof is left for you to construct.
+
+<Progress subject="algebraic-graph-theory" lesson="foundations/johnson-graphs" client:visible />

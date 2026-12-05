@@ -1,0 +1,67 @@
+---
+title: Mathematics rendering test
+---
+import { HandshakeLab } from '../../components/Labs.jsx';
+
+This page is a visual acceptance test. All equations should look like typeset textbook mathematics, not literal LaTeX source. Try both light and dark modes, and narrow the browser window to test equation overflow.
+
+## Inline and display notation
+
+The complement of $X$ is $\overline{X}$, and its size is related to the binomial coefficient $\binom nk$.
+
+$$
+\boxed{|E(K_n)|=\binom n2=\frac{n(n-1)}2}
+$$
+
+## Sets and logic
+
+$$
+A\cap B=\{x\in\Omega:x\in A\land x\in B\}
+$$
+
+$$
+\forall x,y\in S,\quad x\neq y\implies x\cdot y=0.
+$$
+
+## Group theory
+
+$$
+|G|=|\operatorname{Orb}_G(x)|\,|\operatorname{Stab}_G(x)|
+$$
+
+## Matrices and eigenvalues
+
+$$
+A=\begin{pmatrix}
+0&1&0&1\\
+1&0&1&0\\
+0&1&0&1\\
+1&0&1&0
+\end{pmatrix},\qquad \lambda_j=2\cos\left(\frac{2\pi j}{n}\right).
+$$
+
+## Aligned proofs
+
+$$
+\begin{aligned}
+gf&\leq2e\\
+g(2-v+e)&\leq2e\\
+(g-2)e&\leq g(v-2)\\
+e&\leq\frac{g(v-2)}{g-2}.
+\end{aligned}
+$$
+
+## Piecewise definitions
+
+$$
+A_{ij}=\begin{cases}
+1,&\text{if }v_i\sim v_j,\\
+0,&\text{otherwise}.
+\end{cases}
+$$
+
+## Interactive mathematical rendering
+
+<HandshakeLab client:visible />
+
+The equation above should update immediately as you move either slider. MathML is emitted alongside visual HTML by KaTeX, with bundled fonts rather than a CDN.

@@ -1,0 +1,28 @@
+{
+  "name": "mathatlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.mjs",
+    "audit": "npm audit --audit-level=high"
+  },
+  "dependencies": {
+    "astro": "7.4.14",
+    "@astrojs/starlight": "0.43.2",
+    "@astrojs/react": "^7.1.6",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "katex": "^0.16.22",
+    "remark-math": "^6.0.0",
+    "rehype-katex": "^7.0.1",
+    "sharp": "^0.34.3",
+    "@astrojs/markdown-remark": "7.3.10"
+  }
+}

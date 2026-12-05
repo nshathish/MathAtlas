@@ -1,0 +1,12 @@
+---
+const point=(i:number,r:number)=>[160+r*Math.cos(i*2*Math.PI/5-Math.PI/2),144+r*Math.sin(i*2*Math.PI/5-Math.PI/2)];
+const edges=Array.from({length:5},(_,i)=>[[point(i,105),point(i+1,105)],[point(i,53),point(i+2,53)],[point(i,105),point(i,53)]]).flat();
+---
+<svg viewBox="0 0 320 290" class="hero-art" role="img" aria-label="Petersen graph surrounded by mathematical symbols">
+  <defs><radialGradient id="halo"><stop stop-color="#818cf8" stop-opacity=".21"/><stop offset="1" stop-color="#818cf8" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="160" cy="144" r="142" fill="url(#halo)"/>
+  {[59,97,135].map(r=><circle cx="160" cy="144" r={r} fill="none" stroke="currentColor" opacity=".16" stroke-dasharray="3 6"/>)}
+  {edges.map(([a,b])=><line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="currentColor" stroke-width="2" opacity=".65"/>)}
+  {[53,105].flatMap(r=>Array.from({length:5},(_,i)=>point(i,r))).map(([x,y],i)=><circle cx={x} cy={y} r="6" fill={i<5?'#0d9488':'#6366f1'} stroke="currentColor" stroke-width=".7"/>)}
+  <g fill="currentColor" opacity=".75" font-family="Georgia,serif" font-size="22"><text x="24" y="47">∀</text><text x="280" y="68">λ</text><text x="30" y="252">∑</text><text x="275" y="245">∫</text></g>
+</svg>

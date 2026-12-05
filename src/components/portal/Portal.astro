@@ -1,0 +1,21 @@
+---
+import { subjects, availableLessons, subjectUrl } from '../../config/subjects.mjs';
+import { quizzes } from '../../lib/quizzes.mjs';
+import SubjectIcon from './SubjectIcon.astro';
+import HeroArt from './HeroArt.astro';
+const lessons = subjects.flatMap(availableLessons);
+const quizCount=lessons.reduce((n,l)=>n+(l.quiz?quizzes[l.quiz]?.length||0:0),0);
+const first=subjects.find(s=>availableLessons(s).length);
+---
+<div class="ma-portal">
+  <section class="ma-hero">
+    <div><p class="ma-eyebrow">THE MATHEMATICS LIBRARY</p><h2>Navigate the world<br/>of <span>mathematics.</span></h2><p class="ma-intro">A growing collection of mathematical notes, rigorous proofs, interactive visualisations and worked examples.</p>{first && <a class="ma-cta" href={subjectUrl(first.id)}>Start exploring <span aria-hidden="true">→</span></a>}</div>
+    <HeroArt />
+  </section>
+  <div class="ma-stats">{[[subjects.length,'Published subjects'],[lessons.length,'Available lessons'],[quizCount,'Quiz questions']].map(([value,label])=><div><strong>{String(value).padStart(2,'0')}</strong><span>{label}</span></div>)}</div>
+  <section class="ma-library"><p class="ma-eyebrow">YOUR LEARNING PATHWAYS</p><h2>Explore subjects</h2><p>Build your mathematical knowledge, one subject at a time.</p><div class="ma-subject-grid">
+    {subjects.map(s=><a class:list={['ma-subject-card',`accent-${s.color||'indigo'}`]} href={subjectUrl(s.id)}><div class="ma-card-top"><span class="ma-icon"><SubjectIcon icon={s.icon}/></span><span aria-hidden="true">↗</span></div><h3>{s.title}</h3><p>{s.description}</p><div class="ma-card-bottom"><span>{availableLessons(s).length} lessons</span><span>Explore →</span></div></a>)}
+  </div></section>
+  <section class="ma-learning-note"><span class="ma-icon"><SubjectIcon icon="matrix"/></span><div><h3>Mathematics, beautifully typeset.</h3><p>Read textbook-quality equations, experiment with mathematical structures, and test your understanding.</p><a href="/math-test/">Explore the notation showcase →</a></div></section>
+  <footer class="ma-footer">MathAtlas · An independent mathematics learning library</footer>
+</div>

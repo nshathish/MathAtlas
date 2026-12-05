@@ -1,0 +1,6 @@
+---
+const { icon='network' } = Astro.props;
+---
+<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{icon==='network' ? <><path d="M6 8 25 6 26 24 8 25 6 8 26 24M25 6 8 25"/><g fill="var(--ma-card)"><circle cx="6" cy="8" r="3"/><circle cx="25" cy="6" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="8" cy="25" r="3"/></g></> : icon==='matrix' ? <><path d="M9 4H4v24h5M23 4h5v24h-5"/><path d="M12 10h2m4 0h2m-8 6h2m4 0h2m-8 6h2m4 0h2"/></> : <><circle cx="16" cy="16" r="12"/><path d="M8 20 14 10 19 19 24 12"/></>}
+</svg>

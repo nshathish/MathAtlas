@@ -1,0 +1,240 @@
+---
+title: A5 — Planarity, Euler's formula and girth
+description: Face counting, planar inequalities and non-planarity.
+sidebar:
+  order: 5
+---
+import {EulerLab,PlanarLab,NonPlanarComparison,DiagramGallery} from '../../../../../components/Labs.jsx';
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz.jsx';
+import Progress from '../../../../../components/Progress.jsx';
+
+**Reading:** Godsil & Royle, §1.8.
+
+## 1. Planar and plane graphs
+
+<MathBlock kind="definition">
+
+A graph is planar if it can be drawn in the plane without edge crossings except at common endpoints. A particular crossing-free drawing is a plane embedding. A drawing with crossings is not evidence that no plane embedding exists.
+
+</MathBlock>
+
+<DiagramGallery kind="planarity" />
+
+Both drawings represent $K_4$, which is planar.
+
+## 2. Faces
+
+A plane graph divides the plane into regions called faces. The unbounded exterior region counts as a face. For the plane drawing of $K_4$, there are three bounded triangular faces and one exterior face. Thus $v=4$, $e=6$, $f=4$, and $4-6+4=2$.
+
+## 3. Euler's formula
+
+For every finite connected plane graph,
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{v-e+f=2}
+$$
+
+</MathBlock>
+
+where $v$, $e$, $f$ count vertices, edges and faces, including the exterior. This is Theorem 1.2 in MT365 Graphs 3, p. 10.
+
+<EulerLab client:visible />
+
+<MathBlock kind="proof" title="Proof · Spanning tree argument">
+
+Every finite connected graph has a spanning tree on the same vertices. In the inherited plane embedding, this tree has $v-1$ edges and one face. Hence $v-(v-1)+1=2$. Restore the other original edges one at a time. Each splits a face, adding one edge and one face, so $v-e+f$ is invariant. The final value is two.
+
+</MathBlock>
+
+For a disconnected plane graph with $c$ components, the more general formula is
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{v-e+f=1+c.}
+$$
+
+</MathBlock>
+
+Connectedness matters when applying Euler's formula in a proof.
+
+## 4. Face degree and the face handshaking lemma
+
+A face degree is the number of edge occurrences encountered when tracing its boundary. A triangular face has degree three, a square face degree four. Every edge has two sides. Thus
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{\sum_F\deg(F)=2e.}
+$$
+
+</MathBlock>
+
+For two triangles joined along an edge, the face degrees are $3,3,4$. Their sum is $10=2\times5$. A bridge (an edge whose removal increases the component count) has the same face on both sides and must be counted twice in that face. A triangle with one pendant edge has face degrees 3 and 5; their sum is $8=2\times4$.
+
+This is the face handshaking lemma (MT365 Graphs 3, Theorem 1.1, p. 9).
+
+## 5. Girth
+
+The girth $g(X)$ is the length of a shortest cycle in a graph containing a cycle. A tree has no finite girth (often defined as infinity).
+
+| Graph | Girth |
+|---|---:|
+| $C_3$ | 3 |
+| $C_4$ | 4 |
+| $C_n$ | $n$ |
+| $K_n$ for $n\geq3$ | 3 |
+| $K_{m,n}$ for $m,n\geq2$ | 4 |
+| Petersen graph | 5 |
+
+Girth is the length of a shortest cycle, whereas diameter is the largest shortest-path distance. For example, $C_6$ has girth six and diameter three.
+
+## 6. Bipartite graphs
+
+A bipartite graph has a partition into independent vertex sets $U,W$, and every edge goes between the two sets. Traversing a cycle alternates between $U$ and $W$. Returning to the initial set requires an even number of steps, so bipartite graphs have no odd cycles. In particular, a simple bipartite graph containing a cycle has girth at least four.
+
+## 7. Girth and face degrees
+
+Suppose $X$ is connected, simple and planar with finite girth $g$. In a plane embedding every face boundary contains a cycle, although its boundary walk may repeat vertices and edges. Consequently,
+
+$$
+\deg(F)\geq g.
+$$
+
+A justification is that a connected plane graph containing a cycle has more than one face, and its planar dual is connected. Each face therefore meets another face across a non-bridge edge. This edge occurs just once on that face boundary walk. A closed walk with no cycle in its supporting graph would traverse each used edge an even number of times. The boundary must therefore contain a cycle.
+
+Summing and applying face handshaking gives
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{gf\leq\sum_F\deg(F)=2e.}
+$$
+
+</MathBlock>
+
+The larger the girth, the fewer faces can be supported by a given number of edge sides.
+
+## 8. Planar inequalities
+
+**Worked example: girth three.** Euler gives $f=2-v+e$. Substitute this into $3f\leq2e$:
+
+$$
+\begin{aligned}3(2-v+e)&\leq2e\\6-3v+3e&\leq2e\\e&\leq3v-6.\end{aligned}
+$$
+
+The final bound holds for all simple planar graphs with at least three vertices, including forests.
+
+**Worked example: no triangles.** Use $4f\leq2e$ for a connected graph containing a cycle:
+
+$$
+\begin{aligned}4(2-v+e)&\leq2e\\8-4v+4e&\leq2e\\e&\leq2v-4.\end{aligned}
+$$
+
+The final bound also holds for triangle-free simple planar graphs with at least three vertices. Keeping the girth symbolic yields the general inequality:
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{e\leq\frac{(v-2)g}{g-2}.}
+$$
+
+</MathBlock>
+
+For a disconnected planar graph of finite girth, draw its components separately and connect them using bridges. The vertex count and girth stay the same, and the edge count increases. Applying the connected bound gives the bound for the original graph as well.
+
+<PlanarLab client:visible />
+
+These inequalities are necessary, not sufficient, conditions for planarity. Violating the bound proves non-planarity; satisfying it does not prove planarity.
+
+## 9. Three important graphs
+
+<DiagramGallery kind="nonplanar" />
+
+### The complete graph K₅
+
+Every pair of vertices is adjacent. Thus $v=5$, $e=\binom52=10$ and $g=3$ because triangles exist. Compare its actual size with the planar bound.
+
+### The complete bipartite graph K₃,₃
+
+In general, $K_{m,n}$ has $m+n$ vertices and $mn$ edges. Here $v=6$, $e=9$. Bipartiteness excludes odd cycles, and the cycle $u_1,w_1,u_2,w_2,u_1$ has length four. Hence $g=4$. The ordinary $3v-6$ bound is not strong enough; use the stronger girth-based bound.
+
+### The Petersen graph
+
+The familiar outer pentagon, inner pentagram and five spokes form a graph on ten vertices with fifteen edges and valency three. It is also $J(5,2,0)$, with vertices the 2-subsets of $\Omega=\{1,2,3,4,5\}$ and adjacency when disjoint.
+
+A triangle would require three pairwise disjoint 2-subsets, needing six distinct elements. This is impossible. If distinct vertices $A,B$ had two distinct common neighbours, both would be 2-subsets of $\Omega\setminus(A\cup B)$. But $|A\cup B|\geq3$, so this complement has at most two elements and can contain at most one 2-subset. Opposite vertices of a four-cycle would have two common neighbours, which is impossible. The outer pentagon supplies a five-cycle; therefore the girth is five.
+
+## 10. Proof by contradiction
+
+To prove non-planarity, assume a plane embedding exists, determine the graph invariants $v,e,g$, apply the appropriate necessary inequality and obtain a contradiction.
+
+**Worked example:** suppose $K_6$ is planar. Its six vertices and fifteen edges must satisfy $e\leq3v-6$. This would give $15\leq12$, a contradiction. Therefore $K_6$ is non-planar.
+
+## 11. Practice proof exercises
+
+<details>
+<summary>A connected cubic plane graph has 20 vertices. Find its edges and faces.</summary>
+
+Handshaking gives $2e=3\times20=60$, so $e=30$. Euler gives $f=2-20+30=12$.
+
+</details>
+
+<details>
+<summary>Derive the edge bound for connected planar graphs with finite girth at least six.</summary>
+
+$$
+6f\leq2e\implies6(2-v+e)\leq2e\implies e\leq\frac32(v-2).
+$$
+
+</details>
+
+<details>
+<summary>Prove K₄,₄ is non-planar.</summary>
+
+It has $v=8,e=16,g=4$. Planarity would require $16\leq2(8)-4=12$, a contradiction.
+
+</details>
+
+<details>
+<summary>Suppose every face of a connected plane graph has degree three. Derive its edge count.</summary>
+
+$$
+3f=2e,\qquad v-e+\frac{2e}{3}=2\implies e=3v-6.
+$$
+
+</details>
+
+<details>
+<summary>A connected cubic plane graph has only pentagonal faces. Determine its order.</summary>
+
+$$
+3v=2e=5f,\qquad v-\frac{3v}{2}+\frac{3v}{5}=2.
+$$
+
+Therefore $v/10=2$ and $v=20$.
+
+</details>
+
+<Quiz lesson="a5" client:visible />
+
+## 12. Proof challenge
+
+Derive the symbolic bound by substituting Euler's formula into $gf\leq2e$. Justify division by $g-2$, which is positive for simple graphs of finite girth. Explain the boundary-walk issue and address disconnected graphs. Then calculate the three bounds and write independent contradiction proofs for these three graphs.
+
+<NonPlanarComparison client:visible />
+
+## Formula reference
+
+$$
+\begin{aligned}v-e+f&=2\quad\text{(connected)},\\v-e+f&=1+c\quad\text{(c components)},\\\sum_F\deg(F)&=2e,\\gf&\leq2e,\\e&\leq\frac{(v-2)g}{g-2},\\e&\leq3v-6,\\e&\leq2v-4\quad\text{(triangle-free)}.\end{aligned}
+$$
+
+The girth inequality assumes finite girth; the last two bounds assume simple planar graphs with at least three vertices.
+
+<Progress subject="algebraic-graph-theory" lesson="foundations/planarity" client:visible />
+
+Graph theory foundations are now covered. Next: [Group theory — finite groups and Frobenius lemma](/subjects/algebraic-graph-theory/#learning-pathway).

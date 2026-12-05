@@ -1,0 +1,214 @@
+---
+title: A4 — Line graphs, connected components, trees and cycles
+description: Transforming edges into vertices and characterising self-line graphs.
+sidebar:
+  order: 4
+---
+import {LineLab} from '../../../../../components/Labs.jsx';
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz.jsx';
+import Progress from '../../../../../components/Progress.jsx';
+
+**Reading:** Godsil & Royle, §1.7.
+
+A line graph turns the edges of an existing graph into vertices. Throughout this lesson graphs are finite, simple and undirected.
+
+## 1. Constructing line graphs
+
+<MathBlock kind="definition">
+
+The vertices of $L(X)$ are the edges of $X$. Two distinct vertices of $L(X)$ are adjacent if the corresponding edges share an endpoint in $X$.
+
+</MathBlock>
+
+For the path $a-b-c-d$, let $e_1=\{a,b\}$, $e_2=\{b,c\}$, $e_3=\{c,d\}$. Edges $e_1,e_2$ share $b$, and $e_2,e_3$ share $c$, but $e_1,e_3$ share no endpoint. Thus $L(P_4)\cong P_3$.
+
+For the star $K_{1,4}$, every edge shares the centre, so the line graph is $K_4$. For the cycle $C_5$, every edge meets exactly the preceding and succeeding edges, so the line graph is another five-cycle.
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{\begin{aligned}L(P_n)&\cong P_{n-1}\quad(n\geq2),\\L(K_{1,n})&\cong K_n\quad(n\geq1),\\L(C_n)&\cong C_n\quad(n\geq3).\end{aligned}}
+$$
+
+</MathBlock>
+
+<LineLab client:visible />
+
+Explore the triangle with a tail. Both it and its line graph have four vertices and four edges, but the degree sequences differ. Equality of order and size does not prove isomorphism.
+
+## 2. Counting vertices
+
+Let $n=|V(X)|$ and $m=|E(X)|$. Each edge becomes exactly one vertex, so
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{|V(L(X))|=m.}
+$$
+
+</MathBlock>
+
+If $X\cong L(X)$, then necessarily $n=m$.
+
+## 3. Vertex degrees in a line graph
+
+For an edge $e=\{u,v\}$, there are $\deg_X(u)-1$ other edges incident with $u$ and $\deg_X(v)-1$ other edges incident with $v$. These sets are disjoint because the graph is simple. Therefore,
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{\deg_{L(X)}(e)=\deg_X(u)+\deg_X(v)-2.}
+$$
+
+</MathBlock>
+
+For example, endpoint degrees 3 and 4 give line graph degree 5.
+
+For a non-empty $k$-regular graph with $k\geq1$, its line graph is $(2k-2)$-regular. This is Lemma 1.7.1 in Godsil & Royle. In particular, valency two is unchanged by the transformation.
+
+## 4. Counting edges of a line graph
+
+At a vertex of degree $d$, every pair of incident edges forms an adjacency in the line graph. These edges become a clique $K_d$. The number of pairs is $\binom d2$.
+
+Two distinct edges in a simple graph cannot share both endpoints, so summing over all vertices does not double-count:
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{|E(L(X))|=\sum_{v\in V(X)}\binom{\deg_X(v)}2.}
+$$
+
+</MathBlock>
+
+Example: $P_5$ has degrees $1,2,2,2,1$. The sum is $0+1+1+1+0=3$, in agreement with $L(P_5)\cong P_4$.
+
+## 5. Connected components
+
+A graph is connected when a path exists between every pair of vertices. A component is a maximal connected subgraph. The symbol $\sqcup$ denotes disjoint union.
+
+Since edges from distinct components cannot meet,
+
+$$
+L(X\sqcup Y)=L(X)\sqcup L(Y).
+$$
+
+A connected component with at least one edge produces a connected non-empty line graph: a walk between original endpoints induces a walk between the corresponding edges. An isolated vertex produces no vertex at all. For example,
+
+$$
+L(C_3\sqcup P_3\sqcup K_1)\cong C_3\sqcup P_2.
+$$
+
+Thus an isomorphism $X\cong L(X)$ rules out isolated vertices by comparing the numbers of components.
+
+## 6. Trees
+
+A tree is a connected acyclic graph. Equivalent descriptions for a finite graph on $n\geq1$ vertices include:
+
+- Connected and acyclic.
+- Connected with exactly $n-1$ edges.
+- Acyclic with exactly $n-1$ edges.
+- A unique path between every pair of distinct vertices.
+
+**Proof of the tree edge count.** For one vertex there are no edges. Inductively, a tree with at least two vertices has a leaf (an endpoint of a longest path is a leaf). Remove it and its incident edge, leaving a tree with one fewer vertex. By induction, the smaller tree has one fewer edge than vertices. Restoring the leaf and edge preserves the difference. Hence
+
+<MathBlock kind="theorem">
+
+$$
+\boxed{|E(T)|=|V(T)|-1.}
+$$
+
+</MathBlock>
+
+A forest with $n$ vertices and $c$ components consequently has $n-c$ edges.
+
+## 7. Line graphs of trees
+
+A tree on $n$ vertices has a line graph on $n-1$ vertices, and cannot itself be isomorphic to its line graph. But its line graph need not be a tree: $L(K_{1,3})\cong C_3$.
+
+**Theorem:** for a connected graph with at least one edge, its line graph is a tree if and only if the graph is a path.
+
+If the original graph has a vertex of degree at least three, its line graph contains a triangle. If the original graph contains a cycle, its line graph also contains a cycle. Thus an acyclic line graph forces the original connected graph to be acyclic and of maximum degree at most two, hence a path. Conversely, the line graph of a path is a shorter path.
+
+## 8. Unicyclic graphs
+
+A unicyclic graph is connected and has exactly one cycle. A connected graph with $n$ vertices and $n$ edges is unicyclic: start with a spanning tree on $n-1$ edges and add the one remaining edge. The unique tree path between the extra edge's endpoints forms the unique cycle together with that edge.
+
+| Edge count of connected graph | Structure |
+|---|---|
+| $m=n-1$ | Tree |
+| $m=n$ | Unicyclic |
+| $m\geq n+1$ | Multiple distinct cycles |
+
+The converse for the unicyclic case follows by deleting one edge from its unique cycle to obtain a tree.
+
+## 9. Degree counting and regularity
+
+The handshaking lemma gives
+
+$$
+\sum_v\deg(v)=2m,\qquad\overline d=\frac{2m}{n}.
+$$
+
+When $n=m$, the average degree is two. But average degree two does not mean that every degree equals two: a triangle with an attached leaf has degree sequence $2,2,3,1$, while $C_4$ has degree sequence $2,2,2,2$.
+
+A finite connected 2-regular simple graph is a cycle. Follow edges without backtracking until a cycle is formed. Every vertex of that cycle already has two incident edges, so no additional vertex can attach to it. Connectedness implies the cycle is the entire graph. In general, a finite 2-regular graph is a disjoint union of cycles (including the empty union if permitted).
+
+## 10. Algebraic proof technique: sums of squares
+
+If a sum of squares of real numbers is zero, every squared term is zero. For example, $(a-2)^2+(b-2)^2+(c-2)^2=0$ implies $a=b=c=2$.
+
+Write $d_v=\deg_X(v)$. Then
+
+$$
+\begin{aligned}\sum_v(d_v-2)^2&=\sum_v d_v^2-4\sum_v d_v+4n,\\\sum_v d_v&=2m,\\|E(L(X))|&=\frac12\sum_v d_v(d_v-1),\\\sum_v d_v^2&=2|E(L(X))|+\sum_v d_v.\end{aligned}
+$$
+
+Under $X\cong L(X)$, substitute the equal order and size conditions into these identities. Try to show the sum of squares vanishes. This is the algebraic route to the classification.
+
+## 11. Practice proof exercises
+
+<details>
+<summary>Prove L(Cₙ) is isomorphic to Cₙ.</summary>
+
+Label vertices cyclically by $v_i$ and edges by $e_i=\{v_i,v_{i+1}\}$ with indices modulo $n$. The bijection $v_i\mapsto e_i$ preserves adjacency because $e_i$ meets exactly $e_{i-1}$ and $e_{i+1}$.
+
+</details>
+
+<details>
+<summary>Show that a degree-four vertex creates a four-clique in the line graph.</summary>
+
+Its four incident edges become four vertices, all pairwise adjacent because they share the original vertex.
+
+</details>
+
+<details>
+<summary>Suppose a non-empty regular graph is isomorphic to its line graph. Find its valency.</summary>
+
+The valencies must coincide, so $k=2k-2$, giving $k=2$. A non-empty graph of valency zero cannot be isomorphic to its empty line graph.
+
+</details>
+
+<details>
+<summary>Prove the disjoint union of a triangle and a five-cycle is isomorphic to its line graph.</summary>
+
+Apply $L(X\sqcup Y)=L(X)\sqcup L(Y)$ and the cycle isomorphism separately to both components.
+
+</details>
+
+<details>
+<summary>Can a non-empty forest be isomorphic to its line graph?</summary>
+
+No. A forest with $n$ vertices and $c\geq1$ components has $n-c<n$ edges, so its line graph has smaller order.
+
+</details>
+
+<Quiz lesson="a4" client:visible />
+
+## 12. Proof challenge
+
+**Structural route:** exclude isolated vertices. Suppose there is a tree component and choose one of largest order. Isomorphism forces a component whose line graph is that tree. By the earlier theorem this component is a path; compare its order with that of the supposed largest tree. Then use edge counting and the degree identities to finish the classification.
+
+**Algebraic route:** use equality of order and size together with the sum-of-squares identity to establish regularity directly. This also rules out tree components. Prove the converse using the cycle isomorphism and disjoint unions. Address the empty graph if your convention allows it. The complete proof is left for you to write.
+
+<Progress subject="algebraic-graph-theory" lesson="foundations/line-graphs" client:visible />
