@@ -1,0 +1,188 @@
+---
+title: "B3 — Actions, orbits, stabilisers and Burnside’s lemma"
+description: "Actions, orbits, stabilisers and Burnside’s lemma: definitions, examples, visual explanations and proofs."
+sidebar:
+  order: 3
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz';
+import Progress from '../../../../../components/Progress';
+import { OrbitExplorer, BurnsideExplorer } from '../../../../../components/mathematics/PermutationLabs';
+
+
+## Learning objectives
+Understand group actions, partition a set into orbits, prove orbit–stabiliser and Burnside’s lemma, and apply fixed-point counting to ordered pairs of graph vertices.
+
+## 1. What is a group action?
+
+A group may describe abstract operations, while an action describes what those operations do to a set. For example, rotations of a square act on its four vertices, but the same rotations also act on its edges and diagonals.
+
+<MathBlock kind="definition" title="Left group action">
+
+An action of $G$ on $V$ is a map $G\times V\to V$, written $(g,x)\mapsto gx$, satisfying $ex=x$ and $(gh)x=g(hx)$ for every $g,h\in G$, $x\in V$.
+
+</MathBlock>
+
+Each $g$ induces a bijection on $V$, with inverse induced by $g^{-1}$. An action need not be faithful: distinct group elements can induce the same permutation. A permutation group acting naturally on its points is faithful. All counting arguments below work for finite groups acting on finite sets, whether or not faithful.
+
+## 2. Orbits: which points can I reach?
+
+The orbit of $x$ is $Gx=\{gx:g\in G\}$. Imagine standing at a point and applying every available symmetry. The orbit is the set of all destinations. Orbits can have different sizes.
+
+<OrbitExplorer client:visible />
+
+The relation $x\sim y$ if $y=gx$ for some $g$ is an equivalence relation: reflexivity follows from the identity, symmetry from inverses, and transitivity from composition. Therefore orbits partition $V$. An action is transitive exactly when there is one orbit (for a nonempty set).
+
+## 3. Stabilisers: which operations leave me in place?
+
+The stabiliser of $x$ is $G_x=\{g\in G:gx=x\}$. Unlike an orbit, whose elements are points, a stabiliser consists of group elements. It is a subgroup because it contains the identity and is closed under composition and inverses.
+
+For the square's eight symmetries, the orbit of vertex 1 contains all four vertices. Exactly two symmetries fix vertex 1: the identity and reflection in the diagonal through vertices 1 and 3. Thus the orbit size is four and stabiliser size is two.
+
+## 4. Orbit–stabiliser theorem
+
+<MathBlock kind="theorem" title="Orbit–stabiliser theorem">
+
+For a finite group $G$ acting on a set $V$ and $x\in V$,
+
+
+$$
+\boxed{|G|=|Gx|\,|G_x|.}
+$$
+
+
+</MathBlock>
+
+**Proof.** Define a map from the left cosets of $G_x$ to the orbit by $gG_x\mapsto gx$. It is well-defined because if $gG_x=hG_x$, then $h^{-1}g\in G_x$ and $gx=hx$. Conversely, if $gx=hx$, then $h^{-1}g$ fixes $x$, so the cosets coincide. Every point in the orbit has the form $gx$, so the map is surjective. The map is a bijection. Each coset contains $|G_x|$ elements and the cosets partition $G$. Thus $|G|=|Gx||G_x|$. $\square$
+
+For example, an action of a group of order 24 with a point orbit of size six must have a stabiliser of size four. Orbit size divides group order, just like subgroup order.
+
+## 5. Counting the same set twice
+
+A useful proof technique is to count a set of pairs in two different orders. Define the incidence set
+
+
+$$
+A=\{(g,x)\in G\times V:gx=x\}.
+$$
+
+
+Counting by rows (group elements) gives $|A|=\sum_{g\in G}|\operatorname{fix}(g)|$. Counting by columns (points) gives $|A|=\sum_{x\in V}|G_x|$. These sums must agree because they count exactly the same pairs.
+
+For $S_3$ the rows of this incidence matrix can be written as follows; a 1 means the point is fixed.
+
+| Element | 1 | 2 | 3 | Total |
+| --- | --- | --- | --- | --- |
+| $e$ | 1 | 1 | 1 | 3 |
+| $(1\ 2)$ | 0 | 0 | 1 | 1 |
+| $(1\ 3)$ | 0 | 1 | 0 | 1 |
+| $(2\ 3)$ | 1 | 0 | 0 | 1 |
+| $(1\ 2\ 3)$ | 0 | 0 | 0 | 0 |
+| $(1\ 3\ 2)$ | 0 | 0 | 0 | 0 |
+| Total | 2 | 2 | 2 | 6 |
+
+## 6. Burnside's lemma
+
+<MathBlock kind="theorem" title="Burnside's lemma">
+
+If a finite group $G$ acts on a finite set $V$, the number of orbits is
+
+
+$$
+\boxed{\frac1{|G|}\sum_{g\in G}|\operatorname{fix}(g)|.}
+$$
+
+
+</MathBlock>
+
+**Proof.** Let the distinct orbits be $O_1,\ldots,O_r$. By orbit–stabiliser, every point $x\in O_i$ has stabiliser size $|G|/|O_i|$. Therefore
+
+
+$$
+\begin{aligned}
+\sum_{g\in G}|\operatorname{fix}(g)|&=\sum_{x\in V}|G_x|\\
+&=\sum_{i=1}^r\sum_{x\in O_i}\frac{|G|}{|O_i|}\\
+&=\sum_{i=1}^r |G|=r|G|.
+\end{aligned}
+$$
+
+
+Dividing by $|G|$ proves the formula. $\square$
+
+This is not the average number of fixed points of an arbitrary subset of permutations: averaging is over the whole group. It counts orbits even when they have unequal sizes.
+
+## 7. The action on ordered pairs
+
+Let $G$ act on $V$. Define an induced action on $V\times V$ by
+
+
+$$
+g(x,y)=(gx,gy).
+$$
+
+
+The pair is ordered, so $(x,y)$ differs from $(y,x)$ when $x\ne y$. Diagonal pairs $(x,x)$ are included. The same group element acts on both coordinates; we do not choose independent group elements.
+
+An ordered pair is fixed exactly when both coordinates are fixed. If $g$ fixes $k$ points, there are $k$ choices for the first and $k$ choices for the second, so it fixes $k^2$ pairs. Thus
+
+
+$$
+\operatorname{fix}_{V\times V}(g)=\operatorname{fix}_V(g)\times\operatorname{fix}_V(g).
+$$
+
+
+Applying Burnside to this action gives
+
+<MathBlock kind="theorem" title="Number of ordered-pair orbits">
+
+
+$$
+\boxed{|(V\times V)/G|=\frac1{|G|}\sum_{g\in G}|\operatorname{fix}_V(g)|^2.}
+$$
+
+
+</MathBlock>
+
+The notation $(V\times V)/G$ means the set of orbits, not numerical division of a set by a group.
+
+<BurnsideExplorer client:visible />
+
+## 8. Worked example: the square
+
+For the cyclic rotation group of order four, the identity fixes four points and the other rotations fix none. There is one point orbit, but $(16+0+0+0)/4=4$ ordered-pair orbits. These correspond to clockwise distances 0, 1, 2, 3 between the two points.
+
+For the full square symmetry group, two diagonal reflections fix two vertices each. The remaining five non-identity elements fix none. The pair count becomes $(16+2^2+2^2)/8=3$. The orbits are diagonal pairs, adjacent pairs and opposite pairs. Reflections identify clockwise and anticlockwise adjacent pairs.
+
+For $S_4$ there are exactly two pair orbits: equal and unequal coordinates. This is an example of 2-transitivity.
+
+## 9. Practice exercises
+
+<details>
+<summary>A group of order 30 acts on a point with stabiliser order 5. Find its orbit size.</summary>
+
+Orbit–stabiliser gives $30/5=6$.
+
+</details>
+
+<details>
+<summary>Find the number of ordered-pair orbits of S3.</summary>
+
+The fixed-point counts are 3,1,1,1,0,0, giving $(9+1+1+1)/6=2$ orbits.
+
+</details>
+
+<details>
+<summary>If an action has two orbits, what is the sum of its fixed-point counts?</summary>
+
+Burnside gives $2|G|$.
+
+</details>
+
+## Summary
+Orbits partition the points; stabilisers are subgroups. Orbit–stabiliser relates their sizes. Burnside counts orbits by averaging fixed points, and squaring the fixed-point count handles ordered pairs.
+
+## Knowledge check
+
+<Quiz lesson="b3" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="group-theory/group-actions" client:visible />

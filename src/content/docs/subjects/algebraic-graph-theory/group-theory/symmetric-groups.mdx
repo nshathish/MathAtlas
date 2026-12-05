@@ -1,0 +1,147 @@
+---
+title: "B5 — Transpositions, conjugation and symmetric groups"
+description: "Transpositions, conjugation and symmetric groups: definitions, examples, visual explanations and proofs."
+sidebar:
+  order: 5
+---
+import MathBlock from '../../../../../components/mathematics/MathBlock.astro';
+import Quiz from '../../../../../components/Quiz';
+import Progress from '../../../../../components/Progress';
+import { CompositionExplorer, ConjugationExplorer, TranspositionGraph } from '../../../../../components/mathematics/PermutationLabs';
+
+
+## Learning objectives
+Calculate with transpositions and conjugation, express permutations as products of swaps, and prove that a primitive group containing a transposition is the full symmetric group.
+
+## 1. Transpositions
+
+A transposition $(a\ b)$ interchanges two distinct points and fixes every other point. It is its own inverse: $(a\ b)^2=e$. On $n$ points there are $\binom n2$ distinct transpositions. Transpositions are particularly useful because they are simple operations from which all permutations can be built.
+
+## 2. Decomposing cycles
+
+With rightmost-first composition, a cycle can be written
+
+
+$$
+(a_1\ a_2\ \cdots\ a_k)=(a_1\ a_k)(a_1\ a_{k-1})\cdots(a_1\ a_2).
+$$
+
+
+Check $(1\ 2\ 3\ 4)=(1\ 4)(1\ 3)(1\ 2)$ by following each point. Point 1 first moves to 2 and is then untouched; point 2 moves to 1 then 3; point 3 moves to 1 then 4; point 4 moves to 1 at the last swap. Every permutation decomposes into disjoint cycles, and each cycle is a product of transpositions. Hence all transpositions together generate $S_n$.
+
+<CompositionExplorer client:visible />
+
+This representation is not unique. For instance, $(1\ 2)(1\ 2)=e$, so a pair of identical swaps can be inserted into any expression without changing it.
+
+## 3. Conjugation
+
+For $g,h\in G$, the conjugate of $h$ by $g$ is $ghg^{-1}$. Apply $g^{-1}$ first, then $h$, then $g$. Conceptually, this transports the operation $h$ into a new labelling of the points.
+
+<MathBlock kind="theorem" title="Conjugating a transposition">
+
+
+$$
+\boxed{g(a\ b)g^{-1}=(ga\ gb).}
+$$
+
+
+</MathBlock>
+
+**Proof.** On the point $ga$, the first operation $g^{-1}$ returns $a$, the transposition sends $a$ to $b$, and $g$ sends $b$ to $gb$. The point $gb$ similarly maps to $ga$. Any other point has inverse image different from $a,b$, so the middle operation fixes it and the outer operations cancel. Thus precisely $ga$ and $gb$ are exchanged. $\square$
+
+<ConjugationExplorer client:visible />
+
+For example, if $g=(1\ 2\ 3)$ and $h=(1\ 4)$, then $g(1)=2$ and $g(4)=4$, so $ghg^{-1}=(2\ 4)$.
+
+More generally, conjugating a cycle replaces each entry by its image:
+
+
+$$
+g(a_1\ \cdots\ a_k)g^{-1}=(ga_1\ \cdots\ ga_k).
+$$
+
+
+Conjugates of elements of a subgroup by elements of that same subgroup remain in the subgroup by closure. This need not hold if the conjugating element lies outside the subgroup.
+
+## 4. Swaps along a connected graph
+
+Suppose our available swaps correspond to edges of a connected graph on the point set. Even if some pair is not directly available, we can build its swap by following a path.
+
+For three points with available swaps $(1\ 2)$ and $(2\ 3)$, conjugation gives
+
+
+$$
+(1\ 2)(2\ 3)(1\ 2)=(1\ 3).
+$$
+
+
+More generally, if a simple path has vertices $v_0,v_1,\ldots,v_k$, induction gives the swap $(v_0\ v_{k-1})$, and conjugating $(v_{k-1}\ v_k)$ by it yields $(v_0\ v_k)$. The base case $k=1$ is an available edge. Thus all swaps are generated whenever the graph is connected.
+
+<TranspositionGraph client:visible />
+
+If the graph is disconnected, swaps along edges preserve each connected component as a set, so cannot generate a swap between components. Therefore edge transpositions generate the full symmetric group exactly when their graph is connected (for a nonempty finite vertex set).
+
+## 5. Primitive groups with transpositions
+
+<MathBlock kind="theorem" title="Classification theorem">
+
+A finite primitive permutation group containing a transposition is the full symmetric group on its point set.
+
+</MathBlock>
+
+**Proof using the point stabiliser.** Suppose $(x\ y)\in G$. By the preceding lesson, $G_x$ is transitive on $V\setminus\{x\}$. Given distinct $a,b\in V$, transitivity gives $h\in G$ with $hx=a$. Then $h^{-1}b\ne x$. Choose $k\in G_x$ with $ky=h^{-1}b$. Put $g=hk$. Now $gx=a$ and $gy=b$. Conjugating the original transposition by $g$ yields
+
+
+$$
+g(x\ y)g^{-1}=(a\ b)\in G.
+$$
+
+
+Thus $G$ contains every transposition, which generate $\operatorname{Sym}(V)$. Since $G$ is already a subgroup of $\operatorname{Sym}(V)$, equality follows. $\square$
+
+**Alternative proof.** Form the graph with edges exactly the transpositions belonging to $G$. Conjugation shows that its connected components are blocks. The graph has an edge, so primitivity forces it to be connected. The connected-graph generation argument shows that $G$ contains every transposition, and therefore is the symmetric group.
+
+The converse also holds for $|V|\geq2$: the symmetric group is primitive and contains transpositions. Both hypotheses are essential. Square symmetries are transitive and contain a transposition (diagonal reflection), but are imprimitive and have order eight rather than 24. The cyclic group of prime order five acting on itself is primitive but contains no transposition.
+
+## 6. Connection to graph symmetry
+
+If a graph $X$ has a primitive automorphism group containing a transposition, the theorem says that its automorphism group contains every permutation of the vertices. For at least two vertices this forces $X$ to be complete or edgeless: any unordered pair can be sent to any other, so all pairs have the same adjacency status. This is one reason permutation-group structure is powerful in graph theory.
+
+## 7. Practice exercises
+
+<details>
+<summary>Write (1 2 3 4 5) as a product of transpositions.</summary>
+
+With rightmost-first composition, $(1\ 5)(1\ 4)(1\ 3)(1\ 2)$.
+
+</details>
+
+<details>
+<summary>Calculate g(2 4)g inverse when g=(1 2 3 4).</summary>
+
+Since $g(2)=3$ and $g(4)=1$, the result is $(3\ 1)$.
+
+</details>
+
+<details>
+<summary>Can the swaps (1 2) and (3 4) generate S4?</summary>
+
+No. Their edge graph has two components, and every product preserves both components. The generated group has only four elements.
+
+</details>
+
+<details>
+<summary>A primitive group on six points contains a transposition. What is its order?</summary>
+
+It equals $S_6$, which has order $6!=720$.
+
+</details>
+
+## Summary
+Transpositions generate all permutations; conjugation transports swaps between points. Primitivity forces the transposition graph to be connected, which forces the group to contain every swap and hence to be the full symmetric group.
+
+## Knowledge check
+
+<Quiz lesson="b5" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="group-theory/symmetric-groups" client:visible />
