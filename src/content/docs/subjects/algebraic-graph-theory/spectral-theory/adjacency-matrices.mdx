@@ -10,7 +10,16 @@ import Progress from '../../../../../components/Progress';
 import { AdjacencyExplorer, EigenvectorExplorer } from '../../../../../components/mathematics/SpectralLabs';
 
 ## Learning objectives
-Translate a graph into a matrix, multiply matrices by vectors, distinguish eigenvalues from eigenvectors and eigenspaces, and find a spectrum with multiplicities.
+By the end of this lesson, you should be able to:
+
+- Construct an adjacency matrix from a graph and recover the graph from its matrix.
+- Calculate vertex degrees using row sums.
+- Explain permutation matrices and derive the relabelling formula $B=PAP^{-1}$.
+- Interpret matrix-vector multiplication as summation over neighbours.
+- Calculate eigenvalues, eigenvectors and bases for eigenspaces.
+- Distinguish algebraic and geometric multiplicity.
+- Prove that the spectrum is invariant under graph isomorphism, and explain why its converse fails.
+- Characterise regular graphs using the all-ones vector.
 
 ## 1. From a graph to a matrix
 
@@ -36,7 +45,122 @@ $$
 A=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}.
 $$
 
-The middle row has two ones, indicating degree two. Relabelling vertices permutes rows and columns together; the new matrix is $PAP^{-1}$ for a permutation matrix $P$. Its eigenvalues do not change.
+### 1.1 Reading the matrix
+
+The graph $P_3$ has vertex set $V=\{1,2,3\}$ and edge set $E=\{\{1,2\},\{2,3\}\}$. The entries $A_{12}=A_{21}=1$ record the first edge, and $A_{23}=A_{32}=1$ record the second. The entries $A_{13}=A_{31}=0$ tell us that the endpoints are not adjacent.
+
+| Vertex | Row of $A$ | Neighbours | Degree |
+| --- | --- | --- | --- |
+| 1 | $(0,1,0)$ | 2 | 1 |
+| 2 | $(1,0,1)$ | 1, 3 | 2 |
+| 3 | $(0,1,0)$ | 2 | 1 |
+
+For a simple undirected graph, $A$ is square, symmetric and has zero diagonal. Each edge contributes two ones, so the sum of all entries equals twice the number of edges.
+
+<MathBlock kind="result" title="Degrees and row sums">
+
+$$
+\deg(i)=\sum_{j=1}^n A_{ij},\qquad A\mathbf1=\begin{pmatrix}\deg(1)\\\vdots\\\deg(n)\end{pmatrix}.
+$$
+
+Here $\mathbf1$ is the column vector consisting entirely of ones.
+
+</MathBlock>
+
+For example,
+
+$$
+\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}
+\begin{pmatrix}1\\1\\1\end{pmatrix}
+=\begin{pmatrix}1\\2\\1\end{pmatrix}.
+$$
+
+This is the degree vector, not necessarily an eigenvector.
+
+### 1.2 Relabelling vertices
+
+Suppose we exchange labels 1 and 2, keeping label 3 fixed. The path originally written $1-2-3$ is now written $2-1-3$. No edge has been added or removed; only the names have changed.
+
+| Original label | New label |
+| --- | --- |
+| 1 | 2 |
+| 2 | 1 |
+| 3 | 3 |
+
+In numerical order of the new labels the edge set is $\{\{1,2\},\{1,3\}\}$. Thus the new adjacency matrix is
+
+$$
+B=\begin{pmatrix}0&1&1\\1&0&0\\1&0&0\end{pmatrix}.
+$$
+
+The vertex of degree two now has label 1 rather than 2. Although $A\ne B$, both matrices describe isomorphic graphs.
+
+### 1.3 Permutation matrices
+
+<MathBlock kind="definition" title="Permutation matrix">
+
+A permutation matrix is obtained by rearranging the rows of an identity matrix. It has exactly one 1 in every row and column, with all other entries zero. For a permutation $\sigma$ of the vertex labels, use the convention $Pe_j=e_{\sigma(j)}$, where $e_j$ is the $j$th standard basis vector.
+
+</MathBlock>
+
+For the transposition $\sigma=(1\;2)$, the permutation matrix is
+
+$$
+P=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}.
+$$
+
+Multiplication by this matrix exchanges the first two coordinates:
+
+$$
+P\begin{pmatrix}a\\b\\c\end{pmatrix}
+=\begin{pmatrix}b\\a\\c\end{pmatrix}.
+$$
+
+Every permutation matrix satisfies $P^TP=I$ because its columns are distinct standard basis vectors and are therefore orthonormal. Consequently $P^{-1}=P^T$. In this particular example $P^{-1}=P$, because swapping twice restores the original order. This last equality is not true for arbitrary permutations.
+
+### 1.4 Why the new matrix is $PAP^{-1}$
+
+A vertex label occurs twice in an adjacency matrix: as a row index and as a column index. Relabelling therefore requires both indices to change consistently.
+
+First multiply on the left by $P$ to exchange rows 1 and 2:
+
+$$
+PA=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}
+\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}
+=\begin{pmatrix}1&0&1\\0&1&0\\0&1&0\end{pmatrix}.
+$$
+
+This intermediate matrix is not an adjacency matrix of a simple undirected graph: it is not symmetric and has nonzero diagonal entries. The row and column labels no longer match.
+
+Now multiply on the right by $P^{-1}$ to exchange the corresponding columns:
+
+$$
+PAP^{-1}=\begin{pmatrix}1&0&1\\0&1&0\\0&1&0\end{pmatrix}
+\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}
+=\begin{pmatrix}0&1&1\\1&0&0\\1&0&0\end{pmatrix}=B.
+$$
+
+This agrees with the matrix obtained by manually relabelling the graph.
+
+<MathBlock kind="theorem" title="Isomorphism and permutation similarity">
+
+Two finite simple graphs $X$ and $Y$ with adjacency matrices $A$ and $B$ are isomorphic if and only if there is a permutation matrix $P$ such that $B=PAP^{-1}$.
+
+</MathBlock>
+
+<MathBlock kind="proof" title="Why the formula holds in general">
+
+If $\sigma$ is an isomorphism, then $B_{\sigma(i),\sigma(j)}=A_{ij}$ for all vertices $i,j$. With the convention $Pe_i=e_{\sigma(i)}$, we have
+
+$$
+(PAP^{-1})_{\sigma(i),\sigma(j)}=e_i^TAe_j=A_{ij}.
+$$
+
+Therefore $B=PAP^{-1}$. Conversely, if this matrix equality holds, the permutation associated with $P$ preserves adjacency and non-adjacency, and hence is a graph isomorphism.
+
+</MathBlock>
+
+Matrices related by $B=PAP^{-1}$ are called permutation similar. They are also similar in the usual linear algebra sense. We will prove in Section 6 that their eigenvalues are identical.
 
 ## 2. Matrix multiplication as a transformation
 
@@ -46,11 +170,21 @@ $$
 (Ax)_i=\sum_{j=1}^n A_{ij}x_j=\sum_{j\sim i}x_j.
 $$
 
-For the path above, $A(a,b,c)^T=(b,a+c,b)^T$. Matrix multiplication is not entrywise multiplication. For matrices $A,B$, $(AB)_{ij}=\sum_k A_{ik}B_{kj}$.
+For the path above, the complete multiplication is
+
+$$
+A\begin{pmatrix}a\\b\\c\end{pmatrix}
+=\begin{pmatrix}0a+1b+0c\\1a+0b+1c\\0a+1b+0c\end{pmatrix}
+=\begin{pmatrix}b\\a+c\\b\end{pmatrix}.
+$$
+
+For example, if the vertices carry values 2, 3 and 5, the resulting values are 3, 7 and 3. Each vertex receives the sum of its neighbours' values. The adjacency matrix acts as a linear transformation on the space of real-valued functions on the vertices.
+
+ Matrix multiplication is not entrywise multiplication. For matrices $A,B$, $(AB)_{ij}=\sum_k A_{ik}B_{kj}$.
 
 ## 3. Eigenvalues and eigenvectors
 
-Normally multiplication by a matrix changes the direction of a vector. Special nonzero vectors are mapped to scalar multiples of themselves.
+Multiplication by a matrix can change the direction and length of a vector. Special nonzero vectors are mapped to scalar multiples of themselves.
 
 <MathBlock kind="definition" title="Eigenpair">
 
@@ -68,6 +202,15 @@ A negative eigenvalue reverses direction; zero maps an eigenvector to zero. The 
 
 For $K_2$, $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. The vectors $(1,1)^T$ and $(1,-1)^T$ have eigenvalues $1$ and $-1$, respectively. Every nonzero scalar multiple of either is another eigenvector for the same eigenvalue.
 
+Indeed,
+
+$$
+A\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}1\\1\end{pmatrix},\qquad
+A\begin{pmatrix}1\\-1\end{pmatrix}=-\begin{pmatrix}1\\-1\end{pmatrix}.
+$$
+
+In contrast, $(1,0)^T$ maps to $(0,1)^T$, which is not a scalar multiple of the original vector. It is not an eigenvector. An eigenvalue is a scalar; an eigenvector is a nonzero vector; there can be infinitely many eigenvectors for a single eigenvalue.
+
 ## 4. Finding eigenvalues using determinants
 
 Rearrange $Ax=\lambda x$ to $(\lambda I-A)x=0$. A nonzero solution exists exactly when this matrix is singular, i.e. its determinant vanishes. Define
@@ -82,13 +225,41 @@ $$
 \phi_{K_2}(t)=\det\begin{pmatrix}t&-1\\-1&t\end{pmatrix}=t^2-1=(t-1)(t+1).
 $$
 
-For $P_3$, expansion along the first row gives
+### 4.1 Worked example: the path $P_3$
+
+The characteristic polynomial is
+
+$$
+\phi_{P_3}(t)=\begin{vmatrix}t&-1&0\\-1&t&-1\\0&-1&t\end{vmatrix}.
+$$
+
+Expansion along the first row, using the alternating cofactor signs, gives
 
 $$
 \phi_{P_3}(t)=t(t^2-1)-t=t(t^2-2).
 $$
 
-Thus the eigenvalues are $0,\sqrt2,-\sqrt2$. Substitution into the eigenvector equation gives respective eigenvectors $(1,0,-1)^T$, $(1,\sqrt2,1)^T$, $(1,-\sqrt2,1)^T$.
+Setting the polynomial equal to zero gives $t(t^2-2)=0$. Thus the eigenvalues are $0,\sqrt2,-\sqrt2$.
+
+### 4.2 Finding the corresponding eigenvectors
+
+Write $x=(a,b,c)^T$. From Section 2, the equation $Ax=\lambda x$ is equivalent to
+
+$$
+\begin{aligned}
+b&=\lambda a,\\
+a+c&=\lambda b,\\
+b&=\lambda c.
+\end{aligned}
+$$
+
+For $\lambda=0$, we obtain $b=0$ and $a+c=0$. Taking $a=1$ gives $(1,0,-1)^T$.
+
+For $\lambda=\sqrt2$, the first and third equations give $a=c$ and $b=\sqrt2 a$. The middle equation is then satisfied. Taking $a=1$ gives $(1,\sqrt2,1)^T$.
+
+For $\lambda=-\sqrt2$, the same reasoning gives $a=c$ and $b=-\sqrt2 a$, hence $(1,-\sqrt2,1)^T$.
+
+All three eigenspaces are one-dimensional, consisting of all scalar multiples of their respective vectors. Only the nonzero multiples are eigenvectors.
 
 ## 5. Eigenspaces and multiplicity
 
@@ -98,15 +269,101 @@ $$
 E_\lambda=\ker(A-\lambda I).
 $$
 
-It includes zero, unlike the set of eigenvectors. Its dimension is the geometric multiplicity. The multiplicity of $\lambda$ as a root of $\phi_X$ is its algebraic multiplicity. For real symmetric matrices these agree, by the spectral theorem developed later.
+It includes zero, unlike the set of eigenvectors. Equivalently, the eigenspace consists of all vectors satisfying $Ax=\lambda x$, including zero. It is a vector subspace: if $Au=\lambda u$ and $Av=\lambda v$, then $A(\alpha u+\beta v)=\lambda(\alpha u+\beta v)$ for any scalars $\alpha,\beta$. Its dimension is the geometric multiplicity. The multiplicity of $\lambda$ as a root of $\phi_X$ is its algebraic multiplicity. For real symmetric matrices these agree, by the spectral theorem developed later.
 
-For $K_3$, $A=J-I$, with $J$ the all-ones matrix. The vector $\mathbf1=(1,1,1)^T$ has eigenvalue $2$. Every vector with coordinate sum zero satisfies $Jx=0$, so $Ax=-x$. The latter eigenspace has basis $(1,-1,0)^T,(1,0,-1)^T$ and dimension two.
+For $K_3$, $A=J-I$, with $J$ the all-ones matrix. The vector $\mathbf1=(1,1,1)^T$ has eigenvalue $2$. Every vector with coordinate sum zero satisfies $Jx=0$, so $Ax=-x$. The latter eigenspace has basis $(1,-1,0)^T,(1,0,-1)^T$ and dimension two. Indeed any $(a,b,c)^T$ with $a+b+c=0$ can be written as $-b(1,-1,0)^T-c(1,0,-1)^T$. The two basis vectors are linearly independent.
+
+The eigenvalue 2 has geometric multiplicity one, and the eigenvalue $-1$ has geometric multiplicity two. These eigenspaces together account for all three dimensions. Since $A$ is symmetric, the algebraic multiplicities are the same, and $\phi_{K_3}(t)=(t-2)(t+1)^2$.
 
 ## 6. Spectra and regularity
 
 The spectrum lists eigenvalues with multiplicity. For $K_3$ it is $2,-1,-1$. More generally $K_n$ has eigenvalues $n-1$ once and $-1$ with multiplicity $n-1$ for $n\ge2$.
 
 If $X$ is $k$-regular, each row sum is $k$; hence $A\mathbf1=k\mathbf1$. This is why regularity translates into an eigenvector equation. The converse holds as well. The existence of some eigenvector with eigenvalue $k$ alone does not establish regularity.
+
+### 6.1 Why relabelling preserves eigenvalues
+
+Recall from Section 1 that relabelling gives $B=PAP^{-1}$.
+
+<MathBlock kind="proof" title="Eigenvector proof of spectral invariance">
+
+Suppose $Ax=\lambda x$ with $x\ne0$. Since $P$ is invertible, $y=Px\ne0$. Then
+
+$$
+\begin{aligned}
+By&=B(Px)\\
+&=PAP^{-1}Px\\
+&=PAx\\
+&=P(\lambda x)\\
+&=\lambda Px\\
+&=\lambda y.
+\end{aligned}
+$$
+
+Thus $y$ is an eigenvector of $B$ with the same eigenvalue. The inverse permutation gives the reverse implication and establishes an isomorphism between the corresponding eigenspaces.
+
+</MathBlock>
+
+<MathBlock kind="proof" title="Characteristic polynomial proof">
+
+Because $PIP^{-1}=I$, we have
+
+$$
+tI-B=P(tI-A)P^{-1}.
+$$
+
+Taking determinants and using multiplicativity gives
+
+$$
+\begin{aligned}
+\det(tI-B)&=\det(P)\det(tI-A)\det(P^{-1})\\
+&=\det(tI-A).
+\end{aligned}
+$$
+
+Hence the characteristic polynomials coincide, including all root multiplicities. The spectra are identical.
+
+</MathBlock>
+
+For the relabelled path from Section 1, direct calculation confirms this:
+
+$$
+\det(tI-B)=\begin{vmatrix}t&-1&-1\\-1&t&0\\-1&0&t\end{vmatrix}
+=t^3-2t=t(t^2-2).
+$$
+
+Both labellings therefore give the spectrum $\{-\sqrt2,0,\sqrt2\}$. The eigenvector $(1,\sqrt2,1)^T$ of $A$ becomes $(\sqrt2,1,1)^T$ for $B$, while its eigenvalue remains $\sqrt2$.
+
+### 6.2 Graph invariants and cospectral graphs
+
+A graph invariant is a property preserved under graph isomorphism. The adjacency matrix itself depends on the labelling, but the characteristic polynomial and spectrum do not.
+
+| Property | Preserved under isomorphism? |
+| --- | --- |
+| Individual vertex labels | No |
+| Individual adjacency matrix entries | Not necessarily |
+| Number of vertices and edges | Yes |
+| Sorted degree sequence | Yes |
+| Characteristic polynomial | Yes |
+| Spectrum with multiplicities | Yes |
+
+<MathBlock kind="result" title="Using spectra to rule out isomorphism">
+
+$$
+X\cong Y\implies \operatorname{Spec}(X)=\operatorname{Spec}(Y).
+$$
+
+Equivalently, different spectra imply non-isomorphic graphs. The converse is false: equal spectra do not guarantee isomorphism.
+
+</MathBlock>
+
+For example, the star $K_{1,4}$ and the disjoint union $C_4\cup K_1$ both have spectrum $\{-2,0,0,0,2\}$, but one graph is connected and the other is not. They are non-isomorphic cospectral graphs.
+
+To verify the star spectrum, write a vector as $(a,b_1,b_2,b_3,b_4)^T$, with $a$ at the centre. Its image is $(\sum_i b_i,a,a,a,a)^T$. The zero eigenspace consists of $a=0$ and $\sum_i b_i=0$, so has dimension three. For a nonzero eigenvalue, each $b_i=a/\lambda$, and the centre equation gives $\lambda^2=4$. Thus the remaining eigenvalues are $2$ and $-2$.
+
+For the cycle $C_4$, the vectors $(1,1,1,1)^T$, $(1,-1,1,-1)^T$, $(1,0,-1,0)^T$ and $(0,1,0,-1)^T$ are independent eigenvectors with eigenvalues $2,-2,0,0$ respectively. The isolated vertex contributes another zero eigenvalue, since the disjoint union has a block diagonal adjacency matrix.
+
+The underlying principle is that the graph is the mathematical object, the adjacency matrix is a representation of that object, and the spectrum is an invariant of that object.
 
 ## 7. Worked exercises
 <details>
@@ -130,8 +387,34 @@ Its image is $(1,2,1)^T$, which is not a scalar multiple of $(1,1,1)^T$.
 
 </details>
 
+<details>
+<summary>Exchange the labels 2 and 3 of the original path. Find the permutation matrix and the new adjacency matrix.</summary>
+
+The new path is $1-3-2$. Thus
+
+$$
+P=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix},\qquad
+PAP^{-1}=\begin{pmatrix}0&0&1\\0&0&1\\1&1&0\end{pmatrix}.
+$$
+
+Vertex 3 now has degree two, and the spectrum remains unchanged.
+
+</details>
+
+<details>
+<summary>For the original path, verify that $(1,0,-1)^T$ is a zero eigenvector and explain why it is not the zero vector.</summary>
+
+Multiplication gives $(0,1-1,0)^T=(0,0,0)^T$. The input is nonzero, so it is a valid eigenvector with eigenvalue zero.
+
+</details>
+
+## Key takeaways
+
+The adjacency matrix encodes the graph; multiplication by it sums neighbouring values. Relabelling changes the matrix by permutation similarity, not its spectrum. An eigenspace includes zero, and its dimension is geometric multiplicity. For real symmetric adjacency matrices, geometric and algebraic multiplicities agree. Finally, $A\mathbf1=k\mathbf1$ characterises $k$-regular graphs with at least one vertex.
+
 ## Knowledge check
 
 <Quiz lesson="d1" client:visible />
 
 <Progress subject="algebraic-graph-theory" lesson="spectral-theory/adjacency-matrices" client:visible />
+
