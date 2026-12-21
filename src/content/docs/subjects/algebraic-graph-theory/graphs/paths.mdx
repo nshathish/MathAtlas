@@ -2,6 +2,7 @@
 title: Walks, distances and trees
 description: Walks, distances and trees with a worked example and independent practice.
 ---
+import GirthExample from '../../../../../components/GirthExample.astro';
 import Quiz from '../../../../../components/Quiz.tsx';
 import Progress from '../../../../../components/Progress.tsx';
 import EdgeLab from '../../../../../components/EdgeLab.tsx';
@@ -16,7 +17,21 @@ On A–B–C–D the distance from A to D is three. Close the square and it beco
 
 <EdgeLab client:load />
 
-## Reasoning
+## Cycles and girth
+
+A **cycle** is a walk that returns to its starting vertex without repeating any edge or any other vertex. For example, A–B–A goes out and back along the same edge, so it is **not** a cycle.
+
+The **girth** of a graph is the number of edges in its **shortest cycle**. To find it, trace the cycles, count their edges and take the smallest count.
+
+<GirthExample />
+
+1. **Start with A–B–C–D.** There is no way back without reusing an edge. The path has no cycle, so we write its girth as $\infty$.
+2. **Add AD.** Trace A–B–C–D–A. You cross four edges, AB, BC, CD and DA. The final A is where you started. Neither diagonal is present, so there is no triangle. The girth is **4**.
+3. **Add the diagonal AC.** The four-edge cycle still exists, but now A–B–C–A takes just three edges. A triangle is the shortest possible cycle in a simple graph, so the girth drops to **3**.
+
+**Why isn't the square’s girth 2?** Going from A to C via B takes two edges. That measures the *distance* from A to C. To complete a cycle you must also get back to A without retracing an edge.
+
+## Why a tree has a unique path
 
 A tree is connected and has no cycle. If two different simple paths joined the same pair, following them from their first split to their next meeting would give a cycle. Hence the path is unique.
 

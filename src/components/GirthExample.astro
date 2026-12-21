@@ -1,0 +1,32 @@
+---
+const vertices = [[40,40],[170,40],[170,170],[40,170]];
+const edges = [[0,1],[1,2],[2,3],[3,0],[0,2]];
+const stages = [
+  ['Path', 'No cycle'],
+  ['Add AD', 'Girth 4'],
+  ['Add AC', 'Girth 3'],
+];
+---
+<div class="girth-examples not-content">
+  {stages.map(([title,result],step)=>(
+    <figure>
+      <svg viewBox="0 0 210 210" role="img" aria-label={['Path A to B to C to D','Square ABCD with edge AD added','Square ABCD with diagonal AC added'][step]}>
+        {edges.slice(0,3+step).map(([u,v],i)=>(
+          <line x1={vertices[u][0]} y1={vertices[u][1]} x2={vertices[v][0]} y2={vertices[v][1]}
+            stroke={step && i===2+step?'#13854e':'#2563eb'} stroke-width="5"/>
+        ))}
+        {vertices.map(([x,y],i)=><g>
+          <circle cx={x} cy={y} r="23" fill="#475569"/>
+          <text x={x} y={y} dominant-baseline="central" text-anchor="middle" font-size="24" font-weight="700" fill="white">{'ABCD'[i]}</text>
+        </g>)}
+      </svg>
+      <figcaption>{title} · <strong>{result}</strong></figcaption>
+    </figure>
+  ))}
+</div>
+<style>
+.girth-examples {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 11rem),1fr));gap:1rem;margin-block:1.5rem}
+figure {margin:0;text-align:center}
+svg {display:block;margin:0 auto .5rem;background:white;width:100%;max-width:210px;border-radius:12px}
+figcaption {font-size:.92rem}
+</style>
