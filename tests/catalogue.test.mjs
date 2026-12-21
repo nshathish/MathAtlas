@@ -25,3 +25,14 @@ test('subject registry IDs, lesson paths, quizzes and content files are consiste
  }
 });
 test('initial subject retains the published lessons and complete learning pathway',()=>{const s=subjects.find(s=>s.id==='algebraic-graph-theory');assert.ok(s);assert.ok(availableLessons(s).length>=5);assert.ok(plannedCount(s)>=21);});
+test('spectral route covers all six stages with usable quiz answers',()=>{
+ const s=subjects.find(s=>s.id==='algebraic-graph-theory');
+ assert.deepEqual(s.chapters.map(c=>c.id),['graphs','linear','spectra','bounds','laplacian','research']);
+ const lessons=availableLessons(s);
+ assert.equal(lessons.length,25);
+ assert.equal(lessons[0].path,'graphs/first');
+ for(const l of lessons) for(const [question,options,correct,why] of quizzes[l.quiz]){
+ assert.ok(question && options[correct] && why);
+ assert.ok(options.length>=2);
+ }
+});

@@ -1,0 +1,29 @@
+---
+title: Cuts and spectral drawing
+description: Cuts and spectral drawing with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+
+**17 Jan** · §§13.7–13.8
+
+A cut separates vertices into two sets. The indicator of one side changes by one exactly across cut edges.
+
+## Worked example
+
+For a square split into adjacent pairs, two edges cross. The indicator energy is two. Alternating the two sets makes all four edges cross.
+
+
+
+## Reasoning
+
+Subtracting the mean leaves every edge difference unchanged. This converts the indicator to a vector perpendicular to the constant vector, suitable for a connectivity bound.
+
+## Try it yourself
+
+Use two orthogonal eigenvectors of the square with Laplacian eigenvalue two as coordinates. Draw the four points and join adjacent pairs.
+
+<Quiz lesson="drawing" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="laplacian/drawing" client:load />

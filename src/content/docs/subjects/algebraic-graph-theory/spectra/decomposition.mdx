@@ -1,0 +1,29 @@
+---
+title: Spectral decomposition and diameter
+description: Spectral decomposition and diameter with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+
+**6 Jan** · §§8.12–8.13
+
+A polynomial in a matrix acts on each eigenvector by the same polynomial in its eigenvalue.
+
+## Worked example
+
+The coordinate swap matrix has eigenvalues 1 and −1. Applying $p(t)=t^2-1$ kills both eigendirections.
+
+
+
+## Reasoning
+
+For a real symmetric matrix the eigenvectors span the space. If p vanishes at every eigenvalue then p(A) vanishes on a basis and is the zero matrix.
+
+## Try it yourself
+
+Choose vertices at distance d. Compare their entries in powers from zero to d. Why can the last power not be a combination of the earlier ones?
+
+<Quiz lesson="decomposition" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="spectra/decomposition" client:load />

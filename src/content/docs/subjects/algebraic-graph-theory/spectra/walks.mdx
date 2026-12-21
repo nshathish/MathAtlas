@@ -1,0 +1,29 @@
+---
+title: Walk counts and cospectrality
+description: Walk counts and cospectrality with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+
+**3 Jan** · Ch. 8
+
+The entry of $A^r$ at row i and column j counts walks of length r from i to j.
+
+## Worked example
+
+From B on the path there are two ways to return in two steps. The diagonal entry of the square of A is two.
+
+
+
+## Reasoning
+
+Matrix multiplication sums over every possible penultimate vertex. This extends the walk count by one step. Summing diagonal entries counts closed walks, so $\operatorname{tr}(A^r)=\sum_i\theta_i^r$.
+
+## Try it yourself
+
+Compare a triangle and a square at length three. Explain what the shortest odd closed walk reveals about odd cycles.
+
+<Quiz lesson="walks" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="spectra/walks" client:load />

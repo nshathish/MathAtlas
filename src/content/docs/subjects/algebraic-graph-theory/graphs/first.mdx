@@ -1,0 +1,29 @@
+---
+title: Vertices, edges and degrees
+description: Vertices, edges and degrees with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+import EdgeLab from '../../../../../components/EdgeLab.tsx';
+
+**21 Dec** · Ch. 1
+
+A vertex represents an object. An edge joins two objects. In a simple undirected graph, each edge joins two distinct vertices and the order of its endpoints makes no difference. The degree of a vertex counts its neighbours.
+
+## Worked example
+
+Trace the path A–B–C–D below. A has one neighbour, B has two. Before adding AD, predict which degrees will change.
+
+<EdgeLab client:load />
+
+## Reasoning
+
+Why is the sum of degrees always even? Count one edge at a time. It contributes one at each end, so $\sum_v d(v)=2\vert E\vert$. This is the handshaking lemma.
+
+## Try it yourself
+
+Add AD. Explain why the result is regular, meaning every vertex has the same degree.
+
+<Quiz lesson="first" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="graphs/first" client:load />

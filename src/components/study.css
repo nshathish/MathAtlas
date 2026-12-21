@@ -1,0 +1,60 @@
+.atlas .deck {
+  background: linear-gradient(120deg, #102541, #184e62);
+  color: #e9f6ff;
+  padding: clamp(1.2rem, 4vw, 2.2rem);
+  border-radius: 20px;
+}
+.atlas .deck h2 {
+  color: white;
+  margin: 0.5rem 0;
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
+}
+.atlas small {
+  letter-spacing: 0.12em;
+  color: #91e8db;
+  font-weight: 700;
+}
+.atlas progress {
+  width: 100%;
+  height: 10px;
+  accent-color: #50d8c4;
+}
+.atlas .deck a {
+  display: inline-block;
+  color: #082c39;
+  background: #a6f3e5;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+}
+.atlas details {
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 0.75rem 0;
+}
+.atlas summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.atlas details a {
+  display: block;
+  padding: 0.5rem 0;
+  margin: 0;
+}
+.atlas textarea,
+.atlas button {
+  display: block;
+  width: 100%;
+  padding: 0.7rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--sl-color-gray-3);
+  border-radius: 8px;
+  font: inherit;
+}
+.atlas button {
+  cursor: pointer;
+  width: auto;
+}

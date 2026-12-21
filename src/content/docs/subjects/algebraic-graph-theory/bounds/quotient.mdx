@@ -1,0 +1,29 @@
+---
+title: Equitable partitions and quotient matrices
+description: Equitable partitions and quotient matrices with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+
+**9 Jan** · §9.3
+
+A partition is equitable when every vertex in a cell has the same number of neighbours in each target cell. These counts form the quotient matrix B.
+
+## Worked example
+
+Split a star into its centre and three leaves. The rows of B are (0,3) and (1,0). Its eigenvalues are plus and minus the square root of three.
+
+
+
+## Reasoning
+
+Let S indicate cell membership. Counting neighbours gives $AS=SB$. If $By=ty$, then $A(Sy)=t(Sy)$. Nonempty cells make the lifted vector nonzero.
+
+## Try it yourself
+
+Lift a positive quotient eigenvector of the star. Use Perron–Frobenius to identify the resulting eigenvalue. Consider separately what happens for disconnected graphs.
+
+<Quiz lesson="quotient" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="bounds/quotient" client:load />

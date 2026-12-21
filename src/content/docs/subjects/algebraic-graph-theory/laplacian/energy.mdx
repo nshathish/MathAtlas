@@ -1,0 +1,29 @@
+---
+title: Energy and connected components
+description: Energy and connected components with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+import EdgeLab from '../../../../../components/EdgeLab.tsx';
+
+**15 Jan** · §§13.3–13.4
+
+Assign a real value to every vertex. Energy measures the total squared difference across edges.
+
+## Worked example
+
+On the path, values 0, 0, 1, 1 give energy one. Adding AD adds another difference of magnitude one.
+
+<EdgeLab client:load />
+
+## Reasoning
+
+Expand $x^TLx=\sum_{uv\in E}(x_u-x_v)^2$, counting each edge once. Zero energy forces equality across every edge, hence constant values on each component.
+
+## Try it yourself
+
+Remove BC from the path. Construct two independent vectors with zero energy. Explain the multiplicity of zero.
+
+<Quiz lesson="energy" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="laplacian/energy" client:load />

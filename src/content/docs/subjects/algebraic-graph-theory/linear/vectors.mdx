@@ -1,0 +1,29 @@
+---
+title: Dot products, basis and dimension
+description: Dot products, basis and dimension with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+
+**26 Dec** · MST209 pp. 36–42
+
+A basis is an independent spanning family. Independence means the only linear combination equal to zero uses all zero coefficients.
+
+## Worked example
+
+The vectors $(1,1)$ and $(1,-1)$ have dot product zero. They are orthogonal and form a basis of the plane.
+
+
+
+## Reasoning
+
+Take a zero combination of nonzero mutually orthogonal vectors. Dot with one vector. Every other term disappears, leaving its coefficient times its squared length. The coefficient must vanish. Repeat for each vector.
+
+## Try it yourself
+
+If a graph joins vectors with nonzero dot product, explain why an independent set of nonzero vectors in three dimensions has size at most three.
+
+<Quiz lesson="vectors" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="linear/vectors" client:load />

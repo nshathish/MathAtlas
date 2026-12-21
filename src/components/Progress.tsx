@@ -5,11 +5,17 @@ import {
   subjectUrl,
 } from '../config/subjects.ts';
 
-export default function Progress({ subject, lesson }: { subject: string; lesson?: string }) {
+export default function Progress({
+  subject,
+  lesson,
+}: {
+  subject: string;
+  lesson?: string;
+}) {
   const s = getSubject(subject);
   if (!s) throw new Error(`Unknown subject: ${subject}`);
   const items = availableLessons(s);
-  const key = `mathatlas:progress:${subject}:v1`;
+  const key = `mathatlas:progress:${subject}:spectral-1`;
   const [done, D] = useState<string[]>([]),
     [ready, R] = useState(false),
     [error, E] = useState(false);
@@ -17,16 +23,7 @@ export default function Progress({ subject, lesson }: { subject: string; lesson?
   useEffect(() => {
     try {
       const raw = localStorage.getItem(key);
-      let values = JSON.parse(raw || '[]');
-      if (raw === null && subject === 'algebraic-graph-theory') {
-        const legacy = JSON.parse(
-          localStorage.getItem('mathatlas-progress-v1') || '[]',
-        );
-        if (Array.isArray(legacy))
-          values = items
-            .filter((l) => legacy.includes(l.quiz))
-            .map((l) => l.path);
-      }
+      const values = JSON.parse(raw || '[]');
       if (Array.isArray(values))
         D(values.filter((x) => items.some((i) => i.path === x)));
     } catch {
@@ -79,6 +76,7 @@ export default function Progress({ subject, lesson }: { subject: string; lesson?
           Browser storage is unavailable; progress may not survive a reload.
         </p>
       )}
+      <a href={subjectUrl(subject)}>Return to study plan</a>
     </section>
   );
 }

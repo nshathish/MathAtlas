@@ -1,0 +1,29 @@
+---
+title: Walks, distances and trees
+description: Walks, distances and trees with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+import EdgeLab from '../../../../../components/EdgeLab.tsx';
+
+**22 Dec** · Ch. 1
+
+A walk can repeat edges. A trail uses no edge twice. A path repeats no vertex. Distance counts edges on a shortest path.
+
+## Worked example
+
+On A–B–C–D the distance from A to D is three. Close the square and it becomes one. The largest distance between any two vertices drops from three to two.
+
+<EdgeLab client:load />
+
+## Reasoning
+
+A tree is connected and has no cycle. If two different simple paths joined the same pair, following them from their first split to their next meeting would give a cycle. Hence the path is unique.
+
+## Try it yourself
+
+Colour the square alternately using two colours. Add a diagonal. Explain why the triangle prevents this colouring.
+
+<Quiz lesson="paths" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="graphs/paths" client:load />

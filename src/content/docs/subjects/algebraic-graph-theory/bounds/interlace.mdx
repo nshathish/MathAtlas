@@ -1,0 +1,29 @@
+---
+title: Eigenvalue interlacing
+description: Eigenvalue interlacing with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+
+**7–8 Jan** · §§9.1–9.2
+
+Delete one vertex and its incident edges. The remaining adjacency matrix is a principal submatrix. Its eigenvalues fit between successive original eigenvalues in descending order.
+
+## Worked example
+
+The square has spectrum 2, 0, 0, −2. Deleting a vertex leaves a three-vertex path with spectrum $\sqrt2,0,-\sqrt2$.
+
+
+
+## Reasoning
+
+For a real symmetric A and one deletion, $\theta_i\geq\mu_i\geq\theta_{i+1}$. The middle eigenvalue in this example must lie between two zeros.
+
+## Try it yourself
+
+Check all three inequalities. Repeat with a triangle and a single edge. Read the Petersen example and identify the deleted vertices.
+
+<Quiz lesson="interlace" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="bounds/interlace" client:load />

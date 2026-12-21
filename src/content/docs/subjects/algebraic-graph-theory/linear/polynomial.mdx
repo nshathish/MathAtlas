@@ -1,0 +1,29 @@
+---
+title: Characteristic polynomials and eigenspaces
+description: Characteristic polynomials and eigenspaces with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+
+**29 Dec** · §§8.4–8.5
+
+The characteristic polynomial is $\det(tI-A)$. Its roots are eigenvalues. Each eigenspace is a null space and includes zero.
+
+## Worked example
+
+For a matrix with diagonal entries two and both off-diagonal entries one, the polynomial is $(t-2)^2-1=(t-3)(t-1)$.
+
+
+
+## Reasoning
+
+At eigenvalue three, the first equation gives $x=y$. The second gives the same constraint. Thus the eigenspace is the line spanned by $(1,1)$.
+
+## Try it yourself
+
+Find the eigenspace for eigenvalue one and check orthogonality.
+
+<Quiz lesson="polynomial" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="linear/polynomial" client:load />

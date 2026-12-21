@@ -1,0 +1,29 @@
+---
+title: Adjacency and incidence matrices
+description: Adjacency and incidence matrices with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+import EdgeLab from '../../../../../components/EdgeLab.tsx';
+
+**31 Dec** · §§8.1–8.3
+
+An adjacency matrix has a row and column for each vertex. Put a one wherever two vertices are adjacent. An incidence matrix instead uses columns for edges.
+
+## Worked example
+
+For A–B–C–D the row for B is $(1,0,1,0)$. Multiplication by a vector adds the values at neighbouring vertices.
+
+<EdgeLab client:load />
+
+## Reasoning
+
+Multiplying by the all-ones vector gives the row sums, hence the degrees. For a regular graph of degree k this gives an eigenvector with eigenvalue k.
+
+## Try it yourself
+
+Orient each edge. Write one column per edge with −1 at the tail and +1 at the head. Compare the product of this matrix and its transpose with degree minus adjacency.
+
+<Quiz lesson="adjacency" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="spectra/adjacency" client:load />

@@ -1,0 +1,29 @@
+---
+title: Complements and symmetry
+description: Complements and symmetry with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+
+**23 Dec** · Ch. 1 and selected Ch. 2–3
+
+The complement joins exactly the missing pairs of distinct vertices. An isomorphism is a bijection preserving adjacency in both directions. An automorphism is an isomorphism to the same graph.
+
+## Worked example
+
+For the square ABCDA the missing edges are AC and BD. Its complement consists of two disjoint edges.
+
+
+
+## Reasoning
+
+Each vertex has $n-1$ possible neighbours. Subtract its original degree to get its complementary degree. Therefore a regular graph has a regular complement.
+
+## Try it yourself
+
+Draw the line graph of A–B–C–D by making each edge a vertex and joining incident edges. Find a symmetry of the original path.
+
+<Quiz lesson="symmetry" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="graphs/symmetry" client:load />

@@ -1,0 +1,29 @@
+---
+title: Rank and the null space
+description: Rank and the null space with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+
+**27 Dec** · Linear algebra revision
+
+The null space of a matrix contains all inputs that map to zero. Rank counts independent columns.
+
+## Worked example
+
+For rows $(1,2)$ and $(2,4)$ the second equation repeats the first after scaling. Solving $x+2y=0$ gives $(x,y)=t(-2,1)$.
+
+
+
+## Reasoning
+
+There is one independent constraint and one free variable. Rank plus nullity equals the number of columns, here two.
+
+## Try it yourself
+
+Replace the bottom right entry by five. Eliminate x and find the new null space.
+
+<Quiz lesson="kernel" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="linear/kernel" client:load />

@@ -1,0 +1,29 @@
+---
+title: Quadratic forms and positivity
+description: Quadratic forms and positivity with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+
+**4 Jan** · §§8.6–8.8
+
+A real symmetric matrix is positive semidefinite when its quadratic form is nonnegative on every real vector.
+
+## Worked example
+
+For one edge the Laplacian has diagonal ones and off-diagonal entries −1. Its quadratic form is $(x_1-x_2)^2$.
+
+
+
+## Reasoning
+
+A sum of squares cannot be negative. Substituting a unit eigenvector into the quadratic form shows that its eigenvalue must be nonnegative.
+
+## Try it yourself
+
+Test a constant vector and an alternating vector. Which gives zero energy?
+
+<Quiz lesson="positive" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="spectra/positive" client:load />

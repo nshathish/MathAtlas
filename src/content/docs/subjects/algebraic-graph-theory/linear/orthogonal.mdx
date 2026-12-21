@@ -1,0 +1,29 @@
+---
+title: Orthogonal diagonalisation
+description: Orthogonal diagonalisation with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+
+**30 Dec** · §§8.4–8.5
+
+Every real symmetric matrix has an orthonormal basis of eigenvectors. Put the unit vectors into the columns of Q.
+
+## Worked example
+
+Normalise $(1,1)$ and $(1,-1)$ by dividing each by $\sqrt{2}$. Their dot product remains zero.
+
+
+
+## Reasoning
+
+Column by column, $AQ=QD$ for the diagonal matrix of eigenvalues. Since $Q^TQ=I$, right multiplication by the inverse gives $A=QDQ^T$.
+
+## Try it yourself
+
+Use the previous example to calculate the eigenvalues of the fifth power without multiplying five matrices.
+
+<Quiz lesson="orthogonal" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="linear/orthogonal" client:load />

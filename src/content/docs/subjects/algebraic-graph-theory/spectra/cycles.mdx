@@ -1,0 +1,29 @@
+---
+title: Cycles and roots of unity
+description: Cycles and roots of unity with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+
+**2 Jan** · §§8.4–8.5
+
+A cycle repeats the same neighbourhood rule at every vertex. Label positions from zero and use a complex number z satisfying $z^n=1$.
+
+## Worked example
+
+On the square take $z=-1$. The alternating vector has entries 1, −1, 1, −1. Each neighbour sum is −2 times the original entry.
+
+
+
+## Reasoning
+
+For entries $z^j$, the neighbour sum is $z^{j-1}+z^{j+1}=(z^{-1}+z)z^j$. Taking all nth roots gives the Fourier basis and eigenvalues $2\cos(2\pi r/n)$ for integers from zero to n−1.
+
+## Try it yourself
+
+Use the four fourth roots of unity. Find two independent real vectors for the repeated eigenvalue.
+
+<Quiz lesson="cycles" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="spectra/cycles" client:load />

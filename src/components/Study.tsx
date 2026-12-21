@@ -1,0 +1,123 @@
+import { useState, useEffect } from 'react';
+import {
+  getSubject,
+  availableLessons,
+  subjectUrl,
+} from '../config/subjects.ts';
+import './study.css';
+const subject = getSubject('algebraic-graph-theory')!;
+const items = availableLessons(subject),
+  base = subjectUrl(subject.id),
+  key = 'mathatlas:progress:' + subject.id + ':spectral-1';
+const goals = [
+  'Sketch two research questions by 3 Jan.',
+  '5 Jan · Proposal tutorial, 20:00–21:30 UK time.',
+  'Agree a direction and initial references by 10 Jan.',
+  'Run a pilot and draft 300–500 words by 17 Jan.',
+  'Finish four proofs by 21 Jan.',
+  '24 Jan · Proposal 600–1,000 words (maximum 1,200) and reflection 100–400 words.',
+  '26 Jan · Submit and check receipt. Deadline 27 Jan.',
+];
+export default function Study() {
+  const [done, D] = useState<string[]>([]),
+    [notes, N] = useState(''),
+    [error, E] = useState(false),
+    [ready, R] = useState(false);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || '[]');
+      if (Array.isArray(saved))
+        D(items.filter((l) => saved.includes(l.path)).map((l) => l.path));
+      N(localStorage.getItem(key + ':notes') || '');
+    } catch {
+      E(true);
+    }
+    R(true);
+  }, []);
+  const next = items.find((l) => !done.includes(l.path));
+  return (
+    <div className="atlas">
+      <section className="deck">
+        <small>21 DEC 2026　/　27 JAN 2027</small>
+        <h2>Spectral graph theory</h2>
+        <p>
+          Start with four vertices. Learn how a matrix captures their
+          connections, then investigate how a single edge changes the spectrum.
+        </p>
+        <progress
+          aria-label="Study progress"
+          max={items.length}
+          value={done.length}
+        />
+        <p>
+          {done.length} of {items.length} lessons complete
+        </p>
+        {next ? (
+          <a href={base + next.path + '/'}>
+            {done.length ? 'Continue' : 'Begin'} · {next.title} →
+          </a>
+        ) : (
+          <strong>Path complete. Revisit any lesson below.</strong>
+        )}
+      </section>
+      <h2>Study plan</h2>
+      {subject.chapters.map((c, i) => (
+        <details key={c.id} open={c.lessons.some((l) => l.path === next?.path)}>
+          <summary>
+            {String(i + 1).padStart(2, '0')}　{c.title}
+          </summary>
+          {c.lessons.map((l) => (
+            <a key={l.path} href={base + l.path + '/'}>
+              {done.includes(l.path!) ? '✓' : '○'}　{l.title}
+            </a>
+          ))}
+        </details>
+      ))}
+      <h2>Research diary</h2>
+      <ul>
+        {goals.map((g) => (
+          <li key={g}>{g}</li>
+        ))}
+      </ul>
+      <label>
+        Question, sources and observations
+        <textarea
+          disabled={!ready}
+          rows={6}
+          value={notes}
+          onChange={(e) => {
+            N(e.target.value);
+            try {
+              localStorage.setItem(key + ':notes', e.target.value);
+            } catch {
+              E(true);
+            }
+          }}
+        />
+      </label>
+      <p>
+        {error
+          ? 'Storage unavailable. Copy your notes before leaving.'
+          : 'Progress and diary are stored in this browser only.'}
+      </p>
+      <button
+        disabled={!ready}
+        onClick={() => {
+          if (
+            confirm(
+              'Clear lesson completion on this browser? Your diary will stay.',
+            )
+          )
+            try {
+              localStorage.removeItem(key);
+              D([]);
+            } catch {
+              E(true);
+            }
+        }}
+      >
+        Reset lesson progress
+      </button>
+    </div>
+  );
+}
