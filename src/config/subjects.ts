@@ -15,7 +15,7 @@ export interface Subject {
   level: string;
   color?: string;
   notes?: { title: string; path: string }[];
-  chapters: { id: string; title: string; lessons: Lesson[] }[];
+  chapters: { id: string; title: string; dates?: string; lessons: Lesson[] }[];
 }
 
 // Central catalogue: register a subject and its chapters here. Each lesson path
@@ -32,7 +32,8 @@ export const subjects: Subject[] = [
     chapters: [
       {
         id: 'graphs',
-        title: 'Graph foundations · 21–23 Dec',
+        title: 'Graph foundations',
+        dates: '21–23 Dec',
         lessons: [
           {
             title: 'Vertices, edges and degrees',
@@ -53,7 +54,8 @@ export const subjects: Subject[] = [
       },
       {
         id: 'linear',
-        title: 'Linear algebra · 24–30 Dec',
+        title: 'Linear algebra',
+        dates: '24–30 Dec',
         lessons: [
           {
             title: 'Matrix multiplication and determinants',
@@ -89,7 +91,8 @@ export const subjects: Subject[] = [
       },
       {
         id: 'spectra',
-        title: 'Spectra of graphs · 31 Dec – 6 Jan',
+        title: 'Spectra of graphs',
+        dates: '31 Dec – 6 Jan',
         lessons: [
           {
             title: 'Adjacency and incidence matrices',
@@ -125,7 +128,8 @@ export const subjects: Subject[] = [
       },
       {
         id: 'bounds',
-        title: 'Interlacing and partitions · 7–12 Jan',
+        title: 'Interlacing and partitions',
+        dates: '7–12 Jan',
         lessons: [
           {
             title: 'Eigenvalue interlacing',
@@ -146,7 +150,8 @@ export const subjects: Subject[] = [
       },
       {
         id: 'laplacian',
-        title: 'The graph Laplacian · 13–17 Jan',
+        title: 'The graph Laplacian',
+        dates: '13–17 Jan',
         lessons: [
           {
             title: 'Laplacians and spanning trees',
@@ -172,7 +177,8 @@ export const subjects: Subject[] = [
       },
       {
         id: 'research',
-        title: 'Research and writing · 18–27 Jan',
+        title: 'Research and writing',
+        dates: '18–27 Jan',
         lessons: [
           {
             title: 'Proof workshop',

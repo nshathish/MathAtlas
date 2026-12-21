@@ -60,10 +60,48 @@ export default function Study() {
           <strong>Path complete. Revisit any lesson below.</strong>
         )}
       </section>
+      <section className="schedule not-content" aria-label="Dated checklist">
+        <h2>Study checklist</h2>
+        <p>
+          Tick a topic to complete all its lessons. Untick to clear that topic.
+        </p>
+        {subject.chapters.map((c) => {
+          const paths = c.lessons.flatMap((l) => (l.path ? [l.path] : []));
+          const count = paths.filter((path) => done.includes(path)).length;
+          return (
+            <label key={c.id}>
+              <input
+                type="checkbox"
+                disabled={!ready || !paths.length}
+                checked={count === paths.length && count > 0}
+                ref={(box) => {
+                  if (box)
+                    box.indeterminate = count > 0 && count < paths.length;
+                }}
+                onChange={(e) => {
+                  const updated = e.target.checked
+                    ? [...new Set([...done, ...paths])]
+                    : done.filter((path) => !paths.includes(path));
+                  D(updated);
+                  try {
+                    localStorage.setItem(key, JSON.stringify(updated));
+                  } catch {
+                    E(true);
+                  }
+                }}
+              />
+              <span>{c.title}</span>
+              <span className="dates">{c.dates}</span>
+              <span className="tally">
+                {count}/{paths.length}
+              </span>
+            </label>
+          );
+        })}
+      </section>
       <section className="plan not-content" aria-label="Study plan">
         <h2>Study plan</h2>
         {subject.chapters.map((c, i) => {
-          const [title, date] = c.title.split(' · ');
           return (
             <details
               key={c.id}
@@ -71,8 +109,7 @@ export default function Study() {
             >
               <summary>
                 <span className="unit">{String(i + 1).padStart(2, '0')}</span>
-                <strong>{title}</strong>
-                <small>{date}</small>
+                <strong>{c.title}</strong>
               </summary>
               {c.lessons.map((l) => {
                 const complete = Boolean(l.path && done.includes(l.path));
