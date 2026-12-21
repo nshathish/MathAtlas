@@ -1,0 +1,29 @@
+---
+title: Average degree and eigenvalue bounds
+description: Average degree and eigenvalue bounds with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+
+**10–12 Jan** · §§9.4–9.9 and Haemers
+
+Compress A to the direction of the normalised all-ones vector u. The resulting one-entry matrix contains the average degree.
+
+## Worked example
+
+For the four-vertex path the degree sum is six, giving $u^TAu=6/4$. Its largest eigenvalue is approximately 1.618.
+
+
+
+## Reasoning
+
+Expand u in an orthonormal eigenbasis. The quotient is a weighted average of eigenvalues with weights equal to squared coefficients. Equality at the top forces u into the top eigenspace.
+
+## Try it yourself
+
+Compare this argument with interlacing for a one-cell partition. Write down the equality condition in terms of row sums. Select one application from Haemers to summarise.
+
+<Quiz lesson="average" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="bounds/average" client:load />

@@ -1,0 +1,29 @@
+---
+title: Algebraic connectivity of trees
+description: Algebraic connectivity of trees with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+import EdgeLab from '../../../../../components/EdgeLab.tsx';
+
+**16 Jan** · §§13.5–13.6
+
+Order Laplacian eigenvalues from smallest to largest. The second measures the minimum energy per squared length among nonzero vectors perpendicular to the constant vector.
+
+## Worked example
+
+On a star with at least three vertices, put 1 and −1 on two leaves and zero elsewhere. Energy and squared length are both two.
+
+<EdgeLab client:load />
+
+## Reasoning
+
+The test vector sums to zero, so its quotient gives an upper bound of one. An upper bound alone does not prove equality. Find the remaining star eigenvalues to check it.
+
+## Try it yourself
+
+Try the same argument with leaves of a longer path. Find a lower-energy assignment for the four-vertex path. Separate the inequality from the equality case in your proof.
+
+<Quiz lesson="connectivity" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="laplacian/connectivity" client:load />

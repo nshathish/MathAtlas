@@ -1,0 +1,29 @@
+---
+title: Spectral radius and symmetry
+description: Spectral radius and symmetry with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+
+**5 Jan** · Ch. 8 and selected Ch. 2–3
+
+The spectral radius is the largest absolute eigenvalue. For a connected graph with an edge, Perron–Frobenius gives a strictly positive eigenvector for the largest adjacency eigenvalue.
+
+## Worked example
+
+A rotation of the square permutes coordinates but preserves neighbour sums. Its permutation matrix P commutes with A.
+
+
+
+## Reasoning
+
+If $Ax=\theta x$, then $A(Px)=P(Ax)=\theta Px$. For a simple eigenvalue, Px lies on the same line. A permutation preserves length, so a real unit vector can only acquire a sign.
+
+## Try it yourself
+
+An arc is an ordered adjacent pair. Compare the orbits of arcs on a square and a path. Explain what transitivity would imply for absolute eigenvector entries.
+
+<Quiz lesson="radius" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="spectra/radius" client:load />

@@ -1,0 +1,29 @@
+---
+title: Matrix multiplication and determinants
+description: Matrix multiplication and determinants with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+
+**24 Dec** · M208 pp. 56–58 and MST209 pp. 36–42
+
+Multiply a row by a column by adding products of matching entries. A matrix with two rows and two columns maps a pair of coordinates to another pair.
+
+## Worked example
+
+For $M=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, multiplying by $(3,1)^T$ gives $(7,5)^T$. The first entry is $2(3)+1(1)$.
+
+
+
+## Reasoning
+
+The determinant is $2(2)-1(1)=3$. Since it is nonzero the matrix is invertible. Swap the two rows and the determinant changes sign.
+
+## Try it yourself
+
+Compute the square of M by hand. Check the top right entry using a row and a column.
+
+<Quiz lesson="matrix" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="linear/matrix" client:load />

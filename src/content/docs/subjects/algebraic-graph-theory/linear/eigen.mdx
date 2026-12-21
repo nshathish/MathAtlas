@@ -1,0 +1,29 @@
+---
+title: Eigenvalues and eigenvectors
+description: Eigenvalues and eigenvectors with a worked example and independent practice.
+---
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+
+**28 Dec** · §8.4
+
+An eigenvector is a nonzero input whose output is a scalar multiple of itself. The scalar may be zero.
+
+## Worked example
+
+The matrix that swaps coordinates sends $(1,1)$ to itself and $(1,-1)$ to its negative. Its eigenvalues are 1 and −1.
+
+
+
+## Reasoning
+
+The equation $Ax=\lambda x$ becomes $(A-\lambda I)x=0$. A nonzero solution exists precisely when this square matrix is singular.
+
+## Try it yourself
+
+Draw both directions and reflect them in the line y = x. Explain the sign of each eigenvalue.
+
+<Quiz lesson="eigen" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="linear/eigen" client:load />
