@@ -2,27 +2,73 @@
 title: Complements and symmetry
 description: Complements and symmetry with a worked example and independent practice.
 ---
+import SymmetryExample from '../../../../../components/SymmetryExample.astro';
 import Quiz from '../../../../../components/Quiz.tsx';
 import Progress from '../../../../../components/Progress.tsx';
 
 
 **Reading** · Ch. 1 and selected Ch. 2–3
 
-The complement joins exactly the missing pairs of distinct vertices. An isomorphism is a bijection preserving adjacency in both directions. An automorphism is an isomorphism to the same graph.
+## Worked example 1 — Find the complement of a square
 
-## Worked example
+Draw the square $G$ with vertices A, B, C and D in clockwise order. **Which edges belong to its complement $\overline{G}$?**
 
-For the square ABCDA the missing edges are AC and BD. Its complement consists of two disjoint edges.
+Keep the same vertices. For each pair of distinct vertices, reverse the answer to “Are they joined?” Every missing edge becomes an edge, and every existing edge disappears.
 
+<SymmetryExample />
 
+### Step 1 — List every possible pair
 
-## Reasoning
+Start at A. It can join B, C or D. Move to B. We already counted BA as AB, so only BC and BD are new. That leaves CD. We have six possible edges.
 
-Each vertex has $n-1$ possible neighbours. Subtract its original degree to get its complementary degree. Therefore a regular graph has a regular complement.
+### Step 2 — Check each pair against the square
+
+| Pair | In the square? | In the complement? |
+| --- | --- | --- |
+| AB | Yes | No |
+| AC | No | **Yes** |
+| AD | Yes | No |
+| BC | Yes | No |
+| BD | No | **Yes** |
+| CD | Yes | No |
+
+### Step 3 — Keep only the missing edges
+
+The middle drawing shows all six pairs together. Remove the four blue sides. Only **AC and BD** remain.
+
+The diagonals cross on the page, but there is no vertex at the crossing. AC and BD share no endpoint, so the complement consists of **two disjoint edges**.
+
+### Check the answer using degrees
+
+In the square, A has three possible neighbours. It already touches B and D, leaving only C. Its degree in the complement is therefore $3-2=1$.
+
+The same count works at every vertex. For a simple graph with $n$ vertices, each vertex $v$ has $n-1$ possible neighbours, so
+
+$$
+\deg_{\overline{G}}(v)=(n-1)-\deg_G(v).
+$$
+
+Here each vertex has degree $4-1-2=1$. The degree sum is four, confirming that the complement has $4/2=2$ edges. More generally, the complement of a $k$-regular graph is $(n-1-k)$-regular.
+
+## Worked example 2 — Check a symmetry of a path
+
+An **isomorphism** pairs up the vertices of two graphs one-to-one so that two vertices are adjacent exactly when their partners are adjacent. An **automorphism** is an isomorphism from a graph to itself. This is what we mean by a graph symmetry.
+
+**Does reversing the path A–B–C–D preserve its edges?**
+
+<SymmetryExample path />
+
+1. **Read off the swaps.** A swaps with D and B swaps with C. In cycle notation this is $(A\,D)(B\,C)$.
+2. **Follow each edge.** AB becomes DC, BC becomes CB, and CD becomes BA.
+3. **Compare the edge sets.** The graph is undirected, so DC is CD, CB is BC, and BA is AB. We recover exactly the original three edges. The reflection is an automorphism.
+
+A symmetry sends each neighbour of a vertex to a different neighbour of its image. The reverse mapping pairs them back up. **Degrees must therefore match.** This gives a quick way to rule out an impossible swap before checking every edge.
 
 ## Try it yourself
 
-Draw the line graph of A–B–C–D by making each edge a vertex and joining incident edges. Find a symmetry of the original path.
+Write the four degrees of A–B–C–D in order. Which vertices could be the image of A under a symmetry? Check each candidate using the identity or the reflection above.
+
+For an extra challenge, draw the **line graph** of the path. Make one vertex for each of AB, BC and CD. Join two new vertices whenever their original edges share an endpoint.
 
 <Quiz lesson="symmetry" client:visible />
 

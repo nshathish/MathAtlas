@@ -1,0 +1,41 @@
+---
+interface Props { path?: boolean }
+const { path = false } = Astro.props;
+const points = path ? [[34,52],[122,52],[210,52],[298,52]] : [[40,40],[170,40],[170,170],[40,170]];
+const sides = [[0,1],[1,2],[2,3],[3,0]];
+const diagonals = [[0,2],[1,3]];
+const panels = path ? [
+  {caption:'Original path', labels:'ABCD', edges:sides.slice(0,3)},
+  {caption:'Reflected path', labels:'DCBA', edges:sides.slice(0,3)}
+] : [
+  {caption:'1 · Original square', labels:'ABCD', edges:sides},
+  {caption:'2 · Missing pairs in green', labels:'ABCD', edges:[...sides,...diagonals]},
+  {caption:'3 · Complement', labels:'ABCD', edges:diagonals}
+];
+---
+<div class="examples not-content" class:list={{path}}>
+  {panels.map(({caption,labels,edges})=>(
+    <figure>
+      <svg viewBox={path?'0 0 332 104':'0 0 210 210'} role="img" aria-label={caption + '. Edges ' + edges.map(([u,v])=>labels[u]+labels[v]).join(', ')}>
+        {edges.map(([u,v],i)=>(
+          <line x1={points[u][0]} y1={points[u][1]} x2={points[v][0]} y2={points[v][1]}
+            stroke={i>=4?'#13854e':'#2563eb'} stroke-width="5"/>
+        ))}
+        {points.map(([x,y],i)=><g>
+          <circle cx={x} cy={y} r="23" fill="#475569"/>
+          <text x={x} y={y} dominant-baseline="central" text-anchor="middle" font-size="24" font-weight="700" fill="white">{labels[i]}</text>
+        </g>)}
+      </svg>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  ))}
+</div>
+<style>
+.examples {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-block:1.5rem}
+.examples.path {grid-template-columns:repeat(2,minmax(0,1fr))}
+figure {margin:0;text-align:center}
+svg {display:block;margin:0 auto .5rem;background:white;width:100%;max-width:210px;border-radius:12px}
+.path svg {max-width:332px}
+figcaption {font-size:.92rem;font-weight:600}
+@media(max-width:650px){.examples,.examples.path{grid-template-columns:1fr}}
+</style>
