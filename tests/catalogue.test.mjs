@@ -36,3 +36,14 @@ test('spectral route covers all six stages with usable quiz answers',()=>{
  assert.ok(options.length>=2);
  }
 });
+
+test('study dates stay off lesson pages and chapter headings', () => {
+  const subject = subjects.find(s => s.id === 'algebraic-graph-theory');
+  const date = /\bthe \d{1,2}(?:st|nd|rd|th)\b|\b\d{1,2}\s+(?:Dec(?:ember)?|Jan(?:uary)?)\b/i;
+  for (const chapter of subject.chapters) assert.doesNotMatch(chapter.title, date);
+  for (const lesson of availableLessons(subject)) {
+    const file = new URL(`subjects/${subject.id}/${lesson.path}.mdx`, docs);
+    const content = readFileSync(file, 'utf8');
+    assert.doesNotMatch(content, date, lesson.path);
+  }
+});
