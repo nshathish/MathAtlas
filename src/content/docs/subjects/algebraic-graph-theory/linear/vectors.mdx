@@ -1,28 +1,99 @@
 ---
 title: Dot products, basis and dimension
-description: Dot products, basis and dimension with a worked example and independent practice.
+description: Dot products, basis and dimension through worked examples, an interactive experiment and proof practice.
 ---
+import LinearLab from '../../../../../components/LinearLab.tsx';
 import Quiz from '../../../../../components/Quiz.tsx';
 import Progress from '../../../../../components/Progress.tsx';
 
+**Reading** · Handbook LA1 and LA3, pp. 40–41 and 48–51
 
-**Reading** · MST209 pp. 36–42
+## What does it mean to have independent directions?
 
-A basis is an independent spanning family. Independence means the only linear combination equal to zero uses all zero coefficients.
+A real vector is an ordered list of numbers. On a graph it can assign one value to each vertex. A **scalar** is a single number. Scaling multiplies every coordinate by that number, and adding vectors adds matching coordinates.
 
-## Worked example
+A real **vector space** lets you add vectors and scale them while obeying the usual arithmetic laws. A **subspace** of $\mathbb R^n$ contains zero and stays closed under addition and scaling. For example, triples satisfying $x_1+x_2+x_3=0$ form a subspace. Replacing the right side by 1 excludes zero, so that set cannot be a subspace.
 
-The vectors $(1,1)$ and $(1,-1)$ have dot product zero. They are orthogonal and form a basis of the plane.
+We want to describe every allowed vector using as few building blocks as possible. We also want to recover the coefficients without ambiguity.
 
+## Worked example 1 — Measuring alignment
 
+The dot product multiplies corresponding coordinates and adds them. The length, or norm, is the square root of the dot product with yourself.
 
-## Reasoning
+$$
+u^Tv=\sum_i u_iv_i,\qquad \|u\|=\sqrt{u^Tu}.
+$$
 
-Take a zero combination of nonzero mutually orthogonal vectors. Dot with one vector. Every other term disappears, leaving its coefficient times its squared length. The coefficient must vanish. Repeat for each vector.
+For nonzero vectors, $u^Tv=\|u\|\|v\|\cos\theta$, where $\theta$ is the angle between them. A positive value means an acute angle or the same direction. A negative value means an obtuse angle or opposite directions. Zero means perpendicular, also called **orthogonal**.
 
-## Try it yourself
+Take $u=(2,1)^T$ and $v=(1,-2)^T$.
 
-If a graph joins vectors with nonzero dot product, explain why an independent set of nonzero vectors in three dimensions has size at most three.
+1. Compute $u^Tv=2(1)+1(-2)=0$.
+2. Compute $\|u\|=\sqrt{4+1}=\sqrt5$. The same calculation gives $\|v\|=\sqrt5$.
+3. Divide each vector by its length. They now have unit length and are still perpendicular. Such a pair is **orthonormal**.
+
+The zero vector has dot product zero with every vector. It has no direction and cannot be normalised.
+
+<LinearLab topic="vectors" client:visible />
+
+## Worked example 2 — Span, independence and basis
+
+A **linear combination** of p and q is $ap+bq$. The **span** is the set of all outputs as the coefficients vary. The pair is **linearly independent** if $ap+bq=0$ forces $a=b=0$. A **basis** is an independent family that spans the desired space. Its size is the **dimension**.
+
+Consider $p=(1,1)^T$ and $q=(1,-1)^T$. Can we build $(5,1)^T$?
+
+$$
+ap+bq=\begin{pmatrix}a+b\\a-b\end{pmatrix}
+=\begin{pmatrix}5\\1\end{pmatrix}.
+$$
+
+Add the two equations to get $2a=6$, so $a=3$. Subtract them to get $2b=4$, so $b=2$. Check that $(3,3)^T+(2,-2)^T=(5,1)^T$.
+
+**Why does one example extend to the whole plane?** Replace 5 and 1 by arbitrary x and y. The same calculation gives $a=(x+y)/2$ and $b=(x-y)/2$. A solution always exists, proving spanning. For a zero target both coefficients must vanish, proving independence. The plane has dimension two.
+
+Adding $r=(2,0)^T$ gives no new direction because $r=p+q$. The relation $p+q-r=0$ has nonzero coefficients, so the enlarged family is dependent.
+
+## Worked example 3 — Projection and Gram–Schmidt
+
+Suppose $w=(3,1)^T$ and we want to remove the part parallel to p. Write the remainder as $w-cp$. To make it perpendicular to p, require
+
+$$
+0=p^T(w-cp)=p^Tw-cp^Tp.
+$$
+
+Solving gives $c=p^Tw/(p^Tp)=4/2=2$. The projection is $2p=(2,2)^T$. The remainder is $(1,-1)^T$. Check its dot product with p.
+
+This is the first step of **Gram–Schmidt**. Keep the first direction, subtract projections onto the directions already kept, then normalise the nonzero remainders. A zero remainder means the new vector was already in the span.
+
+## Proof — Why orthogonal nonzero vectors are independent
+
+Suppose $v_1,\ldots,v_k$ are pairwise orthogonal and nonzero. Assume $\sum_i a_iv_i=0$. Choose any index j and dot both sides with $v_j$.
+
+$$
+0=\sum_i a_i v_j^Tv_i=a_j\|v_j\|^2.
+$$
+
+All terms with $i\ne j$ vanish by orthogonality. Since $v_j$ is nonzero, its squared length is positive. Thus $a_j=0$. The index was arbitrary, so every coefficient vanishes.
+
+**Graph application.** Make nonzero vectors in $\mathbb R^m$ into vertices. Join two when their dot product is nonzero. An independent vertex set has no edges between its members. Its vectors are therefore pairwise orthogonal. By the proof they are linearly independent, so at most m fit. Notice the two different meanings of independent in this argument.
+
+## Independent practice
+
+<details>
+<summary>Find a basis for triples whose coordinates sum to zero.</summary>
+
+Set the first two entries to s and t. The third must be $-s-t$. Thus every vector equals $s(1,0,-1)^T+t(0,1,-1)^T$. The first two coordinates force both coefficients to vanish for the zero vector. These two vectors form a basis, so the dimension is two.
+
+</details>
+
+<details>
+<summary>Why must the graph application exclude the zero vector?</summary>
+
+Zero could join an independent set of m mutually perpendicular nonzero vectors without adding an edge. The resulting set of size $m+1$ would be linearly dependent. The proof fails at division by the squared length.
+
+</details>
+
+## Knowledge check
 
 <Quiz lesson="vectors" client:visible />
 

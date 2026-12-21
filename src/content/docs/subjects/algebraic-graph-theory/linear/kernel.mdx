@@ -1,28 +1,116 @@
 ---
 title: Rank and the null space
-description: Rank and the null space with a worked example and independent practice.
+description: Rank and the null space through worked examples, an interactive experiment and proof practice.
 ---
+import LinearLab from '../../../../../components/LinearLab.tsx';
 import Quiz from '../../../../../components/Quiz.tsx';
 import Progress from '../../../../../components/Progress.tsx';
 
+**Reading** · Handbook LA2, pp. 43–46 and LA4, pp. 52–55
 
-**Reading** · Linear algebra revision
+## What information survives multiplication?
 
-The null space of a matrix contains all inputs that map to zero. Rank counts independent columns.
+Consider the path A–B–C with input $(a,b,c)^T$. Each endpoint receives b and the centre receives $a+c$. The output is $(b,a+c,b)^T$. We can read off b and the sum of the endpoints. Can we reconstruct a and c separately?
 
-## Worked example
+This question has two parts. **Rank** counts the independent directions an output can take. **Nullity** counts independent ways to change the input without changing the output.
 
-For rows $(1,2)$ and $(2,4)$ the second equation repeats the first after scaling. Solving $x+2y=0$ gives $(x,y)=t(-2,1)$.
+### Translate the vocabulary
 
+For a real $m\times n$ matrix A, multiplication is a linear map from $\mathbb R^n$ to $\mathbb R^m$. Linearity means $A(sx+ty)=sAx+tAy$.
 
+| Object | Definition | Where it lives |
+| --- | --- | --- |
+| Image or column space | All possible outputs $Ax$ | $\mathbb R^m$ |
+| Kernel or null space | All inputs satisfying $Ax=0$ | $\mathbb R^n$ |
+| Rank | Dimension of the image | A number |
+| Nullity | Dimension of the kernel | A number |
 
-## Reasoning
+The name column space comes from $Ax=x_1A_1+\cdots+x_nA_n$, where $A_j$ denotes column j. Vary the input and you obtain every linear combination of the columns.
 
-There is one independent constraint and one free variable. Rank plus nullity equals the number of columns, here two.
+## Worked example 1 — Solve a homogeneous system
 
-## Try it yourself
+A system is **homogeneous** when the right side is zero. Start with
 
-Replace the bottom right entry by five. Eliminate x and find the new null space.
+$$
+B=\begin{pmatrix}1&2&3\\2&4&6\\1&1&2\end{pmatrix}.
+$$
+
+**Step 1. Remove repeated information.** Subtract twice row one from row two and subtract row one from row three. Replacing one equation by itself plus a multiple of another is reversible, so the solutions stay the same.
+
+$$
+\begin{pmatrix}1&2&3\\0&0&0\\0&-1&-1\end{pmatrix}.
+$$
+
+**Step 2. Expose the pivots.** Swap the last two rows and multiply the new second row by $-1$. Then subtract twice the second row from the first.
+
+$$
+\begin{pmatrix}1&2&3\\0&1&1\\0&0&0\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&0&1\\0&1&1\\0&0&0\end{pmatrix}.
+$$
+
+A **pivot** is the leading nonzero entry of a nonzero row in echelon form. Here the pivot columns are 1 and 2. Column 3 has no pivot, so its variable is free.
+
+**Step 3. Parameterise.** The remaining equations say $x+z=0$ and $y+z=0$. Put $z=t$. Then
+
+$$
+(x,y,z)^T=t(-1,-1,1)^T.
+$$
+
+There are infinitely many solutions but only one independent direction. The nullity is one. The rank is two.
+
+**Step 4. Check against the original matrix.** The relation $-B_1-B_2+B_3=0$ says the third original column is the sum of the first two. Take columns one and two of the **original** matrix as an image basis. Row reduction identifies their positions but can change the column space itself.
+
+## Worked example 2 — Recovering inputs on a path
+
+Suppose the desired output is $(3,7,3)^T$. The equations are $b=3$, $a+c=7$ and $b=3$ again. Let $a=t$. Every solution has the form
+
+$$
+\begin{pmatrix}t\\3\\7-t\end{pmatrix}
+=\begin{pmatrix}0\\3\\7\end{pmatrix}
++t\begin{pmatrix}1\\0\\-1\end{pmatrix}.
+$$
+
+The first vector is one particular solution. The second spans the kernel. Raising one endpoint and lowering the other equally changes nothing at the centre.
+
+<LinearLab topic="kernel" client:visible />
+
+**What if the requested output is $(3,7,4)^T$?** It would require both $b=3$ and $b=4$. No input works. In an augmented matrix this contradiction appears as a row of zeros followed by a nonzero right-hand side.
+
+In general, if $Ax_0=y$, every other solution satisfies $A(x-x_0)=0$. Conversely, adding any kernel vector to $x_0$ preserves y. This explains why a consistent system has a unique answer precisely when the kernel is trivial.
+
+## Proof — Rank plus nullity equals the number of columns
+
+Let the kernel have a basis $u_1,\ldots,u_k$. Extend it to a basis of the input space by adding $v_1,\ldots,v_{n-k}$. We claim that the images of the added vectors form an image basis.
+
+1. **Spanning.** Express any input in this basis and apply A. The u terms disappear, leaving a combination of the $Av_i$.
+2. **Independence.** If $\sum_i c_iAv_i=0$, then $\sum_i c_iv_i$ lies in the kernel. It can therefore also be written using only the u vectors. Uniqueness of coordinates in the full basis forces every $c_i=0$.
+
+There are $n-k$ independent output directions. Hence
+
+$$
+\operatorname{rank}A+\dim\ker A=n.
+$$
+
+The path has three input coordinates and one lost direction. Its rank is two. For a square matrix, a nontrivial kernel also means determinant zero and no inverse.
+
+## Independent practice
+
+<details>
+<summary>A matrix has four rows, six columns and rank three. Can its kernel be trivial?</summary>
+
+No. The input has six coordinates, so nullity is $6-3=3$. The number of rows tells us the dimension of the output space before restricting to attainable outputs.
+
+</details>
+
+<details>
+<summary>Change the bottom right entry of the matrix with rows (1,2) and (2,4) to 5. What changes?</summary>
+
+Originally subtracting twice the first row gives a zero row, leaving one free variable. With 5 the new row becomes $(0,1)$. There are two pivots. The rank rises from one to two and nullity drops from one to zero.
+
+</details>
+
+## Knowledge check
 
 <Quiz lesson="kernel" client:visible />
 

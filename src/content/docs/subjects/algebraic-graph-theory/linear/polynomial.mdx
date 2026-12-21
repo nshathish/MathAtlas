@@ -1,28 +1,104 @@
 ---
 title: Characteristic polynomials and eigenspaces
-description: Characteristic polynomials and eigenspaces with a worked example and independent practice.
+description: Characteristic polynomials and eigenspaces through worked examples, an interactive experiment and proof practice.
 ---
+import LinearLab from '../../../../../components/LinearLab.tsx';
 import Quiz from '../../../../../components/Quiz.tsx';
 import Progress from '../../../../../components/Progress.tsx';
 
+**Reading** · Handbook LA5, pp. 56–57 and Godsil and Royle, Sections 8.4–8.5
 
-**Reading** · Sections 8.4–8.5
+## How do we find every eigenvector?
 
-The characteristic polynomial is $\det(tI-A)$. Its roots are eigenvalues. Each eigenspace is a null space and includes zero.
+The previous lesson used symmetry to guess the shape of a solution. Here is a method that also works when no symmetry is obvious.
 
-## Worked example
+For a square matrix A of order n, the **characteristic polynomial** is
 
-For a matrix with diagonal entries two and both off-diagonal entries one, the polynomial is $(t-2)^2-1=(t-3)(t-1)$.
+$$
+\phi_A(t)=\det(tI-A).
+$$
 
+Using $tI-A$ makes the leading coefficient one. Some books use $A-tI$ instead. Each of the n rows changes sign, so the polynomials differ by $(-1)^n$ and have the same roots.
 
+**Keep the two jobs separate.** Solving $\phi_A(t)=0$ finds numbers. For each number $\lambda$, solving $(A-\lambda I)x=0$ finds a subspace called the **eigenspace** $E_\lambda$. It includes zero because it is a kernel. Its nonzero members are the eigenvectors for that value.
 
-## Reasoning
+## Worked example 1 — From a matrix to both eigenspaces
 
-At eigenvalue three, the first equation gives $x=y$. The second gives the same constraint. Thus the eigenspace is the line spanned by $(1,1)$.
+Use the same matrix as in the inverse example.
 
-## Try it yourself
+$$
+M=\begin{pmatrix}2&1\\1&2\end{pmatrix},
+\qquad tI-M=\begin{pmatrix}t-2&-1\\-1&t-2\end{pmatrix}.
+$$
 
-Find the eigenspace for eigenvalue one and check orthogonality.
+**Step 1. Expand.** Multiply the diagonal entries, then subtract the product of the off-diagonal entries.
+
+$$
+\phi_M(t)=(t-2)^2-1=t^2-4t+3=(t-3)(t-1).
+$$
+
+**Step 2. Solve for 3.** The rows of $M-3I$ are $(-1,1)$ and $(1,-1)$. Both give $x=y$. Put $x=s$ and obtain all vectors $s(1,1)^T$.
+
+**Step 3. Solve for 1.** Both rows of $M-I$ are $(1,1)$. Thus $y=-x$, and the general answer is $s(1,-1)^T$.
+
+**Step 4. Check.** Multiplying M by the two chosen directions gives $(3,3)^T$ and $(1,-1)^T$. Their dot product is zero, as expected for distinct eigenvalues of a real symmetric matrix.
+
+<LinearLab topic="polynomial" client:visible />
+
+## Worked example 2 — A three-by-three graph calculation
+
+For the path A–B–C, the first row of $tI-A$ is $(t,-1,0)$. Expand along it using the signs $+,-,+$.
+
+$$
+\begin{aligned}
+\phi_A(t)&=\begin{vmatrix}t&-1&0\\-1&t&-1\\0&-1&t\end{vmatrix}\\
+&=t(t^2-1)-(-1)(-t)\\
+&=t^3-2t=t(t^2-2).
+\end{aligned}
+$$
+
+The second minor is $(-1)t-(-1)0=-t$. This is where an easy sign error occurs. The roots $0,\sqrt2,-\sqrt2$ reproduce the direct calculation. The spectrum is the list of eigenvalues **including repetitions**.
+
+### Two quick checks
+
+The **trace** is the sum of the diagonal entries. For a real symmetric matrix it equals the sum of the eigenvalues, counting multiplicity. The determinant equals their product. You will see why in the next lesson.
+
+Here the trace is zero and the two nonzero roots cancel. The determinant vanishes because the first and last rows coincide, agreeing with the zero root. These checks catch mistakes, although they cannot certify every coefficient.
+
+## Worked example 3 — When a root repeats
+
+**Algebraic multiplicity** counts how many times a factor occurs. **Geometric multiplicity** counts the independent directions in its eigenspace. The second number is $n-\operatorname{rank}(A-\lambda I)$ by rank–nullity.
+
+Take the triangle. Every vertex sees the other two. Let J be the three-by-three all-ones matrix. Its adjacency matrix is $A=J-I$.
+
+1. The constant vector has eigenvalue 2 because the graph is 2-regular.
+2. Multiplication by J puts the coordinate sum in every position. If $x+y+z=0$, then $Jv=0$ and $Av=-v$ for $v=(x,y,z)^T$.
+3. Write $z=-x-y$. The two vectors $(1,0,-1)^T$ and $(0,1,-1)^T$ span this plane and are independent. The geometric multiplicity of $-1$ is two.
+4. Expanding the determinant with diagonal t and off-diagonal entries $-1$ gives $t(t^2-1)-2(t+1)=(t-2)(t+1)^2$. The algebraic multiplicity is also two.
+
+Thus the triangle has **two distinct eigenvalues** but three eigenvalues counted with multiplicity. Its two displayed basis vectors for $-1$ have dot product 1. Vectors sharing an eigenvalue need not be perpendicular.
+
+### Why symmetry matters
+
+Consider $B=\begin{pmatrix}2&1\\0&2\end{pmatrix}$. Its polynomial is $(t-2)^2$. But $(B-2I)x=0$ forces the second coordinate to vanish. That leaves just one free coordinate. There is no basis of two eigenvectors, so B is not diagonalisable. A real symmetric matrix never has this deficiency.
+
+## Independent practice
+
+<details>
+<summary>Compare B with twice the identity of order two. Do their polynomials distinguish them?</summary>
+
+Both polynomials equal $(t-2)^2$. For $2I$ the shifted matrix is zero, so every vector belongs to the eigenspace and its dimension is two. The characteristic polynomial alone does not specify the eigenspaces.
+
+</details>
+
+<details>
+<summary>A graph on three vertices has eigenvalues 2, −1, −1. Recover its edge count.</summary>
+
+The diagonal of $A^2$ counts walks out and back, giving the degrees. Each edge contributes twice. The eigenvalues of the square are 4, 1 and 1, so $2|E|=\operatorname{tr}(A^2)=6$. There are three edges.
+
+</details>
+
+## Knowledge check
 
 <Quiz lesson="polynomial" client:visible />
 

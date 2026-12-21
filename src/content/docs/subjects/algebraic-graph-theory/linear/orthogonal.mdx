@@ -1,28 +1,149 @@
 ---
 title: Orthogonal diagonalisation
-description: Orthogonal diagonalisation with a worked example and independent practice.
+description: Orthogonal diagonalisation through worked examples, an interactive experiment and proof practice.
 ---
+import LinearLab from '../../../../../components/LinearLab.tsx';
 import Quiz from '../../../../../components/Quiz.tsx';
 import Progress from '../../../../../components/Progress.tsx';
 
+**Reading** · Handbook LA5, pp. 56–58 and Godsil and Royle, Sections 8.4–8.5 and 8.12
 
-**Reading** · Sections 8.4–8.5
+## Why change coordinates?
 
-Every real symmetric matrix has an orthonormal basis of eigenvectors. Put the unit vectors into the columns of Q.
+The matrix $M=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ mixes the two entries of a vector. In the directions $(1,1)^T$ and $(1,-1)^T$ something simpler happens. The first component triples and the second stays fixed. Diagonalisation turns repeated matrix multiplication into independent scalar multiplications.
 
-## Worked example
+A square matrix is **diagonalisable** when it has a basis of eigenvectors. Put the basis vectors in the columns of P and their matching eigenvalues on the diagonal of D. Column by column, $AP=PD$. Multiplying on the right by $P^{-1}$ gives $A=PDP^{-1}$.
 
-Normalise $(1,1)$ and $(1,-1)$ by dividing each by $\sqrt{2}$. Their dot product remains zero.
+For an **orthogonal** matrix Q the columns are orthonormal. Entry ij of $Q^TQ$ is the dot product of columns i and j, so $Q^TQ=I$ and $Q^{-1}=Q^T$. This also shows that changing to these coordinates preserves lengths.
 
+## Proof — Why distinct eigenvalues give perpendicular directions
 
+Let A be real symmetric. Suppose $Au=\lambda u$ and $Av=\mu v$. Evaluate the number $u^TAv$ in two ways.
 
-## Reasoning
+$$
+\begin{aligned}
+u^T(Av)&=\mu u^Tv,\\
+(Au)^Tv&=\lambda u^Tv.
+\end{aligned}
+$$
 
-Column by column, $AQ=QD$ for the diagonal matrix of eigenvalues. Since $Q^TQ=I$, right multiplication by the inverse gives $A=QDQ^T$.
+These are equal because $(Au)^Tv=u^TA^Tv=u^TAv$. Subtract to obtain $(\lambda-\mu)u^Tv=0$. If the eigenvalues differ then $u^Tv=0$.
 
-## Try it yourself
+When the eigenvalues coincide this argument only says $0=0$. Use Gram–Schmidt **inside** that eigenspace. Every linear combination stays in the same eigenspace.
 
-Use the previous example to calculate the eigenvalues of the fifth power without multiplying five matrices.
+### The real spectral theorem
+
+Every real symmetric matrix has an orthonormal eigenbasis. Here is why the preceding orthogonality argument can be extended to a full basis.
+
+1. The continuous function $x^TAx$ attains a maximum at a unit vector u on the compact unit sphere.
+2. Take a unit w perpendicular to u. The curve $x(t)=u\cos t+w\sin t$ stays on the sphere. At the maximum its quadratic form has derivative zero. Expanding and differentiating at zero gives $2w^TAu=0$.
+3. Thus Au has no component perpendicular to u. It is a multiple of u, so u is an eigenvector.
+4. If v is perpendicular to u, then $u^TAv=(Au)^Tv=0$. The perpendicular subspace is preserved by A. Its restriction is symmetric in orthonormal coordinates. Repeat in one fewer dimension until only a line remains.
+
+This proves the result by induction. It applies to adjacency matrices of undirected simple graphs because those matrices are real and symmetric.
+
+## Worked example 1 — Build Q and D by hand
+
+For M the eigenvectors $(1,1)^T$ and $(1,-1)^T$ each have length $\sqrt2$. Divide by that length, then place the eigenvalues in matching order.
+
+$$
+Q=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+\qquad D=\begin{pmatrix}3&0\\0&1\end{pmatrix}.
+$$
+
+**Verify the factorisation.** The product QD scales the columns, so
+
+$$
+QDQ^T=\frac12
+\begin{pmatrix}3&1\\3&-1\end{pmatrix}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+$$
+
+**Check the order.** Swapping the columns of Q is allowed only if you swap the corresponding entries of D too. Leaving the vectors unnormalised gives a valid P but replacing its inverse with its transpose would double the answer here.
+
+## Worked example 2 — Apply a large power
+
+For two factors, $M^2=QD(Q^TQ)DQ^T=QD^2Q^T$. The inner pairs cancel at every multiplication. For a positive integer r,
+
+$$
+M^r=\frac12\begin{pmatrix}
+3^r+1&3^r-1\\3^r-1&3^r+1
+\end{pmatrix}.
+$$
+
+Find $M^4(3,1)^T$ using three operations.
+
+1. **Change coordinates.** Multiply by $Q^T$ to get $(4,2)^T/\sqrt2$.
+2. **Scale.** Multiply by $D^4$. The first entry gains a factor of 81, giving $(324,2)^T/\sqrt2$.
+3. **Change back.** Multiply by Q to get $((324+2)/2,(324-2)/2)^T=(163,161)^T$.
+
+<LinearLab topic="orthogonal" client:visible />
+
+### Why the trace and determinant checks work
+
+The trace identity $\operatorname{tr}(BC)=\operatorname{tr}(CB)$ follows by summing $b_{ij}c_{ji}$ over both indices. Thus $\operatorname{tr}(QDQ^T)=\operatorname{tr}(DQ^TQ)=\operatorname{tr}(D)$. Multiplicativity of determinants gives $\det(QDQ^T)=\det(D)$ because $\det(Q)\det(Q^T)=1$. The diagonal of D lists precisely the eigenvalues with multiplicity.
+
+## Worked example 3 — Count graph walks without multiplying A six times
+
+Return to A–B–C. Normalising the three eigenvectors found earlier gives
+
+$$
+q_+=\frac12(1,\sqrt2,1)^T,\quad
+q_0=\frac1{\sqrt2}(1,0,-1)^T,\quad
+q_-=\frac12(1,-\sqrt2,1)^T.
+$$
+
+The matrix $q_iq_i^T$ projects an input onto direction $q_i$. Writing $A^r=QD^rQ^T$ as a sum of these projections gives the **spectral decomposition** for $r\ge1$.
+
+$$
+A^r=\sum_i\lambda_i^r q_iq_i^T.
+$$
+
+How many six-step walks start at A and end at C? Use just the first and third coordinates of each vector. The zero eigenvalue contributes nothing. For each other vector the product of these two coordinates is $1/4$.
+
+$$
+(A^6)_{13}=\frac{(\sqrt2)^6}{4}
++\frac{(-\sqrt2)^6}{4}=2+2=4.
+$$
+
+**Independent check.** At steps one, three and five you must be at B. At steps two and four you can choose either endpoint. Step six is fixed at C. There are $2\times2=4$ choices. For odd lengths the spectral terms cancel, just as the graph forces.
+
+## Computational check
+
+Try the prediction on paper first. With NumPy installed, run the following code to verify the factorisation, orthogonality and walk count.
+
+~~~python
+import numpy as np
+
+A = np.array([[0., 1., 0.], [1., 0., 1.], [0., 1., 0.]])
+values, Q = np.linalg.eigh(A)
+assert np.allclose(Q.T @ Q, np.eye(3))
+assert np.allclose(Q @ np.diag(values) @ Q.T, A)
+six = Q @ np.diag(values**6) @ Q.T
+assert np.allclose(six, np.linalg.matrix_power(A, 6))
+print(round(six[0, 2]))  # 4
+~~~
+
+The columns of Q match the returned eigenvalue order. A column may have the opposite sign from your hand calculation. This has no effect on its projection. Use a tolerance because floating-point calculations may produce tiny values in place of zero.
+
+## Independent practice
+
+<details>
+<summary>Can you use the two triangle eigenvectors (1,0,−1) and (0,1,−1) as orthogonal columns after scaling?</summary>
+
+No. Their dot product is 1. Subtract half the first vector from the second, giving $(-1/2,1,-1/2)^T$. Rescale this to $(-1,2,-1)^T/\sqrt6$ and the first to $(1,0,-1)^T/\sqrt2$. Add $(1,1,1)^T/\sqrt3$ for eigenvalue 2. The matching diagonal is $(-1,-1,2)$.
+
+</details>
+
+<details>
+<summary>Use the path spectrum to count four-step closed walks starting at B.</summary>
+
+Entry BB uses the squared middle coordinates. Each nonzero direction contributes $4(1/2)=2$, so the total is four. The walk can choose either endpoint independently on steps one and three.
+
+</details>
+
+## Knowledge check
 
 <Quiz lesson="orthogonal" client:visible />
 
