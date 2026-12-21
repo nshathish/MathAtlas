@@ -60,19 +60,49 @@ export default function Study() {
           <strong>Path complete. Revisit any lesson below.</strong>
         )}
       </section>
-      <h2>Study plan</h2>
-      {subject.chapters.map((c, i) => (
-        <details key={c.id} open={c.lessons.some((l) => l.path === next?.path)}>
-          <summary>
-            {String(i + 1).padStart(2, '0')}　{c.title}
-          </summary>
-          {c.lessons.map((l) => (
-            <a key={l.path} href={base + l.path + '/'}>
-              {done.includes(l.path!) ? '✓' : '○'}　{l.title}
-            </a>
-          ))}
-        </details>
-      ))}
+      <section className="plan not-content" aria-label="Study plan">
+        <h2>Study plan</h2>
+        {subject.chapters.map((c, i) => {
+          const [title, date] = c.title.split(' · ');
+          return (
+            <details
+              key={c.id}
+              open={c.lessons.some((l) => l.path === next?.path)}
+            >
+              <summary>
+                <span className="unit">{String(i + 1).padStart(2, '0')}</span>
+                <strong>{title}</strong>
+                <small>{date}</small>
+              </summary>
+              {c.lessons.map((l) => {
+                const complete = Boolean(l.path && done.includes(l.path));
+                return (
+                  <a
+                    key={l.path}
+                    href={base + l.path + '/'}
+                    aria-current={l.path === next?.path ? 'step' : undefined}
+                  >
+                    <span
+                      className="mark"
+                      data-complete={complete}
+                      aria-hidden="true"
+                    >
+                      {complete ? '✓' : ''}
+                    </span>
+                    <span>
+                      {l.title}
+                      {complete && (
+                        <span className="sr-only"> (completed)</span>
+                      )}
+                    </span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                );
+              })}
+            </details>
+          );
+        })}
+      </section>
       <h2>Research diary</h2>
       <ul>
         {goals.map((g) => (
