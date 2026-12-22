@@ -1,28 +1,109 @@
 ---
 title: Matrix multiplication and determinants
-description: Matrix multiplication and determinants with a worked example and independent practice.
+description: Matrix multiplication and determinants through worked examples, an interactive experiment and proof practice.
 ---
+import LinearLab from '../../../../../components/LinearLab.tsx';
 import Quiz from '../../../../../components/Quiz.tsx';
 import Progress from '../../../../../components/Progress.tsx';
 
+**Reading** · Handbook LA2, pp. 43–47 and Unit 9, pp. 36–40
 
-**Reading** · M208 pp. 56–58 and MST209 pp. 36–42
+## What does a matrix do?
 
-Multiply a row by a column by adding products of matching entries. A matrix with two rows and two columns maps a pair of coordinates to another pair.
+Imagine a path with three vertices. Each vertex holds a number. In one simultaneous step, replace each number by the sum of the **old** numbers at its neighbours. If the end vertices start with 2 and 5, the middle vertex receives 7.
 
-## Worked example
+A matrix records the rule. A **vector** records the inputs in a fixed order. We will learn how to apply the rule twice, how to reverse a rule when possible and how to tell when information has been lost.
 
-For $M=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, multiplying by $(3,1)^T$ gives $(7,5)^T$. The first entry is $2(3)+1(1)$.
+### Read the notation
 
+A matrix with $m$ rows and $n$ columns has size $m\times n$. The first index in $a_{ij}$ selects the row, the second selects the column. A column vector has one column. Writing $(2,3,5)^T$ turns a row into a column. The superscript $T$ means **transpose**, so rows and columns exchange roles.
 
+For the path A–B–C, use that order for both rows and columns. Put a 1 where two vertices are joined and a 0 elsewhere. This is the **adjacency matrix**. No vertex is joined to itself, so the diagonal is zero. The graph is undirected, so the matrix is symmetric, meaning $A^T=A$.
 
-## Reasoning
+$$
+A=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix},
+\qquad x=\begin{pmatrix}2\\3\\5\end{pmatrix}.
+$$
 
-The determinant is $2(2)-1(1)=3$. Since it is nonzero the matrix is invertible. Swap the two rows and the determinant changes sign.
+## Worked example 1 — One update
 
-## Try it yourself
+Multiply each row by the column, matching entries in order, then add the products.
 
-Compute the square of M by hand. Check the top right entry using a row and a column.
+| Output | Calculation | Result |
+| --- | --- | --- |
+| A | $0(2)+1(3)+0(5)$ | 3 |
+| B | $1(2)+0(3)+1(5)$ | 7 |
+| C | $0(2)+1(3)+0(5)$ | 3 |
+
+So $Ax=(3,7,3)^T$. The two endpoints agree because they have the same neighbour. Notice that the output cannot tell us how the original sum 7 was split between the ends.
+
+## Worked example 2 — Two updates
+
+A product $BC$ applies C first, then B. If B has size $m\times n$ and C has size $n\times p$, each row of B has exactly as many entries as a column of C. The result has size $m\times p$.
+
+$$
+(BC)_{ij}=\sum_{k=1}^n b_{ik}c_{kj}.
+$$
+
+For $A^2$, use row A and column C. Their product is $0(0)+1(1)+0(0)=1$. The only two-step walk from A to C goes through B. For entry BB the count is two, via either endpoint.
+
+$$
+A^2=\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}.
+$$
+
+**Check by a second method.** Apply A to $(3,7,3)^T$. You get $(7,6,7)^T$. Multiplying the displayed $A^2$ by the original x gives exactly the same result.
+
+<LinearLab topic="matrix" client:visible />
+
+### Why order matters
+
+Let $B=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $C=\begin{pmatrix}2&0\\0&1\end{pmatrix}$. Starting from $(0,1)^T$, C leaves it alone and B produces $(1,1)^T$. Reverse the order and C doubles the first coordinate after B has changed it, giving $(2,1)^T$. One different output proves $BC\ne CB$.
+
+## Worked example 3 — Can we undo a transformation?
+
+The identity matrix $I$ has ones on its diagonal and zeros elsewhere. An inverse undoes a square matrix M, so $M^{-1}M=MM^{-1}=I$.
+
+For $M=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, the determinant is $ad-bc$. Its absolute value measures the area scale factor. A zero determinant means a square has collapsed into a line or point. The matrix is **singular**.
+
+Take $M=\begin{pmatrix}2&1\\1&2\end{pmatrix}$.
+
+1. Compute $\det M=2(2)-1(1)=3$.
+2. Swap the diagonal entries, negate the other two and divide by 3. This gives $M^{-1}=\frac13\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$.
+3. Multiply the two matrices. Before division the diagonal entries are 3 and the others are zero. This proves the inverse works.
+4. Recover an input from $(7,5)^T$. The first coordinate is $(14-5)/3=3$, the second is $(-7+10)/3=1$.
+
+### Expanding a three-by-three determinant
+
+Choose a row with zeros. For each entry, delete its row and column and take the determinant of the remaining square, called its **minor**. Across the first row the signs are $+,-,+$.
+
+For $H=\begin{pmatrix}1&2&0\\0&3&1\\2&0&4\end{pmatrix}$ the calculation is
+
+$$
+\begin{aligned}
+\det H&=1(3\cdot4-1\cdot0)-2(0\cdot4-1\cdot2)+0\\
+&=12-2(-2)=16.
+\end{aligned}
+$$
+
+For our path, rows one and three coincide. Exchanging those rows leaves A unchanged but negates its determinant. Hence $\det A=-\det A$, forcing zero. This confirms our earlier observation about lost information.
+
+## Independent practice
+
+<details>
+<summary>Compute M squared by hand. Why does squaring individual entries fail?</summary>
+
+The first row gives $2(2)+1(1)=5$ and $2(1)+1(2)=4$. The second gives 4 and 5. Hence $M^2=\begin{pmatrix}5&4\\4&5\end{pmatrix}$. Each output combines two routes through the intermediate coordinates.
+
+</details>
+
+<details>
+<summary>Find two different inputs that the path sends to the same output.</summary>
+
+Try $(2,3,5)^T$ and $(4,3,3)^T$. Both have middle entry 3 and endpoint sum 7. Their difference is sent to zero. We will call the collection of such differences the null space.
+
+</details>
+
+## Knowledge check
 
 <Quiz lesson="matrix" client:visible />
 

@@ -1,28 +1,107 @@
 ---
 title: Eigenvalues and eigenvectors
-description: Eigenvalues and eigenvectors with a worked example and independent practice.
+description: Eigenvalues and eigenvectors through worked examples, an interactive experiment and proof practice.
 ---
+import LinearLab from '../../../../../components/LinearLab.tsx';
 import Quiz from '../../../../../components/Quiz.tsx';
 import Progress from '../../../../../components/Progress.tsx';
 
+**Reading** · Handbook LA5, pp. 56–57 and Godsil and Royle, Sections 8.4–8.5
 
-**Reading** · Section 8.4
+## Which inputs keep their direction?
 
-An eigenvector is a nonzero input whose output is a scalar multiple of itself. The scalar may be zero.
+A matrix usually changes both the length and direction of an input. An **eigenvector** is a nonzero vector x for which the output is a scalar multiple of the input.
 
-## Worked example
+$$
+Ax=\lambda x,\qquad x\ne 0.
+$$
 
-The matrix that swaps coordinates sends $(1,1)$ to itself and $(1,-1)$ to its negative. Its eigenvalues are 1 and −1.
+The number $\lambda$ is its **eigenvalue**. The same multiplier must work in every coordinate. We will first test candidates, then find all eigenvalues of a small graph directly.
 
+| Multiplier | Effect on the vector |
+| --- | --- |
+| $2$ | Twice as long, same direction |
+| $1$ | Unchanged |
+| $-1$ | Same length, reversed direction |
+| $0$ | Sent to the origin |
 
+A zero eigenvalue is allowed. The zero **vector** is excluded because $A0=\lambda 0$ works for every number and identifies no special direction.
 
-## Reasoning
+## Worked example 1 — A reflection
 
-The equation $Ax=\lambda x$ becomes $(A-\lambda I)x=0$. A nonzero solution exists precisely when this square matrix is singular.
+Let $S=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. It swaps coordinates, just as the adjacency matrix of a single edge swaps the values at its ends.
 
-## Try it yourself
+| Input x | Output Sx | Conclusion |
+| --- | --- | --- |
+| $(2,2)^T$ | $(2,2)^T$ | Eigenvalue 1 |
+| $(2,-2)^T$ | $(-2,2)^T$ | Eigenvalue $-1$ |
+| $(1,2)^T$ | $(2,1)^T$ | No common multiplier |
 
-Draw both directions and reflect them in the line y = x. Explain the sign of each eigenvalue.
+For the last row the first coordinate demands $\lambda=2$, while the second demands $\lambda=1/2$. That contradiction rules it out.
+
+<LinearLab topic="eigen" client:visible />
+
+If x works then so does any nonzero multiple $cx$, because $A(cx)=cAx=c\lambda x=\lambda(cx)$. Thus one eigenvector gives an entire line of candidates, excluding the origin.
+
+## Worked example 2 — Find every eigenvalue of a path
+
+Take the path A–B–C with values $a,b,c$. Equating its neighbour sums to $\lambda$ times the original entries gives
+
+$$
+b=\lambda a,\qquad a+c=\lambda b,\qquad b=\lambda c.
+$$
+
+**Step 1. Check zero separately.** If $\lambda=0$, the equations reduce to $b=0$ and $a+c=0$. Choose $a=1$. The vector $(1,0,-1)^T$ works because the endpoint contributions cancel. This is exactly the kernel direction from the previous lesson.
+
+**Step 2. Assume $\lambda\ne0$.** From the two endpoint equations $\lambda a=\lambda c$, so $a=c$. The centre equation becomes $2a=\lambda b$. Substitute $b=\lambda a$ to obtain $2a=\lambda^2a$.
+
+**Step 3. Justify division.** If $a=0$ then $b=\lambda a=0$ and $c=a=0$, which is forbidden. Divide by a. Both roots of $\lambda^2=2$ are possible.
+
+**Step 4. Choose $a=1$ and verify.** For either sign, the neighbour sums are $(\lambda,2,\lambda)^T$, exactly $\lambda(1,\lambda,1)^T$.
+
+| Eigenvalue | One eigenvector | What the middle vertex does |
+| --- | --- | --- |
+| $\sqrt2$ | $(1,\sqrt2,1)^T$ | Keeps its sign |
+| $0$ | $(1,0,-1)^T$ | Receives cancelling values |
+| $-\sqrt2$ | $(1,-\sqrt2,1)^T$ | Reverses sign |
+
+These cases exhaust all possibilities. Dividing by $\lambda$ at the outset would have erased a genuine solution.
+
+## Why a determinant finds eigenvalues
+
+Writing $Ax=\lambda x$ as $(A-\lambda I)x=0$ turns our problem into a null-space question. The identity I makes the dimensions match and shifts only diagonal entries.
+
+A nonzero solution exists exactly when the shifted matrix is singular. Its determinant must vanish. The next lesson turns this into a systematic algorithm.
+
+## Proof — How regularity appears in a matrix
+
+Let $\mathbf1$ be the column of all ones. Entry i of $A\mathbf1$ sums row i, counting the neighbours of vertex i. Thus
+
+$$
+A\mathbf1=k\mathbf1
+\quad\Longleftrightarrow\quad
+\text{every vertex has degree }k.
+$$
+
+For a nonempty regular graph the all-ones vector is therefore an eigenvector. The three-vertex path gives $(1,2,1)^T$ instead, so it fails this test. A square gives $(2,2,2,2)^T$ and passes.
+
+## Independent practice
+
+<details>
+<summary>Is (0,1) an eigenvector of a diagonal matrix with diagonal 3, 5?</summary>
+
+Yes. The output is $(0,5)^T=5(0,1)^T$. Never divide by a zero coordinate. Check that its output coordinate is also zero and use a nonzero entry to find the multiplier.
+
+</details>
+
+<details>
+<summary>If a nonzero vector has eigenvalue −2 for A, what happens after three updates?</summary>
+
+Apply A repeatedly. $A^2x=A(-2x)=4x$ and $A^3x=-8x$. More generally $A^rx=\lambda^rx$ for positive integers r. The converse can fail. For the swap matrix every nonzero vector works for $S^2=I$ but only two lines work for S.
+
+</details>
+
+## Knowledge check
 
 <Quiz lesson="eigen" client:visible />
 
