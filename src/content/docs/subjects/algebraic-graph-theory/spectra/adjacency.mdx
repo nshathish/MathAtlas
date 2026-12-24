@@ -6,23 +6,76 @@ import Quiz from '../../../../../components/Quiz.tsx';
 import Progress from '../../../../../components/Progress.tsx';
 import EdgeLab from '../../../../../components/EdgeLab.tsx';
 
+import SpectrumLab from '../../../../../components/SpectrumLab.tsx';
+
 **Reading** · Sections 8.1–8.3
 
-An adjacency matrix has a row and column for each vertex. Put a one wherever two vertices are adjacent. An incidence matrix instead uses columns for edges.
+Imagine writing a number at each vertex. In one update, replace each number by the sum of its neighbours’ **original** numbers. How could we do all those additions in one calculation?
 
-## Worked example
+## From edges to a matrix
 
-For A–B–C–D the row for B is $(1,0,1,0)$. Multiplication by a vector adds the values at neighbouring vertices.
+Start with the path A–B–C. The white letters identify vertices. The blue numbers are values you can change. We use $M$ for the adjacency matrix here so that the letter A always means the left vertex.
 
-<EdgeLab client:load />
+<SpectrumLab lesson="adjacency" client:load />
 
-## Reasoning
+Read the vertices in the order A, B, C across both rows and columns. Write 1 for an edge and 0 otherwise.
 
-Multiplying by the all-ones vector gives the row sums, hence the degrees. For a regular graph of degree k this gives an eigenvector with eigenvalue k.
+$$
+M=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}.
+$$
+
+Row B is $(1,0,1)$ because B touches both endpoints and has no loop. The edge AB accounts for **two** ones, one in position AB and one in BA. That is why an undirected graph gives a symmetric matrix.
+
+## Worked example — one simultaneous update
+
+Use the first setting. The superscript $T$ turns a row into a column.
+
+$$
+Mx=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}
+\begin{pmatrix}2\\3\\5\end{pmatrix}
+=\begin{pmatrix}3\\2+5\\3\end{pmatrix}.
+$$
+
+B receives 7. Both endpoints receive 3. Select **Same sums**. The endpoint inputs changed to 4 and 3, yet the output is identical. The middle vertex only records their sum. This explains why you cannot recover the original input from the output.
+
+Select **Degrees**. Each neighbour now contributes one, so $M\mathbf1=(1,2,1)^T$. On a graph where every vertex has degree $k$, this becomes $M\mathbf1=k\mathbf1$. A nonzero vector whose output is a scalar multiple of itself is an **eigenvector**. Here the scalar, or **eigenvalue**, is $k$.
+
+## Give each edge its own column
+
+An incidence matrix tells us which vertices belong to each edge. Label the columns AB and BC. In the unsigned matrix $N$, both endpoints get 1. To build the signed matrix $B$, temporarily point each edge from left to right. Write $-1$ where it starts and $+1$ where it ends.
+
+$$
+N=\begin{pmatrix}1&0\\1&1\\0&1\end{pmatrix},
+\qquad
+B=\begin{pmatrix}-1&0\\1&-1\\0&1\end{pmatrix}.
+$$
+
+Try reading the second column aloud. The edge leaves B and arrives at C. For $n$ vertices and $m$ edges the incidence matrix has size $n\times m$.
+
+## Why the Laplacian appears
+
+Multiply each row of $B$ by each other row using dot products. Row B dotted with itself gives $1^2+(-1)^2=2$. Rows A and B give $(-1)(1)+0(-1)=-1$. The two endpoints share no edge, so their dot product is zero.
+
+$$
+BB^T=\begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix}=D-M=L.
+$$
+
+Here $D$ stores the degrees on its diagonal. The matrix $L$ is the **graph Laplacian**. Reversing an arrow negates a whole column. Each product involving that column picks up two minus signs, so the answer stays the same. With unsigned columns the shared edge contributes $+1$, giving $NN^T=D+M$.
 
 ## Try it yourself
 
-Orient each edge. Write one column per edge with −1 at the tail and +1 at the head. Compare the product of this matrix and its transpose with degree minus adjacency.
+The experiment below adds a fourth vertex. Before closing the path, predict the two matrix entries and two degrees that will change.
+
+<EdgeLab client:load />
+
+<details>
+<summary>Check the edge and the eigenvalue</summary>
+
+AD and DA change from 0 to 1. Both endpoints go from degree 1 to 2. All four row sums now equal 2, so the all-ones vector has eigenvalue 2. The matrix still has four rows. An incidence matrix would gain a fourth column.
+
+</details>
+
+## Check your understanding
 
 <Quiz lesson="adjacency" client:visible />
 

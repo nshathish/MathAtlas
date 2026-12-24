@@ -6,23 +6,83 @@ import Quiz from '../../../../../components/Quiz.tsx';
 import Progress from '../../../../../components/Progress.tsx';
 
 
+import SpectrumLab from '../../../../../components/SpectrumLab.tsx';
+
 **Reading** · Sections 8.6–8.8
 
-A real symmetric matrix is positive semidefinite when its quadratic form is nonnegative on every real vector.
+Suppose the values on A–B–C are temperatures. We want one number measuring how much **neighbouring** temperatures differ. A flat profile should score zero, even when all temperatures are high.
 
-## Worked example
+## Start with one edge
 
-For one edge the Laplacian has diagonal ones and off-diagonal entries −1. Its quadratic form is $(x_1-x_2)^2$.
+For values $a,b$ the difference $a-b$ depends on which endpoint we name first. Squaring removes that choice. Expand the square and compare it with this matrix calculation.
 
+$$
+L=\begin{pmatrix}1&-1\\-1&1\end{pmatrix},
+\qquad Lx=\begin{pmatrix}a-b\\b-a\end{pmatrix}.
+$$
 
+Multiply on the left by $x^T=(a,b)$ to get one number.
 
-## Reasoning
+$$
+x^TLx=a(a-b)+b(b-a)=(a-b)^2.
+$$
 
-A sum of squares cannot be negative. Substituting a unit eigenvector into the quadratic form shows that its eigenvalue must be nonnegative.
+An expression $x^TMx$ is a **quadratic form**. The two copies of $x$ explain why scaling the input by 2 multiplies the answer by 4.
+
+## Worked example — three temperatures
+
+On A–B–C we add one square for AB and one for BC. Select **Ramp**, predict the answer, then check it below.
+
+<SpectrumLab lesson="positive" client:load />
+
+The values are 1, 3 and 4. The energy is $(1-3)^2+(3-4)^2=4+1=5$. There is no AC term because the endpoints share no edge.
+
+Check the same answer with $L=D-A$, where $D$ is the diagonal degree matrix and $A$ is adjacency.
+
+$$
+Lx=\begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix}
+\begin{pmatrix}1\\3\\4\end{pmatrix}
+=\begin{pmatrix}-2\\1\\1\end{pmatrix}.
+$$
+
+The dot product gives $1(-2)+3(1)+4(1)=5$. A negative component of $Lx$ is perfectly possible.
+
+## What does positive mean?
+
+For a real symmetric matrix $M$, test the **whole scalar** $x^TMx$.
+
+| Classification | Condition |
+|---|---|
+| Positive definite | Strictly positive for every nonzero $x$ |
+| Positive semidefinite | Nonnegative for every $x$, with zero allowed |
+| Indefinite | Positive for some inputs and negative for others |
+
+One negative example disproves positive semidefiniteness. A handful of positive examples cannot prove it. For the Laplacian we can prove it for all vectors at once.
+
+With signed incidence matrix $B$, each entry of $B^Tx$ is an edge difference. Since $L=BB^T$,
+
+$$
+x^TLx=(B^Tx)^T(B^Tx)=\sum_{uv\in E}(x_u-x_v)^2\ge0.
+$$
+
+Select **Flat**. A nonzero constant vector gives zero, so $L$ is singular. For zero energy every edge must join equal values. In a connected graph equality travels along paths, forcing one common value. Each disconnected component can choose its own constant.
+
+## What does this tell us about eigenvalues?
+
+If $Lu=\lambda u$ and $u$ is a unit vector, then $u^TLu=\lambda u^Tu=\lambda$. Thus every Laplacian eigenvalue is nonnegative. Conversely, in an orthonormal eigenbasis the energy is $\sum_i\lambda_i c_i^2$ where $c_i$ are the coordinates of $x$. Nonnegative eigenvalues therefore suffice too.
 
 ## Try it yourself
 
-Test a constant vector and an alternating vector. Which gives zero energy?
+For one edge, replace the Laplacian by the adjacency matrix. Test $(1,1)^T$ and $(1,-1)^T$. Is adjacency positive semidefinite?
+
+<details>
+<summary>Check both signs</summary>
+
+Adjacency swaps the two values, so the quadratic form is $2ab$. The two answers are 2 and $-2$. This matrix is indefinite even though all its entries are nonnegative.
+
+</details>
+
+## Check your understanding
 
 <Quiz lesson="positive" client:visible />
 

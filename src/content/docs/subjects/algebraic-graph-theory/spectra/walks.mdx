@@ -6,23 +6,82 @@ import Quiz from '../../../../../components/Quiz.tsx';
 import Progress from '../../../../../components/Progress.tsx';
 
 
+import SpectrumLab from '../../../../../components/SpectrumLab.tsx';
+
 **Reading** · Ch. 8
 
-The entry of $A^r$ at row i and column j counts walks of length r from i to j.
+How can a list of numbers tell us whether a graph contains a triangle? First learn to count walks with a matrix, then count the same walks with eigenvalues.
 
-## Worked example
+## A walk can turn back
 
-From B on the path there are two ways to return in two steps. The diagonal entry of the square of A is two.
+A walk of length $r$ takes exactly $r$ steps along edges. Vertices and edges may repeat. A **closed walk** ends where it started. On A–B–C, B–A–B counts as a closed walk of length two.
 
+Choose a starting vertex. The blue 1 marks where you start. The output vector records the number of ways to reach A, B and C respectively.
 
+<SpectrumLab lesson="walks" client:load />
 
-## Reasoning
+## Worked example — square the adjacency matrix
 
-Matrix multiplication sums over every possible penultimate vertex. This extends the walk count by one step. Summing diagonal entries counts closed walks, so $\operatorname{tr}(A^r)=\sum_i\theta_i^r$.
+Write $M$ for the matrix so A can label a vertex. Squaring means multiplying the matrix by itself.
+
+$$
+M=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix},
+\qquad M^2=\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}.
+$$
+
+For entry AC, take row A and column C. Each product checks one possible intermediate vertex.
+
+| Via | Calculation | Walk |
+|---|---|---|
+| A | $0\cdot0$ | No loop at A |
+| B | $1\cdot1$ | A–B–C |
+| C | $0\cdot0$ | No loop at C |
+
+The total is 1. For BB there are two returns, B–A–B and B–C–B. For AB there is no two-step walk, even though the two vertices are adjacent. **Exactly two steps** is different from at most two.
+
+For longer walks, group them by the vertex $k$ just before the finish.
+
+$$
+(M^{r+1})_{ij}=\sum_k (M^r)_{ik}M_{kj}.
+$$
+
+The first factor counts ways to reach $k$. The second is 1 precisely when the final edge exists. Each walk has one penultimate vertex, so it is counted once.
+
+## From the diagonal to the spectrum
+
+Trace means adding the diagonal. It counts all closed walks with a chosen start. A real symmetric matrix has an orthonormal eigenbasis. In that basis $M^r$ is diagonal with entries $\lambda_i^r$. Changing basis preserves trace, so
+
+$$
+\operatorname{tr}(M^r)=\sum_i\lambda_i^r.
+$$
+
+For our path the spectrum is $\sqrt2,0,-\sqrt2$. Squaring and adding gives $2+0+2=4$, identical to $1+2+1$ from the diagonal.
+
+- At length two, every edge gives two returns. Divide the trace by 2 to count edges.
+- At length three, each triangle gives three starts and two directions. Divide the trace by 6 to count triangles in a simple undirected graph.
+
+For the triangle the cube sum is $8-1-1=6$. For the square it is $8+0+0-8=0$.
+
+## Can different graphs have the same spectrum?
+
+Yes. **Cospectral** graphs have the same eigenvalues with the same multiplicities. Compare a star with four leaves against a square plus one isolated vertex.
+
+The square contributes $2,0,0,-2$ and the isolated vertex adds a zero. For the star give the centre value $a$ and each leaf value $b$. The eigenvector equations are $\lambda a=4b$ and $\lambda b=a$. For nonzero $\lambda$ these give $\lambda^2=4$. Setting the centre to zero and choosing four leaf values summing to zero gives three independent zero directions.
+
+Both lists are $2,0,0,0,-2$. The star is connected and the other graph is disconnected. They cannot be isomorphic. Equal total closed-walk counts do not tell us where the walks occur.
 
 ## Try it yourself
 
-Compare a triangle and a square at length three. Explain what the shortest odd closed walk reveals about odd cycles.
+Why does the first positive **odd** power with nonzero trace reveal the length of the shortest odd cycle?
+
+<details>
+<summary>Follow a shortest odd closed walk</summary>
+
+An odd cycle gives an odd closed walk. Conversely, if a shortest odd closed walk repeats a vertex internally, split there. One of the two shorter closed walks must have odd length, contradicting minimality. So the shortest one is a cycle. Cospectral graphs therefore have the same odd girth. If every odd trace vanishes there is no odd cycle and the graph is bipartite.
+
+</details>
+
+## Check your understanding
 
 <Quiz lesson="walks" client:visible />
 
