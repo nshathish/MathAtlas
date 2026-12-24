@@ -6,23 +6,90 @@ import Quiz from '../../../../../components/Quiz.tsx';
 import Progress from '../../../../../components/Progress.tsx';
 
 
+import SpectrumLab from '../../../../../components/SpectrumLab.tsx';
+
 **Reading** · Sections 8.12–8.13
 
-A polynomial in a matrix acts on each eigenvector by the same polynomial in its eigenvalue.
+A neighbour update can look complicated on an arbitrary vector. Split the vector into eigenvectors and the same update becomes a separate multiplication on each piece. This idea also puts a limit on how far apart vertices can be.
 
-## Worked example
+## Worked example — split a signal on one edge
 
-The coordinate swap matrix has eigenvalues 1 and −1. Applying $p(t)=t^2-1$ kills both eigendirections.
+On a single edge the adjacency matrix swaps the two values. Start with $(3,1)^T$. Its average is 2. Subtract the average from each entry and the deviations are 1 and $-1$.
 
+$$
+\begin{pmatrix}3\\1\end{pmatrix}
+=\begin{pmatrix}2\\2\end{pmatrix}+\begin{pmatrix}1\\-1\end{pmatrix}.
+$$
 
+<SpectrumLab lesson="decomposition" client:load />
 
-## Reasoning
+Select each part. The constant part stays fixed, with eigenvalue 1. The other part changes sign, with eigenvalue $-1$. Adding the outputs gives $(2,2)^T+(-1,1)^T=(1,3)^T$. After two swaps both pieces are back where they started.
 
-For a real symmetric matrix the eigenvectors span the space. If p vanishes at every eigenvalue then p(A) vanishes on a basis and is the zero matrix.
+## How to extract each piece
 
-## Try it yourself
+A **projection** keeps the part of a vector in a chosen direction. For a unit vector $u$, the dot product $u^Tx$ measures the amount along it and $u(u^Tx)$ puts that amount back along the direction. The projection matrix is $uu^T$.
 
-Choose vertices at distance d. Compare their entries in powers from zero to d. Why can the last power not be a combination of the earlier ones?
+For our edge, use unit vectors $(1,1)^T/\sqrt2$ and $(1,-1)^T/\sqrt2$. Their projections are
+
+$$
+E_+=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix},
+\qquad E_-=\tfrac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+$$
+
+Adding the matrices gives $I$, because together the pieces reconstruct the input. Subtracting gives the swap matrix $A$, because the second piece reverses sign.
+
+## The spectral theorem
+
+A real symmetric matrix has an orthonormal basis of eigenvectors. Group together the projections belonging to each **distinct** eigenvalue $\theta$. Call the resulting projection $E_\theta$. It keeps the entire eigenspace, even when that space has dimension greater than one.
+
+$$
+I=\sum_\theta E_\theta,\qquad A=\sum_\theta \theta E_\theta.
+$$
+
+Applying $A$ repeatedly multiplies each piece repeatedly. For a polynomial $p$ this gives
+
+$$
+p(A)=\sum_\theta p(\theta)E_\theta.
+$$
+
+For example, $p(t)=t^2-1$ means $p(A)=A^2-I$. The constant 1 becomes the identity matrix. Both $p(1)$ and $p(-1)$ are zero, so $A^2=I$ on the edge. This agrees with the two swaps.
+
+## Why the spectrum limits diameter
+
+Distance is the length of a shortest path. The **diameter** $d$ of a connected graph is the greatest distance between two vertices. On the path A–B–C the endpoints are distance 2 apart. Look at just the AC entry, using $M$ for adjacency.
+
+| Matrix | AC entry | Reason |
+|---|---|---|
+| $I=M^0$ | 0 | Zero steps leave you at A |
+| $M$ | 0 | No direct edge |
+| $M^2$ | 1 | A–B–C |
+
+Every combination of $I$ and $M$ has zero in that position. It cannot equal $M^2$. More generally, for vertices at distance $d$, the first positive entry occurs in power $d$.
+
+Suppose there are $s$ distinct eigenvalues. Form the polynomial $p(t)=\prod_\theta(t-\theta)$. It vanishes at every eigenvalue, so $p(M)=0$. Its leading term is $M^s$, which can therefore be written using lower powers. Multiplying this relation by $M$ repeatedly reduces all higher powers too.
+
+If $d\ge s$, the AC-style argument would give a positive entry in $M^d$ where every power below $s$ has zero. That is impossible. Hence
+
+$$
+\boxed{d\le s-1}.
+$$
+
+The square has four vertices but only three distinct eigenvalues $2,0,-2$. The bound gives $d\le2$. Opposite corners attain 2.
+
+## Try it yourself — the complement
+
+The complement joins distinct vertices precisely where an edge was missing. Start with the all-ones matrix $J$, remove the diagonal and subtract the original edges. This gives $\overline A=J-I-A$.
+
+For a regular graph the constant vector is an eigenvector. Take another eigenvector $x$ perpendicular to it, with $Ax=tx$. What happens to its eigenvalue in the complement?
+
+<details>
+<summary>Use the sum of the coordinates</summary>
+
+Perpendicularity means the entries of $x$ sum to zero. Every row of $J$ therefore gives zero. We get $\overline A x=0-x-tx=(-1-t)x$. For the square the alternating vector has $t=-2$, so the new eigenvalue is 1. The complement consists of two opposite-corner edges, each joining equal values in that pattern.
+
+</details>
+
+## Check your understanding
 
 <Quiz lesson="decomposition" client:visible />
 

@@ -6,23 +6,75 @@ import Quiz from '../../../../../components/Quiz.tsx';
 import Progress from '../../../../../components/Progress.tsx';
 
 
+import SpectrumLab from '../../../../../components/SpectrumLab.tsx';
+
 **Reading** · Sections 8.4–8.5
 
-A cycle repeats the same neighbourhood rule at every vertex. Label positions from zero and use a complex number z satisfying $z^n=1$.
+Walk around a square labelled 0, 1, 2, 3 in order. At every vertex the update adds the value immediately before it to the value immediately after it. Which patterns keep their shape under this update?
 
-## Worked example
+## Find three eigenvalues by sight
 
-On the square take $z=-1$. The alternating vector has entries 1, −1, 1, −1. Each neighbour sum is −2 times the original entry.
+The white numbers label positions. The blue numbers form a vector $x$. Select each pattern and compare $Ax$ with $x$. Here $A$ is the adjacency matrix.
 
+<SpectrumLab lesson="cycles" client:load />
 
+1. **Constant.** Every vertex sees two ones. The output is $2x$.
+2. **Alternating.** A 1 sees two negative ones and a $-1$ sees two ones. Thus $Ax=-2x$.
+3. **Opposite pair.** For $(1,0,-1,0)^T$ the neighbours of vertex 1 cancel. At vertex 0 both neighbours are zero. The same happens on the opposite side, so $Ax=0$.
 
-## Reasoning
+The fourth setting gives $(0,1,0,-1)^T$. It also maps to zero and is independent of the third vector. Neither is a multiple of the other. This explains the repeated zero in the **spectrum**, the list of eigenvalues including repetitions.
 
-For entries $z^j$, the neighbour sum is $z^{j-1}+z^{j+1}=(z^{-1}+z)z^j$. Taking all nth roots gives the Fourier basis and eigenvalues $2\cos(2\pi r/n)$ for integers from zero to n−1.
+$$
+\operatorname{Spec}(C_4)=(2,0,0,-2).
+$$
+
+Zero is a valid eigenvalue. The zero vector itself is never an eigenvector.
+
+## Why roots of unity solve the general problem
+
+Instead of guessing a pattern for every new cycle, choose a multiplier $z$. Start at 1 and multiply by $z$ at each step. After $n$ steps you are back at the starting vertex. Its value must agree with the original 1, so $z^n=1$. Such a number is called an **nth root of unity**.
+
+For the square, $i^2=-1$ gives the pattern $(1,i,-1,-i)$. One more multiplication by $i$ returns to 1. Its real and imaginary parts are exactly the two opposite-pair settings above.
+
+## Turn a pattern into an eigenvalue
+
+At vertex $j$ the value is $z^j$. Going backwards divides by $z$ and going forwards multiplies by $z$. Add the two contributions.
+
+$$
+(Ax)_j=z^{j-1}+z^{j+1}=(z^{-1}+z)z^j.
+$$
+
+The multiplier is the same at every position, even at the join since $z^n=1$. Write $z=e^{2\pi i r/n}$. The two complex numbers $z$ and $z^{-1}$ have opposite imaginary parts. Their real parts add to give
+
+$$
+\lambda_r=2\cos(2\pi r/n),\qquad r=0,\ldots,n-1.
+$$
+
+These $n$ patterns form the Fourier basis. To see why they are independent, take two different roots. Their complex inner product is a geometric sum $1+q+\cdots+q^{n-1}$ where $q$ is their ratio. Since $q^n=1$ and $q\ne1$, the sum is zero. The patterns are mutually orthogonal.
+
+## Worked example — check the square
+
+| $r$ | $z$ | $z^{-1}+z$ |
+|---|---|---|
+| 0 | $1$ | $1+1=2$ |
+| 1 | $i$ | $-i+i=0$ |
+| 2 | $-1$ | $-1-1=-2$ |
+| 3 | $-i$ | $i-i=0$ |
+
+The eigenvalues sum to zero, matching the zero diagonal of $A$. Their squares sum to 8, twice the four edges.
 
 ## Try it yourself
 
-Use the four fourth roots of unity. Find two independent real vectors for the repeated eigenvalue.
+Use angles $0,2\pi/3,4\pi/3$ for a triangle. Can the alternating pattern close up?
+
+<details>
+<summary>Check the triangle</summary>
+
+The cosines are $1,-1/2,-1/2$, giving $2,-1,-1$. After three sign changes you return with the wrong sign. Only an even cycle admits the alternating pattern with eigenvalue $-2$.
+
+</details>
+
+## Check your understanding
 
 <Quiz lesson="cycles" client:visible />
 
