@@ -1,0 +1,25 @@
+---
+title: Spectral Graph Laboratory
+description: Build a graph, inspect its matrices and try every missing edge.
+prev: false
+next: false
+tableOfContents: false
+---
+import SpectralLab from '../../../../components/SpectralLab.tsx';
+
+Explore simple undirected graphs with 2–12 vertices. Start with the six-vertex path. Predict which extra edge will raise algebraic connectivity the most, then check **Edge trials**.
+
+<SpectralLab client:load />
+
+## Try these experiments
+
+1. **Close the path.** Add AF on the starting graph. Compare the new second eigenvalue with the baseline. Restore the baseline and try AC instead.
+2. **Check incidence signs.** Load a three-vertex path. Compare B, its product with its transpose and L in the matrix inspector. Check [how the product works](/subjects/algebraic-graph-theory/laplacian/lapmatrix/).
+3. **Break a cycle.** Load a square and set it as the baseline. Remove two opposite edges. Count the zero Laplacian eigenvalues and compare them with the number of components.
+4. **Follow the Fiedler vector.** Load a path and select Eigenvectors. Try a cycle next. Read [why the sign split can change](/subjects/algebraic-graph-theory/laplacian/fiedler/).
+
+## Reproduce your results
+
+The CSV lists the baseline, current graph and independent one-edge trials. Each trial uses the current edge list plus its indicated pair. The Python download uses NumPy to reconstruct both graphs, calculate eigenpairs and repeat the trials. Run it with Python and NumPy installed. A numerical experiment suggests a conjecture. See the [edge addition proof](/subjects/algebraic-graph-theory/laplacian/updates/) for the general bound.
+
+[Return to study plan](/subjects/algebraic-graph-theory/)
