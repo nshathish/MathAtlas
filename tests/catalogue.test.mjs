@@ -29,7 +29,7 @@ test('spectral route covers all six stages with usable quiz answers',()=>{
  const s=subjects.find(s=>s.id==='algebraic-graph-theory');
  assert.deepEqual(s.chapters.map(c=>c.id),['graphs','linear','spectra','bounds','laplacian','research']);
  const lessons=availableLessons(s);
- assert.equal(lessons.length,25);
+ assert.equal(lessons.length,30);
  assert.equal(lessons[0].path,'graphs/first');
  for(const l of lessons) for(const [question,options,correct,why] of quizzes[l.quiz]){
  assert.ok(question && options[correct] && why);

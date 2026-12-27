@@ -1,0 +1,105 @@
+---
+title: Courant–Fischer theorem
+description: Courant–Fischer theorem with proofs, worked examples and interactive practice.
+---
+import BoundsLab from '../../../../../components/BoundsLab.tsx';
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+**Reading** · Godsil and Royle, Sections 8.4 and 9.5
+
+**Goal.** Recover a middle eigenvalue by optimising over subspaces. You will use the Rayleigh quotient, dimension and orthogonality.
+
+## Why one maximum is insufficient
+
+Maximising $R_A(x)$ finds the largest eigenvalue. Repeat the same search and you get the same value. To reach the next one we need a restriction. In the following formulas A is real symmetric and $\theta_1\ge\cdots\ge\theta_n$. All trial vectors are nonzero.
+
+## Example 1 — Remove one direction
+
+Take $A=\operatorname{diag}(6,3,1)$. Its eigenvectors are the coordinate directions. For $x=(a,b,c)^T$,
+
+$$
+R_A(x)=\frac{6a^2+3b^2+c^2}{a^2+b^2+c^2}.
+$$
+
+The maximum is 6. Require x to be perpendicular to $e_1$, so $a=0$. The remaining average cannot exceed 3 and reaches 3 at $e_2$. This recovers $\theta_2$. With a repeated largest eigenvalue, removing just one leading eigenvector can leave the same maximum.
+
+## Example 2 — Choose a plane, then take its worst direction
+
+Imagine choosing a plane before someone else picks the smallest quotient in it. Which plane gives the largest guaranteed score?
+
+| Plane | Range | Minimum |
+| --- | --- | --- |
+| Span of the first two axes | 3 to 6 | 3 |
+| Span of the first and last | 1 to 6 | 1 |
+| Span of the last two | 1 to 3 | 1 |
+
+The first plane guarantees 3. Could a tilted plane guarantee more? Every plane through the origin in three dimensions meets the plane $a=0$ along at least a line. On that line the quotient is at most 3. No plane can do better.
+
+<BoundsLab topic="minmax" client:visible />
+
+## The theorem and its two readings
+
+For $1\le k\le n$, the **max–min** formula is
+
+$$
+\theta_k=\max_{\dim U=k}\ \min_{0\ne x\in U} R_A(x).
+$$
+
+Read from the inside out. Find the smallest value on each k-dimensional subspace. Then choose the subspace whose smallest value is largest.
+
+The dual **min–max** formula is
+
+$$
+\theta_k=\min_{\dim W=n-k+1}\ \max_{0\ne x\in W} R_A(x).
+$$
+
+This time minimise the highest score. The dimension changes because the ordering is descending.
+
+## Proof — Construct a winner and rule out improvements
+
+Write $q_1,\ldots,q_n$ for an ordered orthonormal eigenbasis.
+
+1. Choose $U_0$ spanned by the first k eigenvectors. Every quotient there is an average of the first k eigenvalues, so its minimum is $\theta_k$ at $q_k$.
+2. For any k-dimensional U, let V be spanned by $q_k,\ldots,q_n$. Their dimensions add to $n+1$. The identity $\dim(U+V)=\dim U+\dim V-\dim(U\cap V)$ forces a nonzero intersection because the sum space has dimension at most n.
+3. Choose a nonzero x in the intersection. Membership in V gives $R_A(x)\le\theta_k$. Membership in U means the minimum on U is no greater than that value. This proves max–min.
+4. For min–max choose V itself to attain maximum $\theta_k$. Every competing W of dimension $n-k+1$ meets $U_0$ nontrivially, giving a vector with quotient at least $\theta_k$. Its maximum cannot be smaller.
+
+## Example 3 — A graph application
+
+On A–B–C the eigenvalues are $\sqrt2,0,-\sqrt2$. Restrict to the plane of vectors perpendicular to $(1,\sqrt2,1)^T$. The remaining eigenvalues are zero and $-\sqrt2$. The maximum is zero, attained by $(1,0,-1)^T$. This is the second largest eigenvalue even though one can find many negative trial values on the plane.
+
+## Independent practice
+
+<details>
+<summary>For n = 7 and k = 3, which dimensions appear in the two formulas?</summary>
+
+Max–min uses 3. Min–max uses 7 − 3 + 1 = 5. Their sum is eight, guaranteeing overlap.
+
+</details>
+
+<details>
+<summary>What does max–min become when k equals n?</summary>
+
+The only n-dimensional subspace is the whole space. Its minimum quotient equals the smallest eigenvalue.
+
+</details>
+
+## Verify with NumPy
+
+~~~python
+import numpy as np
+A = np.diag([6.,3.,1.])
+for angle in [0,30,60,90]:
+    c, s = np.cos(np.deg2rad(angle)), np.sin(np.deg2rad(angle))
+    U = np.array([[c,0],[0,1],[s,0]])
+    values = np.linalg.eigvalsh(U.T @ A @ U)
+    assert np.allclose(values, sorted([3,6*c*c+s*s]))
+    print(angle, values)
+~~~
+
+## Knowledge check
+
+<Quiz lesson="minmax" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="bounds/minmax" client:load />

@@ -1,0 +1,93 @@
+---
+title: Equitable partitions
+description: Equitable partitions with proofs, worked examples and interactive practice.
+---
+import BoundsLab from '../../../../../components/BoundsLab.tsx';
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+**Reading** · Godsil and Royle, Section 9.3
+
+**Goal.** Decide whether groups of vertices can be treated as single units for neighbour sums. You need adjacency, degree and the distinction between a vertex and a set of vertices.
+
+## Count neighbours by destination
+
+A **partition** divides all vertices into nonempty, disjoint groups called cells. Every vertex belongs to exactly one cell. For a vertex v record a list of counts, one per destination cell. Count neighbours in its own cell as well.
+
+The partition is **equitable** if vertices in the same cell have identical lists. Different cells may have different lists. This is stronger than asking for equal total degrees within a cell.
+
+## Example 1 — A star
+
+Let A be the centre with leaves B, C, D. Choose the centre as the first cell and the three leaves as the second.
+
+| Vertex | Neighbours in cell 1 | Neighbours in cell 2 |
+| --- | --- | --- |
+| A | 0 | 3 |
+| B | 1 | 0 |
+| C | 1 | 0 |
+| D | 1 | 0 |
+
+The centre has no partner to compare with. The leaf rows all agree. The partition is equitable even though the graph is irregular.
+
+## Example 2 — Group the endpoints of a path
+
+For A–B–C–D put A and D in the first cell, B and C in the second. Each endpoint sees only one interior vertex, so both rows are $(0,1)$. Each interior vertex sees one endpoint and one interior vertex, giving $(1,1)$. The second entry counts a neighbour in the same cell.
+
+<BoundsLab topic="equitable" client:visible />
+
+## Example 3 — Equal degrees can mislead
+
+In the square ABCDA isolate A in cell 1 and put B, C, D in cell 2. Every vertex has degree two. B has counts $(1,1)$ while C has counts $(0,2)$. The second cell fails. To repair the partition put opposite vertices together. Every neighbour then belongs to the opposite cell.
+
+## Proof — Why equal counts are the right test
+
+Write $P_{vi}=1$ if vertex v belongs to cell i and zero otherwise. This **indicator matrix** has one 1 in every row. Multiplying by P repeats a cell value at each of its vertices.
+
+Take a vector y of cell values. Entry v of $APy$ adds the values at the neighbours of v. If v is in cell i, and each such vertex has $b_{ij}$ neighbours in cell j, this sum equals $\sum_j b_{ij}y_j$. It depends only on i. Therefore A maps every cell-constant vector to another cell-constant vector.
+
+Conversely, assign 1 to cell j and zero elsewhere. The resulting neighbour sum is precisely the count into j. If every such output is cell-constant, all these counts agree inside each cell. Repeating for each j proves equitability.
+
+## A counting identity worth checking
+
+Let $n_i$ be the size of cell i. Count the edges between two different cells from both ends.
+
+$$
+n_i b_{ij}=n_j b_{ji}.
+$$
+
+For the star, $1(3)=3(1)$. Equal counts in opposite directions are unnecessary when the cells differ in size.
+
+## Independent practice
+
+<details>
+<summary>When is the single-cell partition equitable?</summary>
+
+The one entry in each list is the vertex degree. All lists agree exactly when the graph is regular.
+
+</details>
+
+<details>
+<summary>Does making every vertex its own cell always work?</summary>
+
+Yes. There is no pair of distinct vertices inside any cell that can disagree. This gives no size reduction, however.
+
+</details>
+
+## Verify with NumPy
+
+~~~python
+import numpy as np
+A = np.array([[0,1,0,1],[1,0,1,0],[0,1,0,1],[1,0,1,0]])
+for labels in [[0,1,1,1],[0,1,0,1]]:
+    P = np.eye(2,dtype=int)[labels]
+    counts = A @ P
+    ok = all(len(np.unique(counts[P[:,j]==1], axis=0))==1
+             for j in range(2))
+    print(counts, ok)
+~~~
+
+## Knowledge check
+
+<Quiz lesson="equitable" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="bounds/equitable" client:load />

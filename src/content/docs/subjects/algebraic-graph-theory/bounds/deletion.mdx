@@ -1,0 +1,95 @@
+---
+title: Principal submatrices and vertex deletion
+description: Principal submatrices and vertex deletion with proofs, worked examples and interactive practice.
+---
+import BoundsLab from '../../../../../components/BoundsLab.tsx';
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+**Reading** · Godsil and Royle, Sections 8.1 and 9.1
+
+**Goal.** Starting with a graph and its adjacency matrix, predict exactly which entries survive when a vertex disappears. You will need row and column indexing and the definition of adjacency.
+
+## Which connections survive?
+
+Suppose a station closes. All routes touching it disappear. Every direct route between two remaining stations stays exactly as it was. The resulting graph is the **induced subgraph** on the surviving vertices.
+
+Let A be the adjacency matrix of a simple undirected graph. If S lists the vertices to keep, $A[S,S]$ means “select rows S and columns S in matching order”. This is a **principal submatrix**. The two copies of S matter. Row i and column i describe the same vertex.
+
+## Example 1 — Remove one corner
+
+Take the square with edges AB, BC, CD and DA. In alphabetical order its matrix is
+
+$$
+A=\begin{pmatrix}
+0&1&0&1\\1&0&1&0\\0&1&0&1\\1&0&1&0
+\end{pmatrix}.
+$$
+
+1. Delete D, so cross out the last row and last column.
+2. Read the surviving rows in the order A, B, C.
+3. Check the row sums. They should now be 1, 2 and 1.
+
+$$
+A[S,S]=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}.
+$$
+
+AB and BC survive. AC was absent before deletion and remains absent. A path through D does not create a direct edge between A and C.
+
+<BoundsLab topic="deletion" client:visible />
+
+## Example 2 — Remove a middle vertex
+
+Start instead with the path A–B–C–D. Remove B. In order A, C, D the surviving matrix is
+
+$$
+\begin{pmatrix}0&0&0\\0&0&1\\0&1&0\end{pmatrix}.
+$$
+
+Row A is zero because A has lost its only neighbour. The other two rows form a single edge. Expanding the characteristic determinant along the first row gives $t(t^2-1)$, so the new eigenvalues are $1,0,-1$. The extra zero comes from the isolated vertex.
+
+## Example 3 — Deleting an edge instead
+
+Remove just AD from the original square. Only entries AD and DA turn from 1 to 0. The order stays four and the new graph is a path on four vertices. A principal submatrix of order four would have kept every entry. This distinction explains why a vertex-deletion theorem cannot be applied directly to edge deletion.
+
+## Proof — Selection as matrix multiplication
+
+Let $e_i$ be the column with 1 in position i and zeros elsewhere. For the square without D put $S=[e_1\ e_2\ e_3]$. We now use S for the **selection matrix** rather than the index list.
+
+Multiplication by S inserts a zero at D. Multiplication by $S^T$ reads off the surviving coordinates. Thus $B=S^TAS$ is a smaller matrix, called a **compression**. Entry ij is $e_i^TAe_j$, which selects exactly the old adjacency entry. The same argument works for any selected indices.
+
+The columns of S are orthonormal, so $S^TS=I_3$. But $SS^T$ is four by four with diagonal $1,1,1,0$. It forgets the deleted coordinate. Remember this distinction when we prove interlacing.
+
+## Independent practice
+
+<details>
+<summary>Delete opposite corners of the square. What spectrum remains?</summary>
+
+The surviving vertices are nonadjacent. The two-by-two zero matrix has eigenvalues 0 and 0. In contrast, deleting adjacent corners leaves an edge with eigenvalues 1 and −1.
+
+</details>
+
+<details>
+<summary>Why is deleting only row D insufficient?</summary>
+
+The result has three rows but four columns. D still contributes an input value, and the result cannot be the adjacency matrix of three vertices.
+
+</details>
+
+## Verify with NumPy
+
+~~~python
+import numpy as np
+A = np.array([[0,1,0,1],[1,0,1,0],[0,1,0,1],[1,0,1,0]])
+S = np.eye(4)[:, [0,1,2]]
+B = S.T @ A @ S
+assert np.array_equal(B, A[np.ix_([0,1,2], [0,1,2])])
+assert np.allclose(B.sum(axis=1), [1,2,1])
+print(B)
+~~~
+
+## Knowledge check
+
+<Quiz lesson="deletion" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="bounds/deletion" client:load />
