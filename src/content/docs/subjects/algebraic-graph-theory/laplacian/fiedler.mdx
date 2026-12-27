@@ -1,0 +1,86 @@
+---
+title: Fiedler vectors and graph bottlenecks
+description: Fiedler vectors and graph bottlenecks with proofs, worked examples and interactive practice.
+---
+import LaplacianLab from '../../../../../components/LaplacianLab.tsx';
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+**Reading** · Godsil and Royle, Sections 13.4–13.5 and 13.7
+
+**Goal.** Construct a vector attaining the connectivity minimum and interpret its signs. You need the zero-sum constraint and the eigenvector equation.
+
+For a connected graph any nonzero eigenvector belonging to $\lambda_2$ is a **Fiedler vector**. For comparison across graphs we usually normalise it to length one. Its coordinates give a low-energy assignment of numbers to vertices. Nearby vertices pay a cost for taking very different values.
+
+## Example 1 — The centre can be zero
+
+On A–B–C put $x=(1,0,-1)^T$. The endpoints give 1 and −1. The centre gives $2(0)-1-(-1)=0$. Hence $Lx=x$. The star result for three vertices gives $\lambda_2=1$, confirming the vector belongs to the required eigenspace.
+
+A zero coordinate belongs to neither strict sign group. A sign cut therefore needs a tie rule. Trying both placements is reasonable on this tiny graph.
+
+## Example 2 — Solve the four-vertex path exactly
+
+Reflection suggests trying $x=(1,t,-t,-1)^T$. It automatically sums to zero. The first two rows of $Lx=\lambda x$ give
+
+$$
+1-t=\lambda,\qquad 3t-1=\lambda t.
+$$
+
+The remaining rows are their negatives in reverse order. Substitute the first equation into the second.
+
+$$
+3t-1=t-t^2,\qquad t^2+2t-1=0.
+$$
+
+The two choices $t=-1\pm\sqrt2$ give eigenvalues $2\mp\sqrt2$. The symmetric vectors $(1,1,1,1)^T$ and $(1,-1,-1,1)^T$ give 0 and 2 respectively by multiplication. All four eigenvalues are now known, so the smaller antisymmetric value really is second.
+
+Using $t=\sqrt2-1$ gives values approximately $1,0.414,-0.414,-1$. Cutting at zero separates AB from CD. Only BC crosses. Reversing every sign swaps the names of the groups but leaves the crossing edge unchanged.
+
+<LaplacianLab topic="fiedler" client:visible />
+
+## Example 3 — A repeated eigenvalue
+
+On the square the vectors $(1,0,-1,0)^T$ and $(0,1,0,-1)^T$ each have zero neighbour sums. Each vertex has degree two, so both are eigenvectors of L for 2. Together with the constant direction and the alternating vector for 4 this proves the spectrum is $0,2,2,4$.
+
+Add the two vectors to get $(1,1,-1,-1)^T$. Subtract them to get $(1,-1,-1,1)^T$. The sign partitions differ, yet both minimise the same energy quotient. Different numerical solvers may return different valid directions in this plane.
+
+## Proof — What a large coordinate gap tells us
+
+For a unit Fiedler vector the energy equals $\lambda_2$. Every existing edge contributes a nonnegative term, so $|x_i-x_j|\le\sqrt{\lambda_2}$ on each edge. A missing pair with a large gap is interesting because connecting it penalises this particular low-energy assignment. The minimiser may change after adding the edge. The gap alone cannot certify the best addition.
+
+## Independent practice
+
+<details>
+<summary>Normalise the Fiedler vector of the three-vertex path.</summary>
+
+Its squared length is two. Divide every entry by the square root of two. The multiplier and sign pattern are unchanged.
+
+</details>
+
+<details>
+<summary>Why does solving the eigenvector equation alone not identify a Fiedler vector?</summary>
+
+Other eigenvectors satisfy it too. On the path the second root of the same quadratic produces the largest eigenvalue. Check the position in the ordered spectrum.
+
+</details>
+
+## Verify with NumPy
+
+~~~python
+import numpy as np
+A = np.diag(np.ones(3),1) + np.diag(np.ones(3),-1)
+L = np.diag(A.sum(axis=1))-A
+values, Q = np.linalg.eigh(L)
+x = Q[:,1]
+if x[0] < 0:
+    x = -x
+assert np.allclose(L @ x, values[1]*x)
+assert np.isclose(x.sum(),0)
+print((x/x[0]).round(4))
+~~~
+
+## Knowledge check
+
+<Quiz lesson="fiedler" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="laplacian/fiedler" client:load />

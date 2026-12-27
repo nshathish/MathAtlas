@@ -1,0 +1,93 @@
+---
+title: Kernel, rank and connected components
+description: Kernel, rank and connected components with proofs, worked examples and interactive practice.
+---
+import LaplacianLab from '../../../../../components/LaplacianLab.tsx';
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+**Reading** · Godsil and Royle, Sections 13.1 and 13.5
+
+**Goal.** Recover the number of connected components from a matrix and construct a basis for its kernel. Recall rank–nullity and the energy identity.
+
+## Example 1 — Solve a connected graph by hand
+
+On A–B–C the first and last rows of $Lx=0$ require $x_A=x_B$ and $x_C=x_B$. These equalities also satisfy the middle row. Thus every solution is $t(1,1,1)^T$. The kernel has dimension one. With three columns the rank is two.
+
+## Example 2 — Break a path into two pieces
+
+Start with A–B–C–D and remove BC. The Laplacian in that order is
+
+$$
+L=\begin{pmatrix}
+1&-1&0&0\\-1&1&0&0\\
+0&0&1&-1\\0&0&-1&1
+\end{pmatrix}.
+$$
+
+The first pair of equations gives $x_A=x_B$. The second pair gives $x_C=x_D$. No equation links the pairs. Every solution has the form
+
+$$
+s(1,1,0,0)^T+t(0,0,1,1)^T.
+$$
+
+The two displayed **indicator vectors** each equal one on a component and zero elsewhere. They give nullity two, rank two and two zero eigenvalues. Each edge block has eigenvalues 0 and 2, so the complete spectrum is $0,0,2,2$.
+
+<LaplacianLab topic="components" client:visible />
+
+## Proof — One independent constant per component
+
+If $Lx=0$, multiplying by $x^T$ gives zero energy. Every squared difference must be zero. Along any path, equality propagates from one vertex to the next. Thus x is constant on each connected component.
+
+Conversely, if x is constant on each component then every edge difference vanishes. Hence $B^Tx=0$ and $Lx=B(B^Tx)=0$. This proves $\ker L=\ker B^T$.
+
+The component indicators span all these assignments. To check independence, inspect any one vertex in a zero combination. Only its own component indicator contributes, forcing that coefficient to vanish. Repeat for every component.
+
+With c components and n vertices we obtain
+
+$$
+\dim\ker L=c,\qquad \operatorname{rank}L=n-c.
+$$
+
+The real spectral theorem equates kernel dimension with the multiplicity of the zero root. Also $\operatorname{rank}B=n-c$ because a matrix and its transpose have the same rank.
+
+## Example 3 — An isolate still counts
+
+Take a triangle and one isolated vertex. The last Laplacian row and column are zero. The triangle contributes one independent constant and the isolate contributes another. Thus the rank is $4-2=2$ even though there are three edges.
+
+**Common mistake.** The adjacency matrix of the connected path on three vertices has a zero eigenvalue too. Its zero vector direction $(1,0,-1)^T$ arises from cancellation. Only the Laplacian argument above turns zeros into a component count.
+
+## Independent practice
+
+<details>
+<summary>A graph has eight vertices and Laplacian rank five. How many components are there?</summary>
+
+Three. The nullity is eight minus five. The component sizes cannot be recovered from this number alone.
+
+</details>
+
+<details>
+<summary>Why does adding an edge within a component leave the rank unchanged?</summary>
+
+It creates no new connection between components. Both n and c stay fixed. An edge linking different components instead raises the rank by one.
+
+</details>
+
+## Verify with NumPy
+
+~~~python
+import numpy as np
+for edges in [[(0,1),(1,2),(2,3)], [(0,1),(2,3)], [(0,1)]]:
+    I = np.eye(4)
+    B = np.column_stack([I[j]-I[i] for i,j in edges])
+    L = B @ B.T
+    zeros = np.count_nonzero(np.abs(np.linalg.eigvalsh(L)) < 1e-9)
+    assert zeros == 4 - np.linalg.matrix_rank(L)
+    print(zeros)
+~~~
+
+## Knowledge check
+
+<Quiz lesson="components" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="laplacian/components" client:load />

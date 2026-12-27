@@ -175,22 +175,52 @@ const catalogue: Subject[] = [
         dates: '13–17 Jan',
         lessons: [
           {
-            title: 'Laplacians and spanning trees',
-            path: 'laplacian/trees',
-            quiz: 'trees',
+            title: 'Incidence matrices and orientations',
+            path: 'laplacian/incidence',
+            quiz: 'incidence',
           },
           {
-            title: 'Energy and connected components',
+            title: 'Deriving the graph Laplacian',
+            path: 'laplacian/lapmatrix',
+            quiz: 'lapmatrix',
+          },
+          {
+            title: 'Quadratic forms and positive semidefiniteness',
             path: 'laplacian/energy',
             quiz: 'energy',
           },
           {
-            title: 'Algebraic connectivity of trees',
+            title: 'Kernel, rank and connected components',
+            path: 'laplacian/components',
+            quiz: 'components',
+          },
+          {
+            title: 'The Matrix Tree Theorem',
+            path: 'laplacian/trees',
+            quiz: 'trees',
+          },
+          {
+            title: 'Algebraic connectivity and trees',
             path: 'laplacian/connectivity',
             quiz: 'connectivity',
           },
           {
-            title: 'Cuts and spectral drawing',
+            title: 'Fiedler vectors and graph bottlenecks',
+            path: 'laplacian/fiedler',
+            quiz: 'fiedler',
+          },
+          {
+            title: 'Laplacian spectra of standard graph families',
+            path: 'laplacian/families',
+            quiz: 'families',
+          },
+          {
+            title: 'Edge addition and eigenvalue interlacing',
+            path: 'laplacian/updates',
+            quiz: 'updates',
+          },
+          {
+            title: 'Conductance, cutsets and spectral drawing',
             path: 'laplacian/drawing',
             quiz: 'drawing',
           },

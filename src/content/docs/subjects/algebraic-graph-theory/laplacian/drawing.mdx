@@ -1,28 +1,93 @@
 ---
-title: Cuts and spectral drawing
-description: Cuts and spectral drawing with a worked example and independent practice.
+title: Conductance, cutsets and spectral drawing
+description: Conductance, cutsets and spectral drawing with proofs, worked examples and interactive practice.
 ---
+import LaplacianLab from '../../../../../components/LaplacianLab.tsx';
 import Quiz from '../../../../../components/Quiz.tsx';
 import Progress from '../../../../../components/Progress.tsx';
 
+**Reading** · Godsil and Royle, Sections 13.7–13.8
 
-**Reading** · Sections 13.7–13.8
+**Goal.** Compare cuts of different sizes, connect them to Laplacian energy and use two eigenvectors as coordinates. Assume a connected simple graph with at least two vertices.
 
-A cut separates vertices into two sets. The indicator of one side changes by one exactly across cut edges.
+## Example 1 — Count only edges crossing the boundary
 
-## Worked example
+A **cut** splits the vertices into a nonempty set S and its nonempty complement T. The **cutset** consists of edges with one end on each side. Put 1 on S and zero on T. Each crossing contributes one squared difference. Every other edge contributes zero. Thus the energy of the indicator is exactly the cut size.
 
-For a square split into adjacent pairs, two edges cross. The indicator energy is two. Alternating the two sets makes all four edges cross.
+On the square choose S = A, B. Edges BC and DA cross, giving two. Choose S = A, C instead. Every edge crosses, giving four. Both splits have two vertices on each side.
 
+<LaplacianLab topic="drawing" client:visible />
 
+## Example 2 — Account for the size of each side
 
-## Reasoning
+The **volume** of a set is the sum of its vertex degrees in the full graph. Each internal edge counts twice and each crossing once. The conductance of a cut is
 
-Subtracting the mean leaves every edge difference unchanged. This converts the indicator to a vector perpendicular to the constant vector, suitable for a connectivity bound.
+$$
+\phi(S)=\frac{|\partial S|}{\min(\operatorname{vol}S,\operatorname{vol}T)}.
+$$
 
-## Try it yourself
+The graph conductance is the minimum over all such cuts. For adjacent pairs of the square the smaller volume is four, so conductance is $2/4=1/2$. Opposite pairs give one. A single vertex gives $2/2=1$. These cases exhaust all cuts up to symmetry, so the square has conductance one half.
 
-Use two orthogonal eigenvectors of the square with Laplacian eigenvalue two as coordinates. Draw the four points and join adjacent pairs.
+For A–B–C–D, isolating A and splitting AB from CD each cut one edge. The first has smaller volume one, the second three. Their conductances are 1 and $1/3$. The second separates two substantial groups.
+
+## Proof — From a cut to a bound
+
+An indicator does not sum to zero. Let $s=|S|$, $t=|T|$ and $n=s+t$. Subtract $s/n$ from every coordinate. The new values are $t/n$ on S and $-s/n$ on T. Their sum vanishes. Differences are unchanged and the squared length is
+
+$$
+s(t/n)^2+t(s/n)^2=st/n.
+$$
+
+The variational principle gives $\lambda_2\le n|\partial S|/(st)$. This bound uses vertex counts. Conductance uses volumes. On irregular graphs these normalisations differ. Volume-weighted spectral analysis commonly uses $I-D^{-1/2}AD^{-1/2}$, the normalised Laplacian.
+
+## Example 3 — Recover a square from its eigenvectors
+
+Choose $u=(1,1,-1,-1)^T/2$ and $v=(-1,1,1,-1)^T/2$. Both have unit length and zero sum. Their dot product is zero. Each vertex sees cancelling neighbour values, so $Lu=2u$ and $Lv=2v$.
+
+Use the pair $(u_i,v_i)$ as the coordinates of vertex i.
+
+| Vertex | Horizontal | Vertical |
+| --- | --- | --- |
+| A | 0.5 | −0.5 |
+| B | 0.5 | 0.5 |
+| C | −0.5 | 0.5 |
+| D | −0.5 | −0.5 |
+
+Join the original edges. The result is a square. The sum of squared drawn edge lengths is $u^TLu+v^TLv=4$. Zero coordinate sums centre the drawing, unit lengths fix scale and orthogonality prevents using the same direction twice. Rotating an orthonormal basis of a repeated eigenspace can rotate the picture. Eigenvector coordinates need not yield a crossing-free drawing in general.
+
+## Independent practice
+
+<details>
+<summary>Use the adjacent split of the square in the vertex-count bound.</summary>
+
+With n = 4, s = t = 2 and two crossing edges the upper bound is 4 × 2 / 4 = 2. This equals the actual second eigenvalue.
+
+</details>
+
+<details>
+<summary>Why exclude the constant eigenvector from a drawing?</summary>
+
+It gives the same coordinate to every vertex. Using it as one axis collapses the picture onto a line.
+
+</details>
+
+## Verify with NumPy
+
+~~~python
+import numpy as np
+I = np.eye(4)
+A = np.roll(I,1,axis=0) + np.roll(I,-1,axis=0)
+L = 2*I-A
+X = np.array([[1,-1],[1,1],[-1,1],[-1,-1]])/2
+assert np.allclose(X.T @ X, np.eye(2))
+assert np.allclose(L @ X, 2*X)
+for z in [np.array([1,1,0,0]),np.array([1,0,1,0])]:
+    cut = z @ L @ z
+    vol = A.sum(axis=1) @ z
+    print(cut, cut/min(vol,A.sum()-vol))
+~~~
+
+## Knowledge check
 
 <Quiz lesson="drawing" client:visible />
 

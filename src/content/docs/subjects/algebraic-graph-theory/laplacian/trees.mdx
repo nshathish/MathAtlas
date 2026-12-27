@@ -1,28 +1,99 @@
 ---
-title: Laplacians and spanning trees
-description: Laplacians and spanning trees with a worked example and independent practice.
+title: The Matrix Tree Theorem
+description: The Matrix Tree Theorem with proofs, worked examples and interactive practice.
 ---
+import LaplacianLab from '../../../../../components/LaplacianLab.tsx';
 import Quiz from '../../../../../components/Quiz.tsx';
 import Progress from '../../../../../components/Progress.tsx';
 
+**Reading** · Godsil and Royle, Sections 13.1–13.2
 
-**Reading** · Sections 13.1–13.2
+**Goal.** Count spanning trees using a determinant, understand why the determinant works and cross-check the answer using eigenvalues. Recall incidence matrices, rank and determinants.
 
-The Laplacian $L=D-A$ subtracts adjacency from the diagonal degree matrix. Its rows sum to zero.
+A **spanning tree** keeps every vertex, connects them all and contains no cycle. On n vertices it has $n-1$ edges. Write $\tau(G)$ for the number of spanning trees.
 
-## Worked example
+## Example 1 — Why delete a row and a column?
 
-For a triangle the diagonal is two and all other entries are −1. Remove one matching row and column. The remaining determinant is $4-1=3$.
+The whole Laplacian has determinant zero because its rows sum to zero. Delete the row and matching column of a chosen vertex r to form $L_r$. The **Matrix Tree Theorem** says $\tau(G)=\det L_r$ for any choice of r.
 
+For a triangle delete C. The remaining block is
 
+$$
+L_C=\begin{pmatrix}2&-1\\-1&2\end{pmatrix},
+\qquad \det L_C=4-1=3.
+$$
 
-## Reasoning
+We kept the old degrees 2. Recomputing the Laplacian of the edge AB would replace them by 1 and incorrectly give zero. Direct check: removing any one of the three edges gives a different spanning tree.
 
-The Matrix Tree Theorem identifies this cofactor with the spanning tree count. Directly, deleting any one of the three triangle edges produces exactly one spanning tree.
+## Example 2 — A square
 
-## Try it yourself
+Delete D from the Laplacian of ABCDA. Expand along the first row.
 
-Repeat for the square by counting edge deletions and evaluating a three-by-three determinant.
+$$
+\begin{aligned}
+\det L_D&=\begin{vmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{vmatrix}\\
+&=2(4-1)+(-2)=4.
+\end{aligned}
+$$
+
+A spanning tree must keep three edges. Exactly four choices exist, one per missing side.
+
+<LaplacianLab topic="trees" client:visible />
+
+## Proof — Why only trees contribute
+
+Delete row r from the signed incidence matrix B to obtain R. Then $L_r=RR^T$. We use the **Cauchy–Binet identity**. For a matrix with p rows, the determinant of its product with its transpose is the sum of squared determinants of all p-column selections. Here $p=n-1$.
+
+$$
+\det L_r=\sum_{|F|=n-1}\det(R_F)^2.
+$$
+
+1. If the chosen edges contain a cycle, orient the traversal around it. With signs chosen to match the traversal, the cycle columns sum to zero. Linear dependence makes the determinant zero.
+2. If the selection is disconnected, choose a component missing r. The sum of its rows vanishes because each selected edge contributes either two opposite signs or two zeros. Again the determinant vanishes.
+3. For a tree choose a leaf different from r. Its row contains a single entry of magnitude one. Expand along this row. Removing the leaf and its edge leaves the same problem for a smaller tree. Repetition ends with a single entry of magnitude one.
+
+Each tree therefore contributes exactly one and all other selections contribute zero. This also explains why the choice of r is immaterial.
+
+## Example 3 — Use the spectrum
+
+In $\det(tI+L)$ the coefficient of t is the sum of the n principal minors of order $n-1$. To get one factor t, choose it at one diagonal position and expand the remaining determinant. Each minor counts the same trees. From the eigenvalue product $t\prod_{i=2}^n(t+\lambda_i)$ the same coefficient is $\prod_{i=2}^n\lambda_i$. Hence
+
+$$
+\tau(G)=\frac1n\prod_{i=2}^n\lambda_i.
+$$
+
+For the square the spectrum is $0,2,2,4$. The result is $16/4=4$. If a graph is disconnected a second zero remains in the product and the answer is zero.
+
+## Independent practice
+
+<details>
+<summary>How many spanning trees does a path have?</summary>
+
+Exactly one. It is already a tree and removing any edge disconnects it.
+
+</details>
+
+<details>
+<summary>A five-vertex graph has Laplacian eigenvalues 0, 1, 1, 1, 5. Count the trees.</summary>
+
+Multiply the last four entries and divide by five. The result is one. A five-vertex star has this spectrum.
+
+</details>
+
+## Verify with NumPy
+
+~~~python
+import numpy as np
+I = np.eye(4)
+A = np.roll(I,1,axis=0) + np.roll(I,-1,axis=0)
+L = 2*I-A
+for r in range(4):
+    keep = np.arange(4) != r
+    assert np.isclose(np.linalg.det(L[np.ix_(keep,keep)]),4)
+print(round(np.prod(np.linalg.eigvalsh(L)[1:])/4))
+~~~
+
+## Knowledge check
 
 <Quiz lesson="trees" client:visible />
 

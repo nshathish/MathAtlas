@@ -1,0 +1,99 @@
+---
+title: Deriving the graph Laplacian
+description: Deriving the graph Laplacian with proofs, worked examples and interactive practice.
+---
+import LaplacianLab from '../../../../../components/LaplacianLab.tsx';
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+**Reading** · Godsil and Royle, Section 13.1
+
+**Goal.** Construct the same matrix from degrees, edge columns and a local difference rule. You need adjacency and signed incidence matrices.
+
+## What does the Laplacian measure?
+
+Give each vertex a value. At each vertex, subtract each neighbour's value from its own and add the differences. A positive result means the vertex lies above its neighbours' average, provided it has a neighbour. An isolated vertex gives zero.
+
+For adjacency A and diagonal degree matrix D, the **combinatorial Laplacian** is $L=D-A$. Its action at vertex i is
+
+$$
+(Lx)_i=d_i x_i-\sum_{j\sim i}x_j
+=\sum_{j\sim i}(x_i-x_j).
+$$
+
+## Example 1 — Build L for the path
+
+A–B–C has degrees 1, 2, 1. Put them on the diagonal, write $-1$ at adjacent pairs and leave the remaining positions zero.
+
+$$
+D=\begin{pmatrix}1&0&0\\0&2&0\\0&0&1\end{pmatrix},
+\quad A=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}.
+$$
+
+$$
+L=\begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix}.
+$$
+
+Check each row sums to zero. The trace is four, twice the edge count. Symmetry follows because neighbours are mutual.
+
+<LaplacianLab topic="lapmatrix" client:visible />
+
+## Example 2 — Multiply the incidence matrix
+
+Use the signed columns $b_1=(-1,1,0)^T$ and $b_2=(0,-1,1)^T$. A column times its transpose makes a square matrix. Add these two outer products.
+
+$$
+BB^T=
+\begin{pmatrix}1&-1&0\\-1&1&0\\0&0&0\end{pmatrix}
++
+\begin{pmatrix}0&0&0\\0&1&-1\\0&-1&1\end{pmatrix}.
+$$
+
+The centre receives two diagonal contributions. The sum is exactly L. The reverse product $B^TB$ is two by two here because it compares edges.
+
+### Why the identity holds for every simple graph
+
+Diagonal entry ii of $BB^T$ is the squared length of incidence row i. Each incident edge contributes one, giving $d_i$. For two different vertices, the row dot product can receive a nonzero term only from a shared edge. Its opposite endpoint signs give $-1$. Without a shared edge the result is zero. This proves $BB^T=D-A$ entry by entry.
+
+If the unsigned matrix N is used instead, the shared product is positive. Thus $NN^T=D+A$, the **signless Laplacian**.
+
+## Example 3 — Check one signal three ways
+
+Take $x=(2,5,4)^T$. Vertex B gives $(5-2)+(5-4)=4$. Computing every row gives $Lx=(-3,4,-1)^T$. Alternatively use $B^Tx=(3,-1)^T$ and multiply by B to recover the same output.
+
+Adding a constant to every entry changes none of the differences. In particular $L\mathbf1=0$. Since the constant vector is nonzero on a nonempty graph, L is singular. Zero may occur more than once, as we will see in the components lesson.
+
+## Independent practice
+
+<details>
+<summary>Close the path with AC. Which entries of L change?</summary>
+
+The A and C diagonal entries each increase from one to two. The AC and CA entries become minus one. The middle row stays unchanged.
+
+</details>
+
+<details>
+<summary>A graph has Laplacian trace 14. How many edges does it have?</summary>
+
+Seven. The trace sums the degrees and each undirected edge contributes twice.
+
+</details>
+
+## Verify with NumPy
+
+~~~python
+import numpy as np
+B = np.array([[-1,0],[1,-1],[0,1]])
+A = np.array([[0,1,0],[1,0,1],[0,1,0]])
+D = np.diag(A.sum(axis=1))
+L = D-A
+assert np.array_equal(B @ B.T, L)
+assert np.array_equal(abs(B) @ abs(B).T, D+A)
+print(L @ [2,5,4])
+~~~
+
+## Knowledge check
+
+<Quiz lesson="lapmatrix" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="laplacian/lapmatrix" client:load />

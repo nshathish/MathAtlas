@@ -1,0 +1,97 @@
+---
+title: Laplacian spectra of standard graph families
+description: Laplacian spectra of standard graph families with proofs, worked examples and interactive practice.
+---
+import LaplacianLab from '../../../../../components/LaplacianLab.tsx';
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+**Reading** · Godsil and Royle, Sections 13.1, 13.4 and 13.5
+
+**Goal.** Derive formulas that predict spectra before running a numerical solver. Recall roots of unity, the real spectral theorem and the trace check.
+
+## Example 1 — Complete graphs
+
+Every vertex of $K_n$ sees all others. With J the all-ones matrix, $A=J-I$ and $D=(n-1)I$. Hence $L=nI-J$.
+
+The constant vector gives zero. If the entries of x sum to zero, every entry of Jx vanishes. Thus $Lx=nx$ on an $(n-1)$-dimensional subspace. For $K_4$ the spectrum is $0,4,4,4$. The trace 12 agrees with twice its six edges.
+
+## Example 2 — Cycles
+
+For a k-regular graph $L=kI-A$. If $Ax=\theta x$, then $Lx=(k-\theta)x$. The largest adjacency eigenvalue therefore gives the smallest Laplacian eigenvalue.
+
+The cycle has degree two. Consecutive entries of the Fourier vector have ratio $z=e^{2\pi i j/n}$. Each neighbour sum multiplies the entry by $z+z^{-1}=2\cos(2\pi j/n)$. Therefore
+
+$$
+\lambda(j)=2-2\cos(2\pi j/n),\quad j=0,\ldots,n-1.
+$$
+
+These indices enumerate modes, not sorted positions. For $C_4$ they give $0,2,4,2$. Sort to get $0,2,2,4$.
+
+## Example 3 — Paths and their endpoints
+
+For $P_n$ each interior row acts as $2x_i-x_{i-1}-x_{i+1}$. The endpoints have degree one. Extend the list by two imaginary entries $x_0=x_1$ and $x_{n+1}=x_n$. Now the interior rule gives exactly the correct endpoint rows.
+
+Try $x_i=\cos((i-\tfrac12)\alpha)$ for $i=1,\ldots,n$. The left boundary works because cosine is even. The right boundary requires
+
+$$
+x_{n+1}-x_n=-2\sin(n\alpha)\sin(\alpha/2)=0.
+$$
+
+Choose $\alpha=j\pi/n$ for $j=0,\ldots,n-1$. The addition formula gives $x_{i-1}+x_{i+1}=2\cos(\alpha)x_i$. Thus
+
+$$
+\lambda(j)=2-2\cos(j\pi/n).
+$$
+
+The n values are distinct because cosine decreases on this interval. Every proposed vector has a nonzero first entry. We have found all n eigenvalues. For four vertices this gives $0,2-\sqrt2,2,2+\sqrt2$.
+
+<LaplacianLab topic="families" client:visible />
+
+## Compare like with like
+
+| Family on four vertices | Edges | Algebraic connectivity |
+| --- | --- | --- |
+| Path | 3 | $2-\sqrt2$ |
+| Star | 3 | 1 |
+| Cycle | 4 | 2 |
+| Complete graph | 6 | 4 |
+
+The star spectrum from the tree proof is $0,1,1,4$. Its edge count agrees with the path yet its second eigenvalue differs. The placement of edges matters. For large n the identity $2-2\cos t=4\sin^2(t/2)$ shows that path connectivity tends to zero as the path grows.
+
+## Independent practice
+
+<details>
+<summary>Why does a single shift of the adjacency eigenvalues fail for a path of order four?</summary>
+
+The degree matrix has diagonal 1, 2, 2, 1. It cannot be written as a scalar times the identity, so the regular-graph argument does not apply.
+
+</details>
+
+<details>
+<summary>Compute the cycle spectrum for six vertices.</summary>
+
+The cosine values give 0, 1, 3, 4, 3, 1 before sorting. The trace is twelve and the second eigenvalue is one.
+
+</details>
+
+## Verify with NumPy
+
+~~~python
+import numpy as np
+for n in [4,6,10]:
+    A = np.diag(np.ones(n-1),1) + np.diag(np.ones(n-1),-1)
+    for factor in [1,2]:
+        if factor == 2:
+            A[0,-1] = A[-1,0] = 1
+        L = np.diag(A.sum(axis=1))-A
+        theory = 2-2*np.cos(factor*np.pi*np.arange(n)/n)
+        assert np.allclose(np.linalg.eigvalsh(L), np.sort(theory))
+        print(n, factor, np.sort(theory)[1])
+~~~
+
+## Knowledge check
+
+<Quiz lesson="families" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="laplacian/families" client:load />

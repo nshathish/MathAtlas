@@ -1,28 +1,90 @@
 ---
-title: Algebraic connectivity of trees
-description: Algebraic connectivity of trees with a worked example and independent practice.
+title: Algebraic connectivity and trees
+description: Algebraic connectivity and trees with proofs, worked examples and interactive practice.
 ---
+import LaplacianLab from '../../../../../components/LaplacianLab.tsx';
 import Quiz from '../../../../../components/Quiz.tsx';
 import Progress from '../../../../../components/Progress.tsx';
-import EdgeLab from '../../../../../components/EdgeLab.tsx';
 
-**Reading** · Sections 13.5–13.6
+**Reading** · Godsil and Royle, Sections 13.4–13.5
 
-Order Laplacian eigenvalues from smallest to largest. The second measures the minimum energy per squared length among nonzero vectors perpendicular to the constant vector.
+**Goal.** Use a test vector to bound the second Laplacian eigenvalue, then prove exactly when a tree reaches the bound. Recall Rayleigh quotients and component indicators.
 
-## Worked example
+## Why the second eigenvalue?
 
-On a star with at least three vertices, put 1 and −1 on two leaves and zero elsewhere. Energy and squared length are both two.
+For a graph on at least two vertices write $0=\lambda_1\le\lambda_2\le\cdots\le\lambda_n$. Its **algebraic connectivity** is $a(G)=\lambda_2$. A connected graph has exactly one zero eigenvalue, so $a(G)>0$ exactly when the graph is connected.
 
-<EdgeLab client:load />
+Minimising energy alone would allow a constant assignment. Exclude constants by requiring $\mathbf1^Tx=0$, meaning the entries add to zero. Divide by squared length so shrinking the vector cannot improve the score.
 
-## Reasoning
+$$
+\lambda_2=\min_{x\ne0,\ x\perp\mathbf1}
+\frac{\sum_{\{u,v\}\in E}(x_u-x_v)^2}{\sum_i x_i^2}.
+$$
 
-The test vector sums to zero, so its quotient gives an upper bound of one. An upper bound alone does not prove equality. Find the remaining star eigenvalues to check it.
+To prove it choose the first unit eigenvector along the constant direction. Orthogonality removes its coefficient. The quotient is then a weighted average of the remaining eigenvalues, and the next eigenvector attains the minimum. **Any admissible trial gives an upper bound.** Equality requires a minimising eigenvector.
 
-## Try it yourself
+## Example 1 — Two leaves give a universal bound
 
-Try the same argument with leaves of a longer path. Find a lower-energy assignment for the four-vertex path. Separate the inequality from the equality case in your proof.
+A tree with at least three vertices has two nonadjacent leaves. For instance, the endpoints of a longest path must be leaves, otherwise the path could extend or the tree would contain a cycle.
+
+Assign 1 to one leaf, −1 to another and zero elsewhere. The sum is zero. Only the two leaf edges contribute, each one unit. Squared length is two. Therefore every such tree satisfies $\lambda_2\le2/2=1$.
+
+## Example 2 — Improve the trial on a path
+
+For A–B–C–D try $(2,1,-1,-2)^T$. The sum is zero. Successive differences are 1, 2, 1. Thus
+
+$$
+R_L(x)=\frac{1+4+1}{4+1+1+4}=\frac35.
+$$
+
+We already know $\lambda_2<1$ without solving a polynomial. The exact value $2-\sqrt2$ is slightly smaller than this trial.
+
+<LaplacianLab topic="connectivity" client:visible />
+
+## Example 3 — Why a star attains one
+
+For a star on n vertices, assign zero to the centre and arbitrary leaf values summing to zero. Each leaf receives its own value under L. The centre receives zero. This gives eigenvalue 1 on a space of dimension $n-2$.
+
+The all-ones vector supplies zero. Give the centre value $n-1$ and each leaf value $-1$. A leaf output is $-n$ and the centre output is $n(n-1)$, giving eigenvalue n. We have accounted for all n dimensions. Thus for $n\ge3$ the second eigenvalue is one.
+
+## Proof — Can another tree attain equality?
+
+Suppose $\lambda_2=1$. The two-leaf vector from Example 1 must attain the minimum, so $Lx=x$. Choose the leaves at the ends of a longest path.
+
+If the path has at least three edges, the two leaves have distinct neighbours. At the neighbour of the positive leaf, the input is zero but the Laplacian output is −1. That contradicts $Lx=x$.
+
+The longest path must therefore have two edges. Let its middle vertex be v. If another vertex were two or more steps from v, its route to one of the two endpoints through v would have at least three edges. Hence every other vertex touches v. This is precisely a star, completing both directions.
+
+## Independent practice
+
+<details>
+<summary>Why exclude the two-vertex tree?</summary>
+
+Its two leaves are adjacent. The vector (1,−1) gives one difference of two. Its quotient is 4/2 = 2, the actual second eigenvalue.
+
+</details>
+
+<details>
+<summary>Does a trial value of one prove equality?</summary>
+
+No. On the four-vertex path the leaf trial gives one but the second trial gives 0.6. Equality needs a matching lower bound or a complete spectral argument.
+
+</details>
+
+## Verify with NumPy
+
+~~~python
+import numpy as np
+I = np.eye(4)
+for edges in [[(0,1),(1,2),(2,3)],[(0,1),(0,2),(0,3)]]:
+    B = np.column_stack([I[j]-I[i] for i,j in edges])
+    L = B @ B.T
+    a = np.linalg.eigvalsh(L)[1]
+    assert 0 < a <= 1+1e-10
+    print(round(a,6))
+~~~
+
+## Knowledge check
 
 <Quiz lesson="connectivity" client:visible />
 
