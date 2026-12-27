@@ -101,14 +101,13 @@ export default function Study() {
       </section>
       <section className="plan not-content" aria-label="Study plan">
         <h2>Study plan</h2>
-        {subject.chapters.map((c, i) => {
+        {subject.chapters.map((c) => {
           return (
             <details
               key={c.id}
               open={c.lessons.some((l) => l.path === next?.path)}
             >
               <summary>
-                <span className="unit">{String(i + 1).padStart(2, '0')}</span>
                 <strong>{c.title}</strong>
               </summary>
               {c.lessons.map((l) => {

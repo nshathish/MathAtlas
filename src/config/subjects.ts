@@ -20,7 +20,7 @@ export interface Subject {
 
 // Central catalogue: register a subject and its chapters here. Each lesson path
 // is relative to that subject. Planned entries have no path until published.
-export const subjects: Subject[] = [
+const catalogue: Subject[] = [
   {
     id: 'algebraic-graph-theory',
     title: 'Algebraic Graph Theory',
@@ -200,6 +200,23 @@ export const subjects: Subject[] = [
     ],
   },
 ];
+
+// Derive display labels before filtering unpublished lessons. Paths remain stable.
+export function numberSubject(subject: Subject): Subject {
+  return {
+    ...subject,
+    chapters: subject.chapters.map((chapter, i) => ({
+      ...chapter,
+      title: `Chapter ${i + 1} — ${chapter.title}`,
+      lessons: chapter.lessons.map((lesson, j) => ({
+        ...lesson,
+        title: `${i + 1}.${j + 1} ${lesson.title}`,
+      })),
+    })),
+  };
+}
+
+export const subjects = catalogue.map(numberSubject);
 
 export const subjectUrl = (id: string) => `/subjects/${id}/`;
 
