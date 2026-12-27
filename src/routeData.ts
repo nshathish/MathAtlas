@@ -31,6 +31,13 @@ export const onRequest = defineRouteMiddleware((context) => {
     ),
   ];
   const i = pages.findIndex((p) => p.href.replace(/\/$/, '') === path);
+  const chapter = subject.chapters.find(
+    (c) => path === subjectUrl(subject.id) + c.id,
+  );
+  const title = i > 0 ? pages[i].label : chapter?.title;
+  if (title) {
+    route.entry = { ...route.entry, data: { ...route.entry.data, title } };
+  }
   if (i >= 0) route.pagination = { prev: pages[i - 1], next: pages[i + 1] };
   else if (
     subject.notes?.some(
