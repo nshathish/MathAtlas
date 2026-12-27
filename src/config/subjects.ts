@@ -23,6 +23,7 @@ export interface Subject {
 const catalogue: Subject[] = [
   {
     id: 'algebraic-graph-theory',
+    notes: [{ title: 'Spectral Graph Laboratory', path: 'laboratory' }],
     title: 'Algebraic Graph Theory',
     icon: 'network',
     description: 'From the first edge to spectral graph theory.',

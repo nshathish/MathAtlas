@@ -1,0 +1,174 @@
+.spectral-work {
+  color: var(--ma-ink);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.spectral-work * {
+  box-sizing: border-box;
+  margin: 0;
+  min-width: 0;
+}
+.spectral-work :is(.toolbar, .tools) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: end;
+}
+.spectral-work label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.spectral-work :is(select, button) {
+  font: inherit;
+  font-weight: 600;
+  background: var(--ma-card);
+  color: var(--ma-ink);
+  border: 1px solid var(--ma-border);
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.8rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.spectral-work :is(.primary, [aria-pressed='true']:is(button)) {
+  background: var(--ma-indigo);
+  color: var(--ma-card);
+}
+.spectral-work button:hover {
+  border-color: var(--ma-indigo);
+}
+.spectral-work button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.spectral-work .editor,
+.spectral-work .stats {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 0.8rem;
+}
+.spectral-work section,
+.spectral-work .stats > div {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--ma-card);
+  border: 1px solid var(--ma-border);
+  border-radius: 1rem;
+}
+.spectral-work h2 {
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: var(--ma-ink);
+}
+.spectral-work p {
+  color: var(--ma-muted);
+  overflow-wrap: anywhere;
+}
+.spectral-work .graph-paper {
+  background: #fff;
+  border: 1px solid #e3e7ef;
+  width: 100%;
+  max-width: 420px;
+  justify-self: center;
+  border-radius: 0.8rem;
+  user-select: none;
+}
+.spectral-work .graph-paper[role='img'] {
+  max-width: 180px;
+}
+.graph-paper g[role='button'] {
+  cursor: pointer;
+}
+.graph-paper g:is(:hover, :focus-visible) .ring {
+  stroke: #0d9488;
+}
+.spectral-work .stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+.spectral-work .stats > div {
+  gap: 0.1rem;
+  background: var(--ma-indigo-bg);
+  font-size: 0.82rem;
+}
+.spectral-work .stats strong {
+  font-size: 1.22rem;
+  color: var(--ma-indigo);
+}
+.spectral-work .scroll {
+  overflow: auto;
+  max-height: 25rem;
+}
+.spectral-work table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  white-space: nowrap;
+}
+.spectral-work :is(th, td) {
+  padding: 0.45rem;
+  border-bottom: 1px solid var(--ma-border);
+}
+.spectral-work th {
+  background: var(--ma-card);
+  position: sticky;
+  left: 0;
+}
+.spectral-work thead th {
+  top: 0;
+  z-index: 1;
+}
+.spectral-work :is(.nonzero, .best td) {
+  background: var(--ma-teal-bg);
+  color: var(--ma-teal);
+}
+.spectral-work .coordinate {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr 5.5rem;
+  align-items: center;
+  text-align: right;
+  gap: 0.6rem;
+}
+.coordinate > div {
+  height: 1rem;
+  background: linear-gradient(
+    90deg,
+    var(--ma-indigo-bg) 49.7%,
+    var(--ma-muted) 50%,
+    var(--ma-indigo-bg) 50.3%
+  );
+  position: relative;
+  border-radius: 0.3rem;
+}
+.coordinate > div span {
+  position: absolute;
+  height: 100%;
+  top: 0;
+  border-radius: 0.2rem;
+}
+@container (max-width:620px) {
+  .spectral-work .editor {
+    grid-template-columns: 1fr;
+  }
+  .spectral-work .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .spectral-work section,
+  .spectral-work .stats > div {
+    padding: 0.75rem;
+  }
+  .spectral-work :is(th, td) {
+    padding: 0.3rem;
+    font-size: 0.82rem;
+  }
+  .spectral-work button {
+    padding: 0.45rem 0.55rem;
+  }
+}
