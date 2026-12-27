@@ -1,0 +1,94 @@
+---
+title: Tight interlacing
+description: Tight interlacing with proofs, worked examples and interactive practice.
+---
+import BoundsLab from '../../../../../components/BoundsLab.tsx';
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+**Reading** · Godsil and Royle, Section 9.5 and Haemers, Interlacing Eigenvalues and Graphs
+
+**Goal.** Decide when equality in interlacing forces a smaller matrix to capture exact eigenvectors. Recall the equality case for the Rayleigh quotient.
+
+## What does tight mean?
+
+Let $B=S^TAS$ with A real symmetric of order n and S having m orthonormal columns. Write the two spectra in descending order and put $r=n-m$. Ordinary interlacing places every $\mu_i$ between $\theta_i$ and $\theta_{i+r}$.
+
+Interlacing is **tight** if there is one split point $0\le k\le m$ such that
+
+$$
+\begin{aligned}
+\mu_i&=\theta_i &&(1\le i\le k),\\
+\mu_i&=\theta_{i+r} &&(k<i\le m).
+\end{aligned}
+$$
+
+Take the first k values from the top of the original list and the remaining values from the bottom. You can also take everything from one end. A single matched entry usually tells you too little.
+
+## Example 1 — A complete match
+
+A diagonal matrix with entries $6,3,1$ has those three eigenvalues. Select its first and last coordinates. The compression has values $6,1$. The first hits its upper bound and the second its lower bound. The split $k=1$ works.
+
+## Example 2 — Equality in the middle
+
+For the square and its induced three-vertex path the middle zero is forced. But $\sqrt2$ lies strictly between 2 and 0. It hits neither endpoint, so no split works. Interlacing holds without being tight.
+
+<BoundsLab topic="tight" client:visible />
+
+## Example 3 — An invariant space without tightness
+
+Keep only the middle coordinate of $\operatorname{diag}(6,3,1)$. Every vector on this axis remains there after multiplication. We call such a subspace **invariant**. Its single eigenvalue 3 is strictly between 6 and 1, so tightness fails. This example disproves the converse of the theorem below.
+
+## Proof — Tightness forces invariance
+
+The conclusion is $AS=SB$. It means applying A after embedding a vector gives exactly the same result as applying B first and then embedding.
+
+Choose orthonormal eigenvectors $y_i$ of B and put $x_i=Sy_i$. These vectors are orthonormal, and $R_A(x_i)=\mu_i$.
+
+1. If the top block is nonempty, $R_A(x_1)=\theta_1$. Rayleigh equality says $Ax_1=\theta_1x_1$.
+2. Restrict A to the orthogonal complement of this vector. Symmetry makes the complement invariant because $x_1^TAv=(Ax_1)^Tv=0$ there. We removed one occurrence of the largest eigenvalue. The next maximum is $\theta_2$.
+3. Repeat through the top block. Each next vector is perpendicular to those removed, so equality again gives an eigenvector. Repeated values cause no problem because we remove just one direction each time.
+4. Work from the bottom in reverse order, using minima instead of maxima. Tightness gives exactly the successive smallest values. Either block may be empty.
+
+Now $ASy_i=Ax_i=\mu_i x_i=SBy_i$ for every basis vector. Linear maps agreeing on a basis agree everywhere, so $AS=SB$.
+
+**Practical check.** Compute the residual $AS-SB$. A nonzero entry rules out tightness. A zero residual establishes invariance, but Example 3 shows why you must still check the split.
+
+## Independent practice
+
+<details>
+<summary>For 8, 5, 2, −1 and compressed values 8, 5, which split works?</summary>
+
+Both values match the upper bounds, so k = 2. No lower matches are needed.
+
+</details>
+
+<details>
+<summary>For the same original spectrum, can 5, 2 be tight?</summary>
+
+No. At position one the bounds are 8 and 2. The value 5 lies strictly between them. Selecting the middle two axes of a diagonal matrix realises this example.
+
+</details>
+
+## Verify with NumPy
+
+~~~python
+import numpy as np
+A = np.diag([6.,3.,1.])
+theta = np.linalg.eigvalsh(A)[::-1]
+for keep in [[0,2],[1]]:
+    S = np.eye(3)[:,keep]
+    B = S.T @ A @ S
+    mu = np.linalg.eigvalsh(B)[::-1]
+    r = len(A)-len(mu)
+    splits = [k for k in range(len(mu)+1)
+              if np.allclose(mu, np.r_[theta[:k],theta[k+r:]])]
+    assert np.allclose(A @ S, S @ B)
+    print(keep, splits)
+~~~
+
+## Knowledge check
+
+<Quiz lesson="tight" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="bounds/tight" client:load />

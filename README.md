@@ -8,7 +8,7 @@ Fresh study path based on MathAtlas e0838b7. Use Node 24 and npm. Extract into a
 Open http://localhost:4321/subjects/algebraic-graph-theory/ . Use the same browser and origin each session. To verify run npm test, npm run check and npm run build. Cloudflare Pages output is dist. No deployment or account required for local study.
 
 ## Plan
-25 short companion lessons, one multiple-choice check per lesson and a research diary. Read the indicated textbook sections alongside each lesson. Schedule from 21 Dec 2026 through 27 Jan 2027. Rest 25 Dec, review 1 Jan. Research runs in parallel. Progress is manual and browser-local. The reset button clears only the new lesson checklist. Quiz selections are temporary. Copy important diary entries elsewhere before clearing browser data.
+30 lessons with interactive experiments, multiple-choice checks and a research diary. Read the indicated textbook sections alongside each lesson. Schedule from 21 Dec 2026 through 27 Jan 2027. Rest 25 Dec, review 1 Jan. Research runs in parallel. Progress is manual and browser-local. The reset button clears only the new lesson checklist. Quiz selections are temporary. Copy important diary entries elsewhere before clearing browser data.
 
 ## Editing
 Edit src/config/subjects.ts for sequence, src/content/docs/subjects/algebraic-graph-theory for MDX, src/lib/quizzes/algebraic-graph-theory for questions and src/components/Study.tsx for milestones. EdgeLab.tsx compares two fixed graphs with known connectivity values. It is not a general solver.

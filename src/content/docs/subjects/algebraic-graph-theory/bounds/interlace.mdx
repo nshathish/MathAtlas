@@ -1,28 +1,94 @@
 ---
-title: Eigenvalue interlacing
-description: Eigenvalue interlacing with a worked example and independent practice.
+title: Cauchy interlacing theorem
+description: Cauchy interlacing theorem with proofs, worked examples and interactive practice.
 ---
+import BoundsLab from '../../../../../components/BoundsLab.tsx';
 import Quiz from '../../../../../components/Quiz.tsx';
 import Progress from '../../../../../components/Progress.tsx';
 
+**Reading** · Godsil and Royle, Sections 9.1–9.2 and 9.5
 
-**Reading** · Sections 9.1–9.2
+**Goal.** Predict where the eigenvalues of an induced subgraph can lie. Use descending order throughout. Recall principal submatrices and both Courant–Fischer formulas.
 
-Delete one vertex and its incident edges. The remaining adjacency matrix is a principal submatrix. Its eigenvalues fit between successive original eigenvalues in descending order.
+## Example 1 — Place each number in a gap
 
-## Worked example
+Delete one corner from the square. The four original eigenvalues are $2,0,0,-2$. The surviving path has eigenvalues $\sqrt2,0,-\sqrt2$.
 
-The square has spectrum 2, 0, 0, −2. Deleting a vertex leaves a three-vertex path with spectrum $\sqrt2,0,-\sqrt2$.
+| Position | Upper endpoint | Path value | Lower endpoint |
+| --- | --- | --- | --- |
+| 1 | 2 | $\sqrt2$ | 0 |
+| 2 | 0 | 0 | 0 |
+| 3 | 0 | $-\sqrt2$ | −2 |
 
+The two original zeros **force** the middle value to be zero. You could predict it before calculating any determinant. Equality at a boundary is allowed.
 
+<BoundsLab topic="interlace" client:visible />
 
-## Reasoning
+## Statement — One or several deletions
 
-For a real symmetric A and one deletion, $\theta_i\geq\mu_i\geq\theta_{i+1}$. The middle eigenvalue in this example must lie between two zeros.
+Let A be real symmetric of order n. Let B be a principal submatrix of order m with eigenvalues $\mu_1\ge\cdots\ge\mu_m$. Put $r=n-m$. Then
 
-## Try it yourself
+$$
+\theta_i\ge\mu_i\ge\theta_{i+r},\qquad 1\le i\le m.
+$$
 
-Check all three inequalities. Repeat with a triangle and a single edge. Read the Petersen example and identify the deleted vertices.
+With one deletion the lower index is $i+1$. With three deletions the gap spans three places. The theorem also holds for $B=S^TAS$ whenever the m columns of S are orthonormal. This broader version will let us group vertices.
+
+## Proof — Restrict the allowed subspaces
+
+**First compare quotients.** Put $x=Sy$. Since $S^TS=I$, length is preserved. Thus
+
+$$
+R_B(y)=\frac{y^TS^TASy}{y^Ty}=R_A(Sy).
+$$
+
+The map is injective and preserves subspace dimensions. Searching in the smaller space is equivalent to searching inside the column space of S.
+
+**Upper bound.** Max–min for $\mu_i$ tests i-dimensional subspaces inside that column space. Max–min for $\theta_i$ tests all i-dimensional subspaces. Removing choices cannot increase a maximum. Hence $\mu_i\le\theta_i$.
+
+**Lower bound.** Min–max for $\mu_i$ tests subspaces of dimension $m-i+1$. Removing choices cannot decrease a minimum. In the original space solve $n-j+1=m-i+1$ to get $j=i+n-m$. Hence $\mu_i\ge\theta_{i+r}$. This index calculation is why the lower bound shifts.
+
+## Example 2 — Two deletions
+
+Delete two adjacent vertices of the square. The remaining edge has spectrum $1,-1$. Since $r=2$, the tests are $2\ge1\ge0$ and $0\ge-1\ge-2$. Deleting opposite vertices instead gives $0,0$, also permitted. Interlacing constrains the answer without usually determining it.
+
+## Example 3 — Rule out a proposed subgraph
+
+A star with three leaves has spectrum $\sqrt3,0,0,-\sqrt3$. A triangle has largest eigenvalue 2. If it were induced inside the star, its largest eigenvalue would be at most $\sqrt3$. Since $2>\sqrt3$, that is impossible. This argument uses only the first inequality.
+
+**A trap for Laplacians.** Deleting a vertex also decreases its neighbours' degrees. The surviving principal block of the original Laplacian keeps the old degrees. It therefore need not be the smaller graph's Laplacian.
+
+## Independent practice
+
+<details>
+<summary>If an eigenvalue occurs four times, how many copies must survive one deletion?</summary>
+
+At least three. Each consecutive pair of equal endpoints forces a value between them. There are three such pairs.
+
+</details>
+
+<details>
+<summary>Apply the theorem to a matrix with spectrum 5, 3, 1, −2, −4 compressed to order three. Bound the second value.</summary>
+
+The shift is two, so the second value lies between the second and fourth original values, giving −2 to 3 inclusive.
+
+</details>
+
+## Verify with NumPy
+
+~~~python
+import numpy as np
+A = np.array([[0,1,0,1],[1,0,1,0],[0,1,0,1],[1,0,1,0]])
+theta = np.linalg.eigvalsh(A)[::-1]
+for keep in [[0,1,2],[0,1],[0,2]]:
+    mu = np.linalg.eigvalsh(A[np.ix_(keep,keep)])[::-1]
+    r = len(A)-len(mu)
+    assert np.all(theta[:-r]+1e-10 >= mu)
+    assert np.all(mu >= theta[r:]-1e-10)
+    print(mu.round(5))
+~~~
+
+## Knowledge check
 
 <Quiz lesson="interlace" client:visible />
 

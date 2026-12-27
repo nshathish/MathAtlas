@@ -1,0 +1,105 @@
+---
+title: Rayleigh quotient
+description: Rayleigh quotient with proofs, worked examples and interactive practice.
+---
+import BoundsLab from '../../../../../components/BoundsLab.tsx';
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+**Reading** · Godsil and Royle, Sections 8.4 and 9.5
+
+**Goal.** Use one trial vector to bound an eigenvalue without solving a polynomial. Recall dot products and orthonormal eigenvectors.
+
+## How much of the output points along the input?
+
+For a nonzero real vector x and a real symmetric matrix A, the **Rayleigh quotient** is
+
+$$
+R_A(x)=\frac{x^TAx}{x^Tx}.
+$$
+
+The numerator dots the input with its output. The denominator is squared length. To see why we divide, write $Ax=cx+r$ with r perpendicular to x. Taking the dot product with x gives $x^TAx=cx^Tx$. Hence c is exactly the quotient. An eigenvector has zero remainder.
+
+## Example 1 — One edge
+
+The adjacency matrix of a single edge swaps the two entries. For $x=(2,1)^T$ the output is $(1,2)^T$. Thus
+
+$$
+R_A(x)=\frac{2(1)+1(2)}{2^2+1^2}=\frac45.
+$$
+
+The two eigenvalues are 1 and −1. Our answer lies between them even though neither equals it. Multiplying x by 3 multiplies both numerator and denominator by 9, so the direction alone matters.
+
+## Example 2 — Count each edge twice
+
+For adjacency matrices,
+
+$$
+x^TAx=2\sum_{\{i,j\}\in E}x_ix_j.
+$$
+
+Indeed the double sum contains both ij and ji, and no diagonal terms. For A–B–C choose $x=(1,t,1)^T$. Both edges contribute t before doubling, giving
+
+$$
+R_A(x)=\frac{4t}{2+t^2}.
+$$
+
+At $t=1$ this is $4/3$. At $t=2$ it is again $4/3$. Between these choices, $t=\sqrt2$ gives $\sqrt2$. The neighbour sums are then $(\sqrt2,2,\sqrt2)^T=\sqrt2 x$.
+
+<BoundsLab topic="rayleigh" client:visible />
+
+## Proof — Why this gives a bound
+
+Order the eigenvalues $\theta_1\ge\cdots\ge\theta_n$. Expand $x=\sum_i c_iq_i$ in an orthonormal eigenbasis. Then $Ax=\sum_i c_i\theta_iq_i$. Orthogonality removes the cross terms in both dot products.
+
+$$
+R_A(x)=\frac{\sum_i c_i^2\theta_i}{\sum_i c_i^2}.
+$$
+
+The weights are nonnegative and sum to one after division. A weighted average lies between the smallest and largest entries. Therefore
+
+$$
+\theta_n\le R_A(x)\le\theta_1.
+$$
+
+Equality at the top requires every nonzero coefficient to belong to the top eigenspace. Even one positive weight on a smaller eigenvalue would pull the average down. The bottom case works the same way.
+
+## Example 3 — A negative quotient
+
+On the square give consecutive vertices values $1,-1,1,-1$. Each edge contributes −1. The numerator is −8 and the denominator is 4. Hence $R=-2$. Each vertex receives minus twice its own value. Since the square spectrum is $2,0,0,-2$, this vector reaches the minimum.
+
+**Important distinction.** A single trial quotient is a lower bound for the largest eigenvalue and an upper bound for the smallest. A zero quotient need not mean that the vector belongs to the kernel.
+
+## Independent practice
+
+<details>
+<summary>Find a zero quotient on a single edge with nonzero output.</summary>
+
+Take (1,0). The output (0,1) is perpendicular to the input, so the numerator is zero although the output is nonzero.
+
+</details>
+
+<details>
+<summary>How can a trial vector with quotient 2.7 disprove a proposed upper bound of 2.5?</summary>
+
+The largest eigenvalue is at least 2.7. One valid vector suffices. A trial value below 2.5 would not prove the upper bound.
+
+</details>
+
+## Verify with NumPy
+
+~~~python
+import numpy as np
+A = np.array([[0,1,0],[1,0,1],[0,1,0]])
+for t in [1, np.sqrt(2), 2, -np.sqrt(2)]:
+    x = np.array([1,t,1])
+    R = (x @ A @ x) / (x @ x)
+    assert np.isclose(R, 4*t/(2+t*t))
+    print(round(R, 5), np.allclose(A @ x, R*x))
+~~~
+
+## Knowledge check
+
+<Quiz lesson="rayleigh" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="bounds/rayleigh" client:load />

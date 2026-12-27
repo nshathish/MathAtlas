@@ -132,17 +132,38 @@ const catalogue: Subject[] = [
         dates: '7–12 Jan',
         lessons: [
           {
-            title: 'Eigenvalue interlacing',
+            title: 'Principal submatrices and vertex deletion',
+            path: 'bounds/deletion',
+            quiz: 'deletion',
+          },
+          {
+            title: 'Rayleigh quotient',
+            path: 'bounds/rayleigh',
+            quiz: 'rayleigh',
+          },
+          {
+            title: 'Courant–Fischer theorem',
+            path: 'bounds/minmax',
+            quiz: 'minmax',
+          },
+          {
+            title: 'Cauchy interlacing theorem',
             path: 'bounds/interlace',
             quiz: 'interlace',
           },
+          { title: 'Tight interlacing', path: 'bounds/tight', quiz: 'tight' },
           {
-            title: 'Equitable partitions and quotient matrices',
+            title: 'Equitable partitions',
+            path: 'bounds/equitable',
+            quiz: 'equitable',
+          },
+          {
+            title: 'Quotient matrices and eigenvector lifting',
             path: 'bounds/quotient',
             quiz: 'quotient',
           },
           {
-            title: 'Average degree and eigenvalue bounds',
+            title: 'Spectral radius and eigenvalue bounds',
             path: 'bounds/average',
             quiz: 'average',
           },
