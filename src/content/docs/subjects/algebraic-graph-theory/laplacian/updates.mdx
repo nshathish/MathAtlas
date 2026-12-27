@@ -1,0 +1,103 @@
+---
+title: Edge addition and eigenvalue interlacing
+description: Edge addition and eigenvalue interlacing with proofs, worked examples and interactive practice.
+---
+import LaplacianLab from '../../../../../components/LaplacianLab.tsx';
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+**Reading** · Godsil and Royle, Sections 13.5–13.6
+
+**Goal.** Predict how an edge changes the Laplacian, prove an interlacing bound and design a small reproducible investigation. All comparisons use the same labelled vertex set.
+
+## Example 1 — A single edge changes four entries
+
+Close A–B–C by adding AC. Let $u=e_A-e_C=(1,0,-1)^T$. The degree entries AA and CC rise by one. AC and CA fall by one. Write the update as
+
+$$
+L'=L+uu^T,\qquad
+uu^T=\begin{pmatrix}1&0&-1\\0&0&0\\-1&0&1\end{pmatrix}.
+$$
+
+This is a **rank-one update** because the output $u(u^Tx)$ always lies on the line through u. Its added energy is $(x_A-x_C)^2$. The path spectrum $0,1,3$ becomes $0,3,3$. The trace rises by two, exactly the sum of the two new degree contributions.
+
+## Proof — Why no ordered value decreases
+
+For every nonzero x,
+
+$$
+R_{L'}(x)=R_L(x)+\frac{(x_i-x_j)^2}{x^Tx}\ge R_L(x).
+$$
+
+In ascending order the kth eigenvalue is the minimum over k-dimensional subspaces of the maximum quotient on each. Each subspace maximum can only rise, so $\lambda_k(L')\ge\lambda_k(L)$.
+
+To bound the increase, take the span of the first $k+1$ old eigenvectors. Intersect it with $u^\perp$. One linear constraint leaves at least k dimensions. On this intersection the update vanishes and the old quotient is at most $\lambda_{k+1}(L)$. Choose any k-dimensional subspace there. Its maximum bounds the new minimum from above. Hence for $k<n$,
+
+$$
+\lambda_k(L)\le\lambda_k(L')\le\lambda_{k+1}(L).
+$$
+
+The last eigenvalue has no next neighbour. For edge deletion apply the same theorem in reverse, starting from the graph with the edge missing.
+
+## Example 2 — Compare every missing edge on a path
+
+The four-vertex path has three missing pairs. Adding AD closes the square and gives $\lambda_2=2$. Adding AC gives a triangle with a pendant vertex. Its Laplacian has eigenvalues $0,1,3,4$. To verify them use the constant vector and multiply by the three vectors $(1,1,0,-2)^T$, $(1,-1,0,0)^T$ and $(1,1,-3,1)^T$ respectively. Reflection gives the same result for BD.
+
+<LaplacianLab topic="updates" client:visible />
+
+## Example 3 — When an extra edge makes no difference to connectivity
+
+Start from the square and add AC. The vector $(0,1,0,-1)^T$ has old eigenvalue 2 and equal values at A and C. It survives unchanged. Monotonicity prevents the new second value from falling below 2 and this zero-sum vector prevents it rising above 2. Equality follows.
+
+More generally, for a unit Fiedler vector f of a connected graph, evaluate the new quotient at f. This gives
+
+$$
+0\le a(G+ij)-a(G)\le(f_i-f_j)^2.
+$$
+
+The right side is an **upper bound**. The best new direction may differ from f. For research, compare every candidate, record ties and check small cases by hand before proposing a general rule.
+
+## Independent practice
+
+<details>
+<summary>If adding an edge connects two of three components, must the second eigenvalue increase?</summary>
+
+No. Two components remain, so the first two eigenvalues are still zero.
+
+</details>
+
+<details>
+<summary>An old spectrum begins 0, 0.7, 1.3. Could one unweighted edge raise the second value to 1.6?</summary>
+
+No. Rank-one interlacing puts the new second value between 0.7 and 1.3.
+
+</details>
+
+## Verify with NumPy
+
+~~~python
+import numpy as np
+from itertools import combinations
+for n in [4,6]:
+    I = np.eye(n)
+    B = np.diff(I,axis=0)
+    L = B.T @ B
+    old = np.linalg.eigvalsh(L)
+    scores = {}
+    for i,j in combinations(range(n),2):
+        if j == i+1:
+            continue
+        u = I[i]-I[j]
+        new = np.linalg.eigvalsh(L + np.outer(u,u))
+        assert np.all(new >= old-1e-9)
+        assert np.all(new[:-1] <= old[1:]+1e-9)
+        scores[i+1,j+1] = new[1]
+    best = max(scores.values())
+    print(n, best, [e for e,v in scores.items() if np.isclose(v,best)])
+~~~
+
+## Knowledge check
+
+<Quiz lesson="updates" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="laplacian/updates" client:load />

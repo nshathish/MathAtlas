@@ -1,0 +1,98 @@
+---
+title: Incidence matrices and orientations
+description: Incidence matrices and orientations with proofs, worked examples and interactive practice.
+---
+import LaplacianLab from '../../../../../components/LaplacianLab.tsx';
+import Quiz from '../../../../../components/Quiz.tsx';
+import Progress from '../../../../../components/Progress.tsx';
+
+**Reading** · Godsil and Royle, Sections 8.2–8.3 and 13.1
+
+**Goal.** Read an edge as a column, distinguish the two incidence conventions and predict what reversing an arrow does. Recall the transpose and matrix multiplication from Chapter 2.
+
+## Two different questions about one graph
+
+On the path A–B–C, the adjacency matrix answers “Which vertices are neighbours?” An incidence matrix answers “Which vertices touch this particular edge?” Give each **vertex a row** and each **edge a column**. A graph with n vertices and m edges gives an $n\times m$ matrix.
+
+We work with finite simple undirected graphs. We choose arrows only to keep track of signs. You can still travel along each edge in either direction.
+
+## Example 1 — Build the columns by hand
+
+Use row order A, B, C and edge order AB, BC. The unsigned incidence matrix N puts a 1 at each endpoint. For the signed matrix B choose A to B and B to C. Put $-1$ at the tail, $+1$ at the head and 0 elsewhere.
+
+$$
+N=\begin{pmatrix}1&0\\1&1\\0&1\end{pmatrix},
+\qquad B=\begin{pmatrix}-1&0\\1&-1\\0&1\end{pmatrix}.
+$$
+
+Read across the middle row of B. The first arrow arrives and the second leaves. Each signed column sums to zero. The row sums need not vanish. To recover a degree count the **nonzero entries** in that row.
+
+<LaplacianLab topic="incidence" client:visible />
+
+## Example 2 — Send values from vertices to edges
+
+Set the vertex values to $x=(2,5,4)^T$. The transpose has one row per edge. Multiply in the indicated order.
+
+$$
+B^Tx=\begin{pmatrix}-1&1&0\\0&-1&1\end{pmatrix}
+\begin{pmatrix}2\\5\\4\end{pmatrix}
+=\begin{pmatrix}5-2\\4-5\end{pmatrix}
+=\begin{pmatrix}3\\-1\end{pmatrix}.
+$$
+
+The negative sign on BC means the value falls along that arrow. Reverse BC and the second difference becomes 1. The squared differences still add to $9+1=10$.
+
+## Example 3 — Send edge flows back to vertices
+
+Suppose four units travel along AB and one along BC. Multiply $f=(4,1)^T$ by B.
+
+$$
+Bf=(-4,\,4-1,\,1)^T=(-4,3,1)^T.
+$$
+
+A loses four units, B retains three and C receives one. The total is zero because each edge contributes one loss and one gain. If you reverse the reference arrow on BC, the **same physical flow** must now be recorded as $-1$ in its coordinate.
+
+## Proof — Why the choice of arrows disappears
+
+Write R for a diagonal matrix with a minus one for each reversed edge and a plus one elsewhere. Right multiplication changes exactly the desired column signs, so the new matrix is $B'=BR$. Every sign squares to one. Therefore
+
+$$
+B'(B')^T=BRR^TB^T=BB^T.
+$$
+
+This explains why the product in the next lesson belongs to the underlying graph. The individual columns still depend on the arrows.
+
+## Independent practice
+
+<details>
+<summary>What happens to the incidence matrix when an isolated vertex is added?</summary>
+
+Add a zero row. No edge touches the new vertex, so the number of columns stays fixed.
+
+</details>
+
+<details>
+<summary>Can a directed reference cycle carry nonzero flow with zero net change?</summary>
+
+Yes. Orient a triangle cyclically and place one unit on each edge. Each vertex receives one and sends one, so the flow vector is nonzero but Bf vanishes.
+
+</details>
+
+## Verify with NumPy
+
+~~~python
+import numpy as np
+B = np.array([[-1,0],[1,-1],[0,1]])
+x = np.array([2,5,4])
+C = B @ np.diag([1,-1])
+assert np.array_equal(B.T @ x, [3,-1])
+assert np.array_equal(C.T @ x, [3,1])
+assert np.array_equal(B @ B.T, C @ C.T)
+print(B @ [4,1])
+~~~
+
+## Knowledge check
+
+<Quiz lesson="incidence" client:visible />
+
+<Progress subject="algebraic-graph-theory" lesson="laplacian/incidence" client:load />
