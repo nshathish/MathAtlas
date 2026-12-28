@@ -27,6 +27,30 @@ For a real $m\times n$ matrix A, multiplication is a linear map from $\mathbb R^
 
 The name column space comes from $Ax=x_1A_1+\cdots+x_nA_n$, where $A_j$ denotes column j. Vary the input and you obtain every linear combination of the columns.
 
+### From one vector to a whole space
+
+Write $v=(1,1,1)^T$. The superscript $T$ turns the row into a column. Choosing a real number $t$ gives a **scalar multiple** $tv$. For example, $5v=(5,5,5)^T$ and $-2v=(-2,-2,-2)^T$.
+
+The **span** of a list of vectors consists of all their linear combinations. With one vector we have just one coefficient to choose.
+
+$$
+\operatorname{span}\{v\}
+=\{tv\mid t\in\mathbb R\}
+=\{(t,t,t)^T\mid t\in\mathbb R\}.
+$$
+
+Read the vertical bar as “such that”. The braces in $\{v\}$ enclose a single generator. Its span is the entire line through the origin in direction $v$, including the zero vector when $t=0$.
+
+With two vectors $u,v$ the combinations have the form $su+tv$. Does that always give two directions? Try $u=2v$. Then $su+tv=(2s+t)v$, so we still have the same line.
+
+- Vectors are **linearly independent** if the only way to combine them to make zero is to set every coefficient to zero.
+- A **basis** is an independent set that spans the space. For our line, $\{v\}$ is a basis. Adding $2v$ makes the set dependent because $2v-u=0$ when $u=2v$.
+- The **dimension** counts the vectors in a basis. Our line contains infinitely many points and has dimension one. The space containing only the zero vector has dimension zero and an empty basis.
+
+### Reading a kernel equation
+
+The statement $x\in\ker(A)$ says that one particular input passes the test $Ax=\mathbf 0$. The stronger claim $\ker(A)=\operatorname{span}\{v\}$ says that **every multiple of $v$ works and every solution is one of those multiples**. Checking $Av=\mathbf 0$ proves the first part by linearity. Solving the equations gives us the second part.
+
 ## Worked example 1 — Solve a homogeneous system
 
 A system is **homogeneous** when the right side is zero. Start with
@@ -79,6 +103,76 @@ The first vector is one particular solution. The second spans the kernel. Raisin
 
 In general, if $Ax_0=y$, every other solution satisfies $A(x-x_0)=0$. Conversely, adding any kernel vector to $x_0$ preserves y. This explains why a consistent system has a unique answer precisely when the kernel is trivial.
 
+## Worked example 3 — Why the Laplacian kernel is a line
+
+Keep the path $P_3$ with edges $AB$ and $BC$. The adjacency matrix $M$ adds neighbouring values. The **Laplacian** $L=D-M$ subtracts that sum from the vertex's own value multiplied by its degree. Here $D$ has diagonal entries $1,2,1$.
+
+$$
+L=\begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix},
+\qquad
+L\begin{pmatrix}a\\b\\c\end{pmatrix}
+=\begin{pmatrix}a-b\\(b-a)+(b-c)\\c-b\end{pmatrix}.
+$$
+
+**Step 1. Test individual inputs.** Think of $a,b,c$ as temperatures at the three vertices.
+
+| Input $x$ | Output $Lx$ | In the kernel? |
+| --- | --- | --- |
+| $(5,5,5)^T$ | $(0,0,0)^T$ | Yes |
+| $(0,0,0)^T$ | $(0,0,0)^T$ | Yes |
+| $(1,2,3)^T$ | $(-1,0,1)^T$ | No |
+
+In the last row the two differences at B cancel. Both endpoints still give nonzero outputs. Membership requires **every** output coordinate to vanish.
+
+**Step 2. Find all solutions.** Setting the first and last entries to zero gives $a=b$ and $c=b$. The middle equation now reads $(b-b)+(b-b)=0$, so it imposes no further condition. Choose $c=t$ freely. The other two values are forced.
+
+$$
+x=\begin{pmatrix}t\\t\\t\end{pmatrix}
+=t\begin{pmatrix}1\\1\\1\end{pmatrix}.
+$$
+
+Conversely, any such vector makes every difference zero. We have proved both directions of the equality
+
+$$
+\boxed{\ker(L)=\operatorname{span}\left\{\begin{pmatrix}1\\1\\1\end{pmatrix}\right\}.}
+$$
+
+**Step 3. Locate the free variable by elimination.** Add row one to row two, then add the updated row two to row three. Finally add row two to row one. The right side stays zero throughout.
+
+$$
+L\longrightarrow
+\begin{pmatrix}1&-1&0\\0&1&-1\\0&0&0\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&0&-1\\0&1&-1\\0&0&0\end{pmatrix}.
+$$
+
+Columns one and two contain pivots, so the rank is two. Column three is free, so the nullity is one. The basis $\{(1,1,1)^T\}$ contains one vector even though that vector has three coordinates.
+
+**Step 4. Compare the two matrices.** What change to the input leaves the output unchanged?
+
+| Matrix on the same path | Change we can make | Kernel basis |
+| --- | --- | --- |
+| Adjacency $M$ | Raise A and lower C by the same amount | $\{(1,0,-1)^T\}$ |
+| Laplacian $L$ | Shift all three temperatures equally | $\{(1,1,1)^T\}$ |
+
+Both kernels have dimension one, yet they are different lines. For example, $M(1,1,1)^T=(1,2,1)^T$.
+
+### What changes when C becomes isolated?
+
+Remove $BC$. Only A and B must agree. The third row is now zero because C has degree zero and no neighbours.
+
+$$
+L'=\begin{pmatrix}1&-1&0\\-1&1&0\\0&0&0\end{pmatrix},
+\qquad
+x=\begin{pmatrix}s\\s\\t\end{pmatrix}
+=s\begin{pmatrix}1\\1\\0\end{pmatrix}
++t\begin{pmatrix}0\\0\\1\end{pmatrix}.
+$$
+
+The first coefficient sets the temperature on A and B. The second sets it on C. To get the zero vector, the first coordinate forces $s=0$ and the last forces $t=0$. The two generators are independent and span the kernel, so they form a basis. Nullity rises to two and rank drops to one.
+
+This is the pattern proved in [Kernel, rank and connected components](/subjects/algebraic-graph-theory/laplacian/components/). Each connected component contributes one independent constant. The equation $Lx=0x$ also explains why the kernel is the eigenspace for eigenvalue zero. Only its nonzero vectors qualify as eigenvectors.
+
 ## Proof — Rank plus nullity equals the number of columns
 
 Let the kernel have a basis $u_1,\ldots,u_k$. Extend it to a basis of the input space by adding $v_1,\ldots,v_{n-k}$. We claim that the images of the added vectors form an image basis.
@@ -92,9 +186,16 @@ $$
 \operatorname{rank}A+\dim\ker A=n.
 $$
 
-The path has three input coordinates and one lost direction. Its rank is two. For a square matrix, a nontrivial kernel also means determinant zero and no inverse.
+For the original path, both matrices have three input coordinates and one lost direction. Each has rank two. For a square matrix, a nontrivial kernel also means determinant zero and no inverse.
 
 ## Independent practice
+
+<details>
+<summary>Can (2,2,2) and (−3,−3,−3) together form a basis for the path Laplacian kernel?</summary>
+
+Each vector alone spans the kernel. Together they are dependent because three times the first plus twice the second gives zero. The nullity remains one.
+
+</details>
 
 <details>
 <summary>A matrix has four rows, six columns and rank three. Can its kernel be trivial?</summary>
