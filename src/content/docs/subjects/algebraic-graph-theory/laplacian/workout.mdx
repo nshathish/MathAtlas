@@ -1,0 +1,20 @@
+---
+title: Workout Exercises
+description: Proof practice for The graph Laplacian with optional hints.
+---
+import Progress from '../../../../../components/Progress.tsx';
+
+**The graph Laplacian**
+
+## Cutting a cycle
+
+Delete one edge from $C_n$, then delete a second distinct edge. For each of the three graphs, determine the rank and nullity of its Laplacian. Prove your answers using the energy identity and give a basis for the final kernel.
+
+<details>
+<summary>Hint</summary>
+
+When $x^TLx=0$, every edge joins equal values. How many values can you choose independently after each deletion?
+
+</details>
+
+<Progress subject="algebraic-graph-theory" lesson="laplacian/workout" client:load />
