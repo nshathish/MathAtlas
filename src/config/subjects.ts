@@ -51,6 +51,7 @@ const catalogue: Subject[] = [
             path: 'graphs/symmetry',
             quiz: 'symmetry',
           },
+          { title: 'Workout Exercises', path: 'graphs/workout' },
         ],
       },
       {
@@ -88,6 +89,7 @@ const catalogue: Subject[] = [
             path: 'linear/orthogonal',
             quiz: 'orthogonal',
           },
+          { title: 'Workout Exercises', path: 'linear/workout' },
         ],
       },
       {
@@ -125,6 +127,7 @@ const catalogue: Subject[] = [
             path: 'spectra/decomposition',
             quiz: 'decomposition',
           },
+          { title: 'Workout Exercises', path: 'spectra/workout' },
         ],
       },
       {
@@ -168,6 +171,7 @@ const catalogue: Subject[] = [
             path: 'bounds/average',
             quiz: 'average',
           },
+          { title: 'Workout Exercises', path: 'bounds/workout' },
         ],
       },
       {
@@ -225,6 +229,7 @@ const catalogue: Subject[] = [
             path: 'laplacian/drawing',
             quiz: 'drawing',
           },
+          { title: 'Workout Exercises', path: 'laplacian/workout' },
         ],
       },
       {
@@ -247,6 +252,7 @@ const catalogue: Subject[] = [
             path: 'research/review',
             quiz: 'review',
           },
+          { title: 'Workout Exercises', path: 'research/workout' },
         ],
       },
     ],

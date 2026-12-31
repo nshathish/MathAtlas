@@ -1,0 +1,24 @@
+---
+title: Workout Exercises
+description: Proof practice for Interlacing and partitions with optional hints.
+---
+import Progress from '../../../../../components/Progress.tsx';
+
+**Interlacing and partitions**
+
+## Question 6 — From cycles to paths
+
+This challenge continues the [five cycle spectrum questions](../../spectra/workout/).
+
+For any two distinct vertices $u,v$ of $C_n$, prove that deleting $u$ or deleting $v$ gives graphs with the same characteristic polynomial. Identify the resulting graph as $P_{n-1}$.
+
+Derive all adjacency eigenvalues of $P_{n-1}$ using a determinant recurrence or a direct eigenvector construction. Explain why your list is complete.
+
+<details>
+<summary>Hint</summary>
+
+A rotation takes $u$ to $v$. For the path, label vertices $1,\ldots,n-1$ and impose boundary values $x_0=x_n=0$. Try $x_j=\sin(j\theta)$ in the neighbour sum. Which angles give nonzero vectors with distinct eigenvalues?
+
+</details>
+
+<Progress subject="algebraic-graph-theory" lesson="bounds/workout" client:load />
