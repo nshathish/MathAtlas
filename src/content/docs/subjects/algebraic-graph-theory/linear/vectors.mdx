@@ -25,35 +25,35 @@ Both operations return a vector. Subtraction follows from $u-v=u+(-1)v$. A dot p
 
 For vectors $u,v$ and scalars $a,b$, scaling must obey four rules.
 
-$
+$$
 \begin{aligned}
 1v&=v & a(bv)&=(ab)v\\
 a(u+v)&=au+av & (a+b)v&=av+bv
 \end{aligned}
-$
+$$
 
 ### Can multiplication count as vector addition?
 
 Yes. Take positive real numbers as vectors and all real numbers as scalars. Define
 
-$
+$$
 u\oplus v=uv,\qquad a\odot v=v^a.
-$
+$$
 
 Now $2\oplus3=6$ and $3\odot2=8$. The **zero vector** is 1 because $v\oplus1=v$. The additive inverse of $v$ is $1/v$ because their product is 1.
 
 Check the last scaling rule. On the left we add scalars in the usual way. On the right we combine vectors using $\oplus$.
 
-$
+$$
 (2+3)\odot 2=2^5=32,\qquad
 (2\odot2)\oplus(3\odot2)=4\times8=32.
-$
+$$
 
 Why does this work in general? Taking logarithms converts these operations into familiar ones.
 
-$
+$$
 \log(uv)=\log u+\log v,\qquad \log(v^a)=a\log v.
-$
+$$
 
 Every real number is the logarithm of exactly one positive number. So all the usual real vector space rules carry over.
 
@@ -108,13 +108,46 @@ Adding $r=(2,0)^T$ gives no new direction because $r=p+q$. The relation $p+q-r=0
 
 On $C_4$, choose a complex value for each vertex. Let $e_j$ assign 1 to vertex $j$ and 0 to the other three. Then
 
-$
+$$
 (x_0,x_1,x_2,x_3)^T=x_0e_0+x_1e_1+x_2e_2+x_3e_3.
-$
+$$
 
 This works for every assignment, so the four vectors span the space. Each coefficient can be read off at its own vertex, so only four zero coefficients give the zero vector. The vectors are independent. Hence $\dim_{\mathbb C}(\mathbb C^4)=4$.
 
 **Why specify the scalars?** With complex scalars, $ie_0$ is already a multiple of $e_0$. With real scalars, we need both $e_0$ and $ie_0$ to build $(a+bi)e_0=ae_0+b(ie_0)$. Each vertex now needs two real coefficients, giving $\dim_{\mathbb R}(\mathbb C^4)=8$.
+
+### Can the same space have two different bases?
+
+Yes. The square $C_4$ is a graph. Its vertex assignments form the vector space $\mathbb C^4$. We can describe each assignment one vertex at a time, or build it from patterns across the whole square.
+
+The **standard basis** $e_0,e_1,e_2,e_3$ picks out individual vertices. An **eigenbasis** is a basis whose vectors are all eigenvectors of a particular matrix. For the adjacency matrix $A$ of the square, try these four patterns in vertex order $0,1,2,3$.
+
+| Pattern | Vector | Neighbour sums |
+| --- | --- | --- |
+| Constant | $p=(1,1,1,1)^T$ | $Ap=2p$ |
+| Alternating | $q=(1,-1,1,-1)^T$ | $Aq=-2q$ |
+| First opposite pair | $r=(1,0,-1,0)^T$ | $Ar=0$ |
+| Second opposite pair | $s=(0,1,0,-1)^T$ | $As=0$ |
+
+**Why do these form a basis?** Suppose $ap+bq+cr+ds=0$. Subtract the entry at vertex 2 from the entry at vertex 0 to get $2c=0$. Comparing vertices 1 and 3 gives $2d=0$. That leaves $a+b=0$ and $a-b=0$, so $a=b=0$ too. Four independent vectors in a four-dimensional space form a basis.
+
+**One assignment, two descriptions.** Put 1 at vertices 0 and 2 and zero elsewhere. Adding the constant and alternating patterns doubles the ones and cancels the other entries.
+
+$$
+x=e_0+e_2=(1,0,1,0)^T=\tfrac12 p+\tfrac12 q.
+$$
+
+The coordinates of $x$ are $(1,0,1,0)^T$ in the standard basis and $(1/2,1/2,0,0)^T$ in the ordered basis $(p,q,r,s)$. The vertex values stay the same.
+
+**Why choose an eigenbasis?** Applying $A$ to $e_0$ gives $e_1+e_3$, so $e_0$ is not an eigenvector. In the eigenbasis, each coefficient simply gets multiplied by its eigenvalue.
+
+$$
+Ax=\tfrac12(2p)+\tfrac12(-2q)=p-q=(0,2,0,2)^T.
+$$
+
+Check this on the square. Vertices 1 and 3 each see two ones.
+
+**Connection to roots of unity.** The Fourier basis uses $p,r+is,q,r-is$. Both $r+is$ and $r-is$ still map to zero. Adding them recovers $2r$, and subtracting them gives $2is$. So these two complex patterns span the same two-dimensional kernel as $r$ and $s$. Even the eigenbasis can be chosen in more than one way.
 
 ## Worked example 3 — Projection and Gram–Schmidt
 
