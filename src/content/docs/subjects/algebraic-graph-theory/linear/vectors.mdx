@@ -8,11 +8,62 @@ import Progress from '../../../../../components/Progress.tsx';
 
 **Reading** · Handbook LA1 and LA3, pp. 40–41 and 48–51
 
+## From groups to vector spaces
+
+A **group** is a set with one operation that combines two elements. The result stays in the set, the operation is associative, there is an identity, and every element has an inverse. The operation might be addition of integers or composition of permutations. If changing the order always gives the same result, the group is **abelian**.
+
+A **vector space** starts with an abelian group whose operation we call **vector addition**. It also lets us scale vectors by numbers from a **field**, such as the real numbers $\mathbb R$ or complex numbers $\mathbb C$.
+
+| Operation | Inputs | Example in $\mathbb R^2$ |
+| --- | --- | --- |
+| Vector addition | Two vectors | $(1,2)+(3,4)=(4,6)$ |
+| Scalar multiplication | A scalar and a vector | $3(1,2)=(3,6)$ |
+
+Both operations return a vector. Subtraction follows from $u-v=u+(-1)v$. A dot product is extra structure and returns a scalar.
+
+**Why isn't addition enough?** The integers form an abelian group under addition. Try scaling the integer 1 by the real number $1/2$. The result lies outside the integers, so ordinary scaling fails.
+
+For vectors $u,v$ and scalars $a,b$, scaling must obey four rules.
+
+$
+\begin{aligned}
+1v&=v & a(bv)&=(ab)v\\
+a(u+v)&=au+av & (a+b)v&=av+bv
+\end{aligned}
+$
+
+### Can multiplication count as vector addition?
+
+Yes. Take positive real numbers as vectors and all real numbers as scalars. Define
+
+$
+u\oplus v=uv,\qquad a\odot v=v^a.
+$
+
+Now $2\oplus3=6$ and $3\odot2=8$. The **zero vector** is 1 because $v\oplus1=v$. The additive inverse of $v$ is $1/v$ because their product is 1.
+
+Check the last scaling rule. On the left we add scalars in the usual way. On the right we combine vectors using $\oplus$.
+
+$
+(2+3)\odot 2=2^5=32,\qquad
+(2\odot2)\oplus(3\odot2)=4\times8=32.
+$
+
+Why does this work in general? Taking logarithms converts these operations into familiar ones.
+
+$
+\log(uv)=\log u+\log v,\qquad \log(v^a)=a\log v.
+$
+
+Every real number is the logarithm of exactly one positive number. So all the usual real vector space rules carry over.
+
+**Quick check.** What is $0\odot7$? It is $7^0=1$, exactly the zero vector in this space.
+
 ## What does it mean to have independent directions?
 
-A real vector is an ordered list of numbers. On a graph it can assign one value to each vertex. A **scalar** is a single number. Scaling multiplies every coordinate by that number, and adding vectors adds matching coordinates.
+For graph problems we usually return to ordinary coordinate operations. A vector assigns one number to each vertex. We add matching coordinates and scale every coordinate by the same number.
 
-A real **vector space** lets you add vectors and scale them while obeying the usual arithmetic laws. A **subspace** of $\mathbb R^n$ contains zero and stays closed under addition and scaling. For example, triples satisfying $x_1+x_2+x_3=0$ form a subspace. Replacing the right side by 1 excludes zero, so that set cannot be a subspace.
+A **subspace** of $\mathbb R^n$ contains zero and stays closed under addition and scaling. For example, triples satisfying $x_1+x_2+x_3=0$ form a subspace. Replacing the right side by 1 excludes zero, so that set cannot be a subspace.
 
 We want to describe every allowed vector using as few building blocks as possible. We also want to recover the coefficients without ambiguity.
 
@@ -52,6 +103,18 @@ Add the two equations to get $2a=6$, so $a=3$. Subtract them to get $2b=4$, so $
 **Why does one example extend to the whole plane?** Replace 5 and 1 by arbitrary x and y. The same calculation gives $a=(x+y)/2$ and $b=(x-y)/2$. A solution always exists, proving spanning. For a zero target both coefficients must vanish, proving independence. The plane has dimension two.
 
 Adding $r=(2,0)^T$ gives no new direction because $r=p+q$. The relation $p+q-r=0$ has nonzero coefficients, so the enlarged family is dependent.
+
+### Why does the square give four complex dimensions?
+
+On $C_4$, choose a complex value for each vertex. Let $e_j$ assign 1 to vertex $j$ and 0 to the other three. Then
+
+$
+(x_0,x_1,x_2,x_3)^T=x_0e_0+x_1e_1+x_2e_2+x_3e_3.
+$
+
+This works for every assignment, so the four vectors span the space. Each coefficient can be read off at its own vertex, so only four zero coefficients give the zero vector. The vectors are independent. Hence $\dim_{\mathbb C}(\mathbb C^4)=4$.
+
+**Why specify the scalars?** With complex scalars, $ie_0$ is already a multiple of $e_0$. With real scalars, we need both $e_0$ and $ie_0$ to build $(a+bi)e_0=ae_0+b(ie_0)$. Each vertex now needs two real coefficients, giving $\dim_{\mathbb R}(\mathbb C^4)=8$.
 
 ## Worked example 3 — Projection and Gram–Schmidt
 
