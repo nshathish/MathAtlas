@@ -2,6 +2,7 @@
 title: Workout Exercises
 description: Proof practice for Spectra of graphs with optional hints.
 ---
+import WorkoutAnswer from '../../../../../components/WorkoutAnswer.astro';
 import Progress from '../../../../../components/Progress.tsx';
 
 **Spectra of graphs**
@@ -25,6 +26,24 @@ Pair the indices. Which nonzero indices satisfy $r=n-r$? To rule out larger mult
 
 </details>
 
+<WorkoutAnswer id="answer-spectra-1">
+
+**Pair the indices.** Since $\cos(2\pi-\theta)=\cos\theta$,
+
+$$
+\lambda_{n-r}=2\cos(2\pi-2\pi r/n)=\lambda_r.
+$$
+
+Multiplicity counts how often an eigenvalue occurs in the complete list. Index 0 gives 2 once. Among the remaining indices, a pair can collapse to one index only when $r=n-r$, or $r=n/2$.
+
+**Odd case.** For $n=2k+1$, there is no integer midpoint. Each index from 1 to $k$ pairs with a distinct index from $k+1$ to $2k$.
+
+**Even case.** For $n=2k$, index $k$ gives $2\cos\pi=-2$ once. Each index from 1 to $k-1$ pairs with one from $k+1$ to $2k-1$.
+
+**Why exactly twice?** For the representatives $r=0,\ldots,k$, the angles increase within $[0,\pi]$, where cosine strictly decreases. Different pairs therefore cannot give the same value. This also excludes any extra copies of the unpaired values.
+
+</WorkoutAnswer>
+
 ## Question 2 — Singularity of cycle graphs
 
 Prove that $A$ is singular if and only if $4$ divides $n$. Hence determine its rank and nullity for all $n\ge 3$.
@@ -36,6 +55,24 @@ Locate the two zeros of cosine in one full turn. When do they correspond to inte
 
 </details>
 
+<WorkoutAnswer id="answer-spectra-2">
+
+A square matrix is singular exactly when 0 is an eigenvalue. In one full turn, cosine vanishes only at $\pi/2$ and $3\pi/2$. Thus
+
+$$
+2\cos(2\pi r/n)=0
+\iff r=n/4\quad\text{or}\quad r=3n/4.
+$$
+
+Since 3 and 4 are coprime, either index is integral exactly when $4$ divides $n$. In that case both occur. The real symmetric matrix $A$ is diagonalizable, so the multiplicity of 0 equals the nullity.
+
+- If $4\mid n$, nullity is 2 and rank is $n-2$.
+- Otherwise nullity is 0 and rank is $n$.
+
+In each case rank plus nullity equals $n$.
+
+</WorkoutAnswer>
+
 ## Question 3 — Bipartiteness and the eigenvalue −2
 
 Prove that $-2$ is an eigenvalue of $A$ if and only if $n$ is even. Explain why this is precisely when $C_n$ is bipartite.
@@ -46,6 +83,14 @@ Prove that $-2$ is an eigenvalue of $A$ if and only if $n$ is even. Explain why 
 When is cosine equal to $-1$? Try assigning alternating signs around the cycle and check the last edge.
 
 </details>
+
+<WorkoutAnswer id="answer-spectra-3">
+
+The only angle in $[0,2\pi)$ with cosine $-1$ is $\pi$. Hence $\lambda_r=-2$ exactly when $2\pi r/n=\pi$, or $r=n/2$. This index exists exactly for even $n$.
+
+A two-colouring must alternate around the cycle. After $n$ steps the starting colour is restored exactly when $n$ is even. Assigning the two colours values $1$ and $-1$ gives a direct check. Each vertex sees two copies of its opposite sign, so $Ax=-2x$.
+
+</WorkoutAnswer>
 
 ## Question 4 — Characteristic polynomial of the pentagon
 
@@ -64,6 +109,25 @@ For a fifth root $z\ne1$, divide $1+z+z^2+z^3+z^4=0$ by $z^2$. Express the resul
 
 </details>
 
+<WorkoutAnswer id="answer-spectra-4">
+
+The root $z=1$ gives eigenvalue 2. For every other fifth root, dividing $z^5-1=0$ by $z-1$ gives $1+z+z^2+z^3+z^4=0$. Divide by $z^2$ and set $t=z+z^{-1}$. Then
+
+$$
+0=(z^2+z^{-2})+(z+z^{-1})+1
+=(t^2-2)+t+1=t^2+t-1.
+$$
+
+Question 1 gives two distinct eigenvalues besides 2, each occurring twice. They must therefore be the two roots of this quadratic. Hence
+
+$$
+\det(tI-A)=(t-2)(t^2+t-1)^2.
+$$
+
+The exact eigenvalues are $2$ once and $(-1+\sqrt5)/2$, $(-1-\sqrt5)/2$ twice each.
+
+</WorkoutAnswer>
+
 ## Question 5 — Spectral moments and closed walks
 
 Use the relationship between eigenvalues, traces and closed walks to prove
@@ -78,6 +142,21 @@ $$
 Count the closed walks of length two from each vertex. Compute $\operatorname{tr}(A^2)$ again using the eigenvalues.
 
 </details>
+
+<WorkoutAnswer id="answer-spectra-5">
+
+A closed walk of length two chooses a neighbour and immediately returns. Each of the $n$ vertices has two choices, so every diagonal entry of $A^2$ is 2 and $\operatorname{tr}(A^2)=2n$.
+
+The eigenvalues of $A^2$ are the squares of those of $A$, counted with multiplicity. Taking their sum gives
+
+$$
+2n=\operatorname{tr}(A^2)=\sum_{r=0}^{n-1}\lambda_r^2
+=4\sum_{r=0}^{n-1}\cos^2(2\pi r/n).
+$$
+
+Dividing by 4 gives the required sum $n/2$.
+
+</WorkoutAnswer>
 
 Continue to [Question 6 on vertex deletion](../../bounds/workout/).
 
