@@ -1,0 +1,84 @@
+---
+title: Workout Exercises
+description: Proof practice for Spectra of graphs with optional hints.
+---
+import Progress from '../../../../../components/Progress.tsx';
+
+**Spectra of graphs**
+
+## Cycle spectra
+
+For $n\ge3$, let $A$ be the adjacency matrix of $C_n$. You may use the formula from [Cycles and roots of unity](../cycles/).
+
+$$
+\lambda_r=2\cos\left(\frac{2\pi r}{n}\right),\qquad r=0,\ldots,n-1.
+$$
+
+## Question 1 — Multiplicity of eigenvalues
+
+Prove that $\lambda_r=\lambda_{n-r}$ for $1\le r<n$. For odd $n$, prove that 2 occurs once and every other eigenvalue occurs exactly twice. For even $n$, prove that 2 and $-2$ each occur once and every other eigenvalue occurs exactly twice.
+
+<details>
+<summary>Hint for Question 1</summary>
+
+Pair the indices. Which nonzero indices satisfy $r=n-r$? To rule out larger multiplicities, use strict decrease of cosine on $[0,\pi]$.
+
+</details>
+
+## Question 2 — Singularity of cycle graphs
+
+Prove that $A$ is singular if and only if $4$ divides $n$. Hence determine its rank and nullity for all $n\ge 3$.
+
+<details>
+<summary>Hint for Question 2</summary>
+
+Locate the two zeros of cosine in one full turn. When do they correspond to integer indices? Use symmetry of $A$ to relate multiplicity to nullity.
+
+</details>
+
+## Question 3 — Bipartiteness and the eigenvalue −2
+
+Prove that $-2$ is an eigenvalue of $A$ if and only if $n$ is even. Explain why this is precisely when $C_n$ is bipartite.
+
+<details>
+<summary>Hint for Question 3</summary>
+
+When is cosine equal to $-1$? Try assigning alternating signs around the cycle and check the last edge.
+
+</details>
+
+## Question 4 — Characteristic polynomial of the pentagon
+
+Without expanding a $5\times5$ determinant, prove that the characteristic polynomial of $C_5$ satisfies
+
+$$
+\det(tI-A)=(t-2)(t^2+t-1)^2.
+$$
+
+Hence determine its exact eigenvalues.
+
+<details>
+<summary>Hint for Question 4</summary>
+
+For a fifth root $z\ne1$, divide $1+z+z^2+z^3+z^4=0$ by $z^2$. Express the result using $t=z+z^{-1}$ and use Question 1.
+
+</details>
+
+## Question 5 — Spectral moments and closed walks
+
+Use the relationship between eigenvalues, traces and closed walks to prove
+
+$$
+\sum_{r=0}^{n-1}\cos^2\left(\frac{2\pi r}{n}\right)=\frac n2.
+$$
+
+<details>
+<summary>Hint for Question 5</summary>
+
+Count the closed walks of length two from each vertex. Compute $\operatorname{tr}(A^2)$ again using the eigenvalues.
+
+</details>
+
+Continue to [Question 6 on vertex deletion](../../bounds/workout/).
+
+<Progress subject="algebraic-graph-theory" lesson="spectra/workout" client:load />
