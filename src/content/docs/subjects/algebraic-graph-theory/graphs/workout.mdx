@@ -2,6 +2,7 @@
 title: Workout Exercises
 description: Proof practice for Graph foundations with optional hints.
 ---
+import WorkoutAnswer from '../../../../../components/WorkoutAnswer.astro';
 import Progress from '../../../../../components/Progress.tsx';
 
 **Graph foundations**
@@ -16,5 +17,15 @@ A connected simple graph has $n$ vertices, each of degree two. Prove that it has
 Follow a path of maximum length. Both neighbours of an endpoint must lie on the path. Once you find a cycle, count how many edges could leave it.
 
 </details>
+
+<WorkoutAnswer id="answer-graphs-1">
+
+By the handshaking lemma, $2|E|=\sum_v\deg(v)=2n$, so $|E|=n$.
+
+Take a longest simple path $v_0,\ldots,v_k$. The endpoint $v_k$ has a neighbour other than $v_{k-1}$. That neighbour must already be on the path, since otherwise we could extend it. The edge back to that earlier vertex closes a cycle.
+
+Each vertex on this cycle already has two neighbours on it. No edge can leave the cycle. **Connectedness** now forces every vertex to lie on it, so the graph is $C_n$. Two disjoint triangles still have degree two everywhere and six edges on six vertices, but form two cycles.
+
+</WorkoutAnswer>
 
 <Progress subject="algebraic-graph-theory" lesson="graphs/workout" client:load />
