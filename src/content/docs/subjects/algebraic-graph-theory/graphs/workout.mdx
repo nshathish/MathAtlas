@@ -1,0 +1,20 @@
+---
+title: Workout Exercises
+description: Proof practice for Graph foundations with optional hints.
+---
+import Progress from '../../../../../components/Progress.tsx';
+
+**Graph foundations**
+
+## Degrees and cycles
+
+A connected simple graph has $n$ vertices, each of degree two. Prove that it has $n$ edges. Then prove that it is a single cycle. Where does your proof use connectedness? Give a counterexample if that assumption is removed.
+
+<details>
+<summary>Hint</summary>
+
+Follow a path of maximum length. Both neighbours of an endpoint must lie on the path. Once you find a cycle, count how many edges could leave it.
+
+</details>
+
+<Progress subject="algebraic-graph-theory" lesson="graphs/workout" client:load />
