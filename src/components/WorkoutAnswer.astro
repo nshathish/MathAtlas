@@ -1,0 +1,45 @@
+---
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<workout-answer>
+  <button type="button" aria-expanded="false" aria-controls={id}>Show answer</button>
+  <div id={id} hidden><slot /></div>
+</workout-answer>
+
+<script>
+  if (!customElements.get('workout-answer')) {
+    customElements.define('workout-answer', class extends HTMLElement {
+      connectedCallback() {
+        const button = this.querySelector('button');
+        const panel = this.querySelector('div');
+        if (!button || !panel) return;
+        button.onclick = () => {
+          panel.hidden = !panel.hidden;
+          button.setAttribute('aria-expanded', String(!panel.hidden));
+          button.textContent = panel.hidden ? 'Show answer' : 'Hide answer';
+        };
+      }
+    });
+  }
+</script>
+
+<style>
+  workout-answer { display: block; margin-block: 1rem; }
+  button {
+    color: var(--sl-color-text-accent);
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: .5rem;
+    padding: .55rem 1rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { background: var(--sl-color-gray-6); }
+  div[hidden] { display: none !important; }
+  div { border-inline-start: 3px solid var(--sl-color-text-accent); padding-inline-start: 1rem; }
+</style>
