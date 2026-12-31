@@ -2,6 +2,7 @@
 title: Workout Exercises
 description: Proof practice for Interlacing and partitions with optional hints.
 ---
+import WorkoutAnswer from '../../../../../components/WorkoutAnswer.astro';
 import Progress from '../../../../../components/Progress.tsx';
 
 **Interlacing and partitions**
@@ -20,5 +21,28 @@ Derive all adjacency eigenvalues of $P_{n-1}$ using a determinant recurrence or 
 A rotation takes $u$ to $v$. For the path, label vertices $1,\ldots,n-1$ and impose boundary values $x_0=x_n=0$. Try $x_j=\sin(j\theta)$ in the neighbour sum. Which angles give nonzero vectors with distinct eigenvalues?
 
 </details>
+
+<WorkoutAnswer id="answer-bounds-1">
+
+**Deletion.** A rotation taking $u$ to $v$ also maps the remaining vertices and edges bijectively. Both deletions leave a path $P_{n-1}$. Their adjacency matrices differ only by a simultaneous permutation of rows and columns, so they have the same characteristic polynomial.
+
+**Solve the path equation.** Write $B$ for the path adjacency matrix. Number the vertices from 1 to $n-1$. With $x_0=x_n=0$, even the endpoint equations have the form $(Bx)_j=x_{j-1}+x_{j+1}$.
+
+Choose $x_j=\sin(j\theta)$. The sine addition formulas give
+
+$$
+(Bx)_j=\sin((j-1)\theta)+\sin((j+1)\theta)
+=2\cos(\theta)x_j.
+$$
+
+The left boundary holds automatically. The right boundary requires $\sin(n\theta)=0$. Choose $\theta=k\pi/n$ for $k=1,\ldots,n-1$. Then $x_1\ne0$ and the eigenvalues are
+
+$$
+\lambda_k=2\cos(k\pi/n),\qquad k=1,\ldots,n-1.
+$$
+
+Cosine decreases strictly between 0 and $\pi$, so these are $n-1$ distinct eigenvalues of an $(n-1)$-dimensional matrix. The list is complete.
+
+</WorkoutAnswer>
 
 <Progress subject="algebraic-graph-theory" lesson="bounds/workout" client:load />

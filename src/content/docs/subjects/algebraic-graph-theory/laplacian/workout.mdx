@@ -2,6 +2,7 @@
 title: Workout Exercises
 description: Proof practice for The graph Laplacian with optional hints.
 ---
+import WorkoutAnswer from '../../../../../components/WorkoutAnswer.astro';
 import Progress from '../../../../../components/Progress.tsx';
 
 **The graph Laplacian**
@@ -16,5 +17,23 @@ Delete one edge from $C_n$, then delete a second distinct edge. For each of the 
 When $x^TLx=0$, every edge joins equal values. How many values can you choose independently after each deletion?
 
 </details>
+
+<WorkoutAnswer id="answer-laplacian-1">
+
+For the graph at each stage,
+
+$$
+x^TLx=\sum_{uv\in E}(x_u-x_v)^2.
+$$
+
+If $Lx=0$, every square vanishes. Hence $x$ is constant along every path. Conversely, a vector constant on each component satisfies $(Lx)_u=\sum_{v\sim u}(x_u-x_v)=0$. There is one free value per component.
+
+- The original cycle is connected, so nullity is 1 and rank is $n-1$.
+- One deletion leaves a connected path, so nullity is still 1 and rank is $n-1$.
+- The second deletion splits that path into two components, possibly leaving one isolated vertex. Nullity is 2 and rank is $n-2$.
+
+For the final components $U,V$, the indicator vectors $\mathbf1_U,\mathbf1_V$ form a basis. They have disjoint supports and their coefficients specify the two component values.
+
+</WorkoutAnswer>
 
 <Progress subject="algebraic-graph-theory" lesson="laplacian/workout" client:load />

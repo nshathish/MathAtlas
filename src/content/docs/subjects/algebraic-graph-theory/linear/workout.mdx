@@ -2,6 +2,7 @@
 title: Workout Exercises
 description: Proof practice for Linear algebra with optional hints.
 ---
+import WorkoutAnswer from '../../../../../components/WorkoutAnswer.astro';
 import Progress from '../../../../../components/Progress.tsx';
 
 **Linear algebra**
@@ -16,5 +17,27 @@ Let $A$ be the adjacency matrix of $C_4$ in cyclic order. Solve $Ax=0$ and give 
 The two independent equations say that opposite coordinates sum to zero. Try the constant and alternating vectors for the other two directions.
 
 </details>
+
+<WorkoutAnswer id="answer-linear-1">
+
+**Find the kernel.** The neighbour sums vanish exactly when $x_0+x_2=0$ and $x_1+x_3=0$. Thus $x=(a,b,-a,-b)^T=ar+bs$, where
+
+$$
+r=(1,0,-1,0)^T,\qquad s=(0,1,0,-1)^T.
+$$
+
+The first two coordinates determine $a,b$ uniquely, so $r,s$ form a basis of the kernel.
+
+**Extend the basis.** Put $p=(1,1,1,1)^T$ and $q=(1,-1,1,-1)^T$. Neighbour sums give $Ap=2p$ and $Aq=-2q$. The four vectors are nonzero and pairwise orthogonal, hence form an eigenbasis.
+
+**Change coordinates.** Since $p+q=(2,0,2,0)^T$, adding $2r$ cancels the third entry and doubles the first. Therefore
+
+$$
+e_0=\tfrac14p+\tfrac14q+\tfrac12r+0s.
+$$
+
+Applying $A$ gives $\tfrac12(p-q)=(0,1,0,1)^T$, the first column of $A$ as required.
+
+</WorkoutAnswer>
 
 <Progress subject="algebraic-graph-theory" lesson="linear/workout" client:load />

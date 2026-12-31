@@ -2,6 +2,7 @@
 title: Workout Exercises
 description: Proof practice for Research and writing with optional hints.
 ---
+import WorkoutAnswer from '../../../../../components/WorkoutAnswer.astro';
 import Progress from '../../../../../components/Progress.tsx';
 
 **Research and writing**
@@ -16,5 +17,17 @@ A student checks $C_4$ and $C_8$ and concludes that every even cycle has a singu
 Check $C_6$. Explain why one counterexample refutes a universal claim and why a longer list of positive examples cannot prove it.
 
 </details>
+
+<WorkoutAnswer id="answer-research-1">
+
+**Evidence.** The smallest even simple cycle is $C_4$, which is singular. The next, $C_6$, has spectrum $(2,1,1,-1,-1,-2)$. It has no zero eigenvalue, so it is the smallest counterexample.
+
+**Corrected claim.** The adjacency matrix of $C_n$ is singular exactly when $4$ divides $n$.
+
+**Proof.** Singularity means there is a nonzero solution of $Ax=0$. The neighbour equations force $x_{j+2}=-x_j$, giving a repeating pattern $a,b,-a,-b$. If $4$ divides $n$, the choice $a=1,b=0$ closes around the cycle.
+
+Conversely, shifting the pattern by $n$ places must preserve it. A shift by two modulo four negates every value, forcing zero. A shift by one or three modulo four, applied twice, also gives a shift by two modulo four. Thus every nonzero solution requires $4$ to divide $n$.
+
+</WorkoutAnswer>
 
 <Progress subject="algebraic-graph-theory" lesson="research/workout" client:load />
